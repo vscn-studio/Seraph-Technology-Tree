@@ -33,7 +33,7 @@ try {
     Add-Type -AssemblyName System.IO.Compression
     $zip = [IO.Compression.ZipFile]::Open($tempArchive, [IO.Compression.ZipArchiveMode]::Create)
     try {
-        $files = @('modinfo.json', 'LICENSE', 'ASSET-CREDITS.md', "src/bin/$Configuration/net10.0/vssttmod.dll")
+        $files = @('modinfo.json', 'modicon.png', 'LICENSE', 'ASSET-CREDITS.md', "src/bin/$Configuration/net10.0/vssttmod.dll")
         foreach ($directory in @('assets/vssttmod/config', 'assets/vssttmod/lang')) {
             $files += @(Get-ChildItem -LiteralPath (Join-Path $root $directory) -File -Filter '*.json' |
                 ForEach-Object { [IO.Path]::GetRelativePath($root, $_.FullName) })

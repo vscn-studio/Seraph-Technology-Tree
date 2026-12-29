@@ -1,13 +1,18 @@
-import pathlib,sys,zipfile,json,re
+import pathlib,sys,zipfile,json,re,struct
 root=pathlib.Path(__file__).resolve().parents[1]
 path=pathlib.Path(sys.argv[1])
 with zipfile.ZipFile(path) as z:
  names=set(z.namelist())
  assert len(names)==len(z.namelist()) and z.testzip() is None
- expected={'vssttmod.dll','LICENSE','modinfo.json','THIRD-PARTY-NOTICES/ASSET-CREDITS.txt'}
+ expected={'vssttmod.dll','LICENSE','modinfo.json','modicon.png','THIRD-PARTY-NOTICES/ASSET-CREDITS.txt'}
  for directory in ('assets/vssttmod/config','assets/vssttmod/lang'):
   expected.update(p.relative_to(root).as_posix() for p in (root/directory).glob('*.json') if p.is_file())
  assert names==expected, names ^ expected
+ icon=z.read('modicon.png')
+ assert icon==(root/'modicon.png').read_bytes()
+ assert icon.startswith(b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR')
+ width,height=struct.unpack_from('>II',icon,16)
+ assert width==height and width>0
  assert z.read('LICENSE')==(root/'LICENSE').read_bytes()
  assert z.read('THIRD-PARTY-NOTICES/ASSET-CREDITS.txt')==(root/'ASSET-CREDITS.md').read_bytes()
  assert {'modinfo.json','vssttmod.dll','assets/vssttmod/config/starter.json','assets/vssttmod/config/commands-zh-cn.json'}<=names
@@ -30,7 +35,6 @@ with zipfile.ZipFile(path) as z:
  tree=pack['Chapters']
  ids={card['Id'] for ch in tree for card in ch['Cards']}
  assert len(ids)==405 and len(tree)==29
- assert not any(n.endswith(('.png','.svg','.ogg')) for n in names)
  for name in names:
   if name.startswith('assets/'):assert z.read(name)==(root/name).read_bytes(),name
  book=pack['Guide']

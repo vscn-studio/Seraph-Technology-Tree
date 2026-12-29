@@ -8,9 +8,9 @@ The quest book and editor use Vintage Story’s native controls. The client disp
 
 ## 发布内容与授权 / Distribution and rights
 
-模组 ZIP 不包含图标、模型、纹理或音频文件。任务书通过资源代码引用游戏和已启用模组的内容。本项目不授予第三方素材的复制、修改或再分发许可。
+模组 ZIP 中唯一的图片是 `modicon.png`，以「第一夜」任务分支为基础，使用原版窗口控件和起火器、木箱、床铺的渲染图。模型、纹理和音频文件均由游戏和已启用的模组提供。本项目不授予第三方素材的复制、修改或再分发许可。
 
-The mod ZIP contains no icon, model, texture or audio files. Quest books reference content from the game and enabled mods by asset code. This project grants no permission to copy, modify or redistribute third-party assets.
+The only image in the mod ZIP is `modicon.png`. It shows the First Night quest branch with native window controls and renders of the game’s firestarter, chest and bed. The game and enabled mods supply the model, texture and audio files. This project grants no permission to copy, modify or redistribute third-party assets.
 
 © 2026 HansJack。项目自有代码、文档及其他原创内容保留所有权利，具体条款见 [LICENSE](LICENSE)。
 
