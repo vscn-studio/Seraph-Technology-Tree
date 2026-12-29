@@ -1,0 +1,239 @@
+{
+  "Format": 1,
+  "Chapters": [
+    {
+      "Name": "制作第一本任务书",
+      "NameEn": "Write your first book",
+      "Theme": "从一条开局路线开始，逐步补充分支与判定。",
+      "ThemeEn": "Start with a short route, then add branches and rules.",
+      "Cards": [
+        {
+          "Id": "author_start",
+          "Parent": "",
+          "Title": "从玩家的第一天开始",
+          "TitleEn": "Plan day one",
+          "Goal": "确定目标读者与第一项行动",
+          "GoalEn": "Pick a goal for new players",
+          "Tip": "",
+          "TipEn": "",
+          "Icon": "game:flint",
+          "Event": "read",
+          "Codes": [],
+          "Mods": []
+        },
+        {
+          "Id": "author_chapter",
+          "Parent": "author_start",
+          "Title": "安排目录",
+          "TitleEn": "Organize chapters",
+          "Goal": "按游玩阶段整理任务",
+          "GoalEn": "Group tasks by play stage",
+          "Tip": "",
+          "TipEn": "",
+          "Icon": "game:book-normal-darkbeige",
+          "Event": "read",
+          "Codes": [],
+          "Mods": []
+        },
+        {
+          "Id": "author_branch",
+          "Parent": "author_chapter",
+          "Title": "画出分支",
+          "TitleEn": "Build branches",
+          "Goal": "从一个根任务分出两条路线",
+          "GoalEn": "Start two paths at one root",
+          "Tip": "",
+          "TipEn": "",
+          "Icon": "game:firestarter",
+          "Event": "read",
+          "Codes": [],
+          "Mods": []
+        },
+        {
+          "Id": "author_rules",
+          "Parent": "author_start",
+          "Title": "设置掌握条件",
+          "TitleEn": "Set completion rules",
+          "Goal": "让服务器识别实际操作",
+          "GoalEn": "Match actions in the world",
+          "Tip": "",
+          "TipEn": "",
+          "Icon": "game:torch-basic-lit-up",
+          "Event": "read",
+          "Codes": [],
+          "Mods": []
+        },
+        {
+          "Id": "author_publish",
+          "Parent": "author_rules",
+          "Title": "测试与发布",
+          "TitleEn": "Test and publish",
+          "Goal": "保存、同步与迁移任务包",
+          "GoalEn": "Share the book with your server",
+          "Tip": "",
+          "TipEn": "",
+          "Icon": "game:chest-north",
+          "Event": "read",
+          "Codes": [],
+          "Mods": []
+        }
+      ]
+    },
+    {
+      "Name": "示例 · 第一夜",
+      "NameEn": "Example · First night",
+      "Theme": "篝火分出两条支线，集齐三项完成营地。",
+      "ThemeEn": "Two branches from one fire. Complete all three to settle.",
+      "Cards": [
+        {
+          "Id": "sample_fire",
+          "Parent": "",
+          "Title": "架起篝火",
+          "TitleEn": "Build a campfire",
+          "Goal": "在领地中架起篝火",
+          "GoalEn": "Set up a fire in your claim",
+          "Tip": "建成或靠近匹配的篝火。",
+          "TipEn": "Build or approach a matching firepit.",
+          "Icon": "game:firestarter",
+          "Event": "structure",
+          "Codes": [
+            "game:firepit-*"
+          ],
+          "Mods": []
+        },
+        {
+          "Id": "sample_bed",
+          "Parent": "sample_fire",
+          "Title": "铺设床铺",
+          "TitleEn": "Set up a bed",
+          "Goal": "在安全处放下一张床",
+          "GoalEn": "Place a bed in a safe spot",
+          "Tip": "在领地内建成或靠近床。",
+          "TipEn": "Build or approach a bed in the claim.",
+          "Icon": "game:bed-wood-head-north",
+          "Event": "structure",
+          "Codes": [
+            "game:bed-*"
+          ],
+          "Mods": []
+        },
+        {
+          "Id": "sample_storage",
+          "Parent": "sample_fire",
+          "Title": "放置木箱",
+          "TitleEn": "Place a chest",
+          "Goal": "为营地准备储物空间",
+          "GoalEn": "Give your camp some storage",
+          "Tip": "在领地内放置或靠近木箱。",
+          "TipEn": "Build or approach a chest in the claim.",
+          "Icon": "game:chest-north",
+          "Event": "structure",
+          "Codes": [
+            "game:chest-*"
+          ],
+          "Mods": []
+        },
+        {
+          "Id": "sample_camp",
+          "Parent": "sample_storage",
+          "Title": "营地落成",
+          "TitleEn": "Camp complete",
+          "Goal": "在同一领地满足三项条件",
+          "GoalEn": "Meet all three goals in one claim",
+          "Tip": "三项均需完成，先后顺序不限。",
+          "TipEn": "Complete all three in any order.",
+          "Icon": "game:torch-basic-lit-up",
+          "Event": "all",
+          "Codes": [
+            "sample_fire",
+            "sample_bed",
+            "sample_storage"
+          ],
+          "Mods": []
+        }
+      ]
+    }
+  ],
+  "Guide": {
+    "Introduction": {
+      "Zh": "这是给整合包作者和服务器管理员的任务书制作指南。点「继续引导」从规划第一夜开始，或展开「示例 · 第一夜」查看可实际触发的分支与组合任务。\n有 controlserver 权限的作者可以点右上角「编辑」，在草稿中试写自己的章节。保存并发布后，在线玩家会自动收到新内容。",
+      "En": "A guide for pack authors and server administrators. Choose Continue to plan your first chapter, or open Example · First night to try working branches and a combined goal.\nAuthors with controlserver permission can choose Edit in the upper right. Preview the draft and publish to update connected players."
+    },
+    "MainPath": [
+      "author_start",
+      "author_chapter",
+      "author_branch",
+      "author_rules",
+      "author_publish",
+      "sample_fire",
+      "sample_bed",
+      "sample_storage",
+      "sample_camp"
+    ],
+    "Lessons": [
+      {
+        "Cards": [
+          "author_start"
+        ],
+        "Zh": "先写下玩家进入整合包后最容易卡住的地方。例如，背包里的木棍不能直接当劈柴用。把「点燃第一堆篝火」作为目标，在正文里写清工具、操作顺序和成功标志。\n按 N，点右侧标题栏的「编辑」。服务器需要授予作者 controlserver 权限。普通玩家可以阅读和查看指令清单。\n点「编辑介绍」，写下本服规则、起步地点和求助方式。点「应用到草稿」查看改动。退出编辑时可放弃未发布的修改。",
+        "En": "Choose a problem new players face. For example, sticks cannot replace firewood. Give the player a concrete goal such as lighting a campfire. Explain what to gather, what to do and how to tell it worked.\nPress N and choose Edit in the right title bar. Authors need controlserver permission. Players can read the guide and use the command list.\nChoose Edit intro to describe server rules, the starting area and where to get help. Apply to draft to preview the changes. Exit editor lets you discard unpublished work."
+      },
+      {
+        "Cards": [
+          "author_chapter"
+        ],
+        "Zh": "点左下角「添加阶段」，命名为「第一夜」，简介写「天黑前准备好火、床铺和储物」。每个阶段自带一个根任务。点阶段名切换，点加减号展开或收起。\n拖动阶段到目标行调整目录顺序。展开后也能在同一阶段内拖动任务。排序不会改变分支的上级关系。\n要从零开始，可先建立自己的阶段，再删除本教程和示范阶段。任务书至少保留一个阶段，每个阶段至少保留一个任务。",
+        "En": "Choose + Chapter at the lower left. Name it “First night” and describe the goal of setting up a fire, a bed and storage before dark. A chapter starts with one root. Select the name to switch chapters or the plus sign to expand it.\nDrag a chapter to another row to reorder it. Tasks can also be dragged within an expanded chapter. This preserves their parent links.\nTo start fresh, create your own chapter before removing the tutorial and example. Keep at least one chapter with one task."
+      },
+      {
+        "Cards": [
+          "author_branch"
+        ],
+        "Zh": "选中新阶段的卡片，点「编辑任务」，将标题改为「架起篝火」。在「教程正文」依次填准备、操作和结果。在「文本语言」菜单切换译文。点「＋ 添加语言」选择已安装的语言或输入编码（如 ja）。应用到草稿后，整本书都能选用它。\n选中篝火，点「创建分支」添加「铺设床铺」。再次选中篝火，再添加「放置木箱」。两张卡片会并排连向篝火。独立路线用「根任务」。\n点「上级任务」旁的「选择…」搜索任务名并调整连线，清空选择可移为根任务。引导顺序从 1 开始，填 0 留作支线。已发布任务请保留 ID，以便沿用领地进度。",
+        "En": "Select the starter card and choose Edit task. Rename it “Build a campfire”. On the Tutorial tab describe the supplies, steps and outcome. Switch translations in the Language menu. Choose + Add language and pick an installed language or type a code such as ja. Apply to draft to use it throughout the book.\nSelect the fire and choose + Branch to add bedding. Select the fire again to add a chest. The two tasks now share the same parent. Use + Root task for an independent route.\nChoose Pick… next to Parent task to find a parent by name. Deselect it to make a root. Guide positions start at 1. Use 0 for side tasks. Keep existing IDs to preserve territory progress."
+      },
+      {
+        "Cards": [
+          "author_rules"
+        ],
+        "Zh": "在「判定与物品」中选择「建成设施」，点「选择…」搜索「篝火」，点选需要的状态，再点「确认」。任一状态命中即可。也可手填 game:firepit-* 匹配所有状态。建成或靠近设施会补记，选「亲手放置」则只记录新放置。\n分支连线只提示方向。若要同时满足多个目标，选择「组合任务」，按名称搜索并选中所需任务。点「只看已选」检查，点一行即可移除。纯阅读任务不计进度，适合规则说明。请看第二阶段的完整示例。\n在有建造权的领地内测试，野外只供浏览。卡片显示不可用时，请核对服务端模组和实际方块、实体代码。",
+        "En": "On Rules & items choose Structure. Click Pick…, search for firepit, select the states you want and confirm. Any selected state counts. You can also enter game:firepit-* to match all states. Nearby existing structures also count. Choose Place to require a new placement.\nBranches suggest a route. To require several goals, choose All required and search for each task by name. Use Selected only to review your choices and click a row to remove it. Read only is useful for rules and has no tracked progress. The next chapter contains a working example.\nTest in a claim where you can build. If a card is unavailable, check the server mods and actual block or entity codes."
+      },
+      {
+        "Cards": [
+          "author_publish"
+        ],
+        "Zh": "「应用到草稿」只更新本地预览。确认连线、名称和引导顺序，点「保存并发布」。在线玩家将收到新版本。使用普通玩家账号检查教程，确认玩家能读到相同内容。\n服务端文件在 ModConfig/vssttmod/questbook.json。发布会将上一版保留为 questbook.json.bak。迁移前先备份文件，停服后用任务包替换 questbook.json，再启动服务器。客户端只需相同版本的模组。\n如果另一位作者先发布，复制要保留的文字，退出编辑后基于最新内容修改。指令清单来自游戏注册表，始终独立于教程。",
+        "En": "Apply to draft changes the local preview. Check connections, titles and guide order. Publish to update connected players. Verify the book with a regular player account.\nThe server file is ModConfig/vssttmod/questbook.json. Publishing keeps the previous version as questbook.json.bak. Back up the file before migration. Stop the server, replace questbook.json and restart. Clients only need the same mod version.\nIf another author publishes first, copy any text you need, exit the editor and start from their revision. Commands are read separately from the game registry."
+      },
+      {
+        "Cards": [
+          "sample_fire"
+        ],
+        "Zh": "找一块平地，用干草起堆，再逐根加入四根劈柴。用生火器点燃。\n作者提示：把这张卡片作为上级，床铺与木箱就能从同一点分支。",
+        "En": "Place dry grass on flat ground, then add four pieces of firewood one by one. Light the fire with a firestarter.\nAuthor tip. Use this card as the parent of both beds and chests."
+      },
+      {
+        "Cards": [
+          "sample_bed"
+        ],
+        "Zh": "先围出能遮挡野兽的小屋，给床留出两格空间。使用原版木床，放好后检查能否躺下。",
+        "En": "Enclose a safe shelter. Leave two blocks for a wooden bed. Place it and check that you can lie down."
+      },
+      {
+        "Cards": [
+          "sample_storage"
+        ],
+        "Zh": "选一个箱盖可以正常打开的位置，放置木箱。打开箱子，存入下一天要用的工具。",
+        "En": "Choose a spot with room to open the lid. Place a chest and store tools for the next day."
+      },
+      {
+        "Cards": [
+          "sample_camp"
+        ],
+        "Zh": "检查下面的条件。点未掌握的技术可返回对应任务。作者可以在「判定与物品」中查看三个示例 ID。",
+        "En": "Select any unfinished requirement below to return to its instructions. Authors can inspect the three sample IDs on Rules & items."
+      }
+    ]
+  }
+}

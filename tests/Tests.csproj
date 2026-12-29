@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="TestLanguages.cs" />
+    <Compile Include="../src/TechnologyNode.cs" Link="TechnologyNode.cs" />
+    <Compile Include="../src/QuestPack.cs" Link="QuestPack.cs" />
+    <Compile Include="../src/QuestBlueprint.cs" Link="QuestBlueprint.cs" />
+    <Compile Include="../src/BookDraft.cs" Link="BookDraft.cs" />
+    <Compile Include="../src/BookLanguage.cs" Link="BookLanguage.cs" />
+    <Compile Include="../src/QuestBook.cs" Link="QuestBook.cs" />
+    <Compile Include="../src/TreeProgress.cs" Link="TreeProgress.cs" />
+    <Compile Include="../src/TreeLayout.cs" Link="TreeLayout.cs" />
+    <Compile Include="../src/TreeViewport.cs" Link="TreeViewport.cs" />
+    <Compile Include="../examples/TerritoryProvider.cs" Link="TerritoryProvider.cs" />
+    <Compile Include="../src/NativeClaimIds.cs" Link="NativeClaimIds.cs" />
+    <Compile Include="../src/Territories.cs" Link="Territories.cs" />
+    <Reference Include="$(VsGamePath)/VintagestoryAPI.dll" />
+    <Reference Include="$(VsGamePath)/Lib/protobuf-net.dll" />
+    <Reference Include="$(VsGamePath)/Lib/Newtonsoft.Json.dll" />
+  </ItemGroup>
+</Project>

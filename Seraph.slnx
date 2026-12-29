@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SeraphTechnologyTree.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Tests.csproj" />
+    <Project Path="tests/Preview/Preview.csproj" />
+    <Project Path="tests/TribeIntegration/TribeIntegration.csproj" />
+    <Project Path="tests/SaveLifecycle/SaveLifecycle.csproj" />
+  </Folder>
+</Solution>

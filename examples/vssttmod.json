@@ -1,0 +1,8 @@
+{
+  "BlocksPerPlayerPerTick": 128,
+  "Providers": [
+    { "Id": "vsscsmod", "Enabled": true, "CacheKey": "" },
+    { "Id": "exampleland", "Enabled": false, "CacheKey": "exampleland:technology-territory-v1" },
+    { "Id": "vanilla", "Enabled": true, "CacheKey": "" }
+  ]
+}

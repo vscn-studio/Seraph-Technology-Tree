@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(VsGamePath)/Lib/SkiaSharp.dll" />
+    <ProjectReference Include="../../src/SeraphTechnologyTree.csproj" />
+    <Compile Include="../TestLanguages.cs" Link="TestLanguages.cs" />
+    <Reference Include="$(VsGamePath)/Mods/VSSurvivalMod.dll" />
+    <Reference Include="$(VsGamePath)/VintagestoryAPI.dll" />
+    <Reference Include="$(VsGamePath)/VintagestoryLib.dll" />
+    <Reference Include="$(VsGamePath)/Lib/cairo-sharp.dll" />
+    <Reference Include="$(VsGamePath)/Lib/protobuf-net.dll" />
+    <Reference Include="$(VsGamePath)/Lib/Newtonsoft.Json.dll" />
+  </ItemGroup>
+</Project>

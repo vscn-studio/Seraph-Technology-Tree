@@ -1,0 +1,49 @@
+# Generated packages, previews, local game data and test runs
+/artifacts/
+bin/
+obj/
+TestResults/
+coverage/
+*.trx
+*.coverage
+*.binlog
+*.zip
+*.7z
+*.dll
+*.pdb
+*.vcdbs*
+/Mods/
+/ModConfig/
+/Saves/
+/Logs/
+/Cache/
+
+# Legacy icon exports
+/icons/
+/assets/vssttmod/textures/gui/tech/
+
+# Local environments
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+.env.*
+
+# Local editor settings and temporary files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.log
+*.tmp
+*.bak
+*.dmp
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+.codex/
+AGENTS.md

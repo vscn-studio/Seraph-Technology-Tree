@@ -1,0 +1,16 @@
+{
+  "type": "code",
+  "name": "炽天使：科技树",
+  "modid": "vssttmod",
+  "version": "26.12.0",
+  "authors": [
+    "HansJack"
+  ],
+  "description": "按 N 打开科技树，点击分支任务学习生存与工艺。可旋转查看立体构造，与领地成员共享科技进度。",
+  "side": "Universal",
+  "requiredOnClient": true,
+  "dependencies": {
+    "game": "1.22.0"
+  },
+  "requiredOnServer": true
+}
