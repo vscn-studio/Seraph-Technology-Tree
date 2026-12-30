@@ -1,25 +1,28 @@
 algernonsterrainsampler terraprety watersheds|先沿河找平坦高地，标记支流汇入口，井址还要另查地下水。|Scout high level ground and mark tributaries. Check groundwater separately.
 thetruearchimedesscrew|低端靠水，高端留出水口。启动后先看旋向。|Keep the low end by water and leave the upper outlet clear. Check rotation.
 autosaveindicator|等自动存档提示结束再退出。|Let autosave finish before leaving.
+attributerenderinglibrary|床架的木纹和金属颜色随材料变化，显示组件由整合包自动加载。|Wood grain and metal colours follow the frame materials. The pack loads the rendering library automatically.
+betterbonfires|对准引火草或炉床按 Shift + H 可查「更好的篝火」。搭建中途不能换燃料种类。|Press Shift + H over tinder or a hearth for Better Bonfires. Use one fuel type throughout construction.
 betterandimprovedweather2 dynamicseasonaltemperature hudclockpatch|看时钟估算日照，结合温度预报决定是否在野外过夜。|Compare daylight and the temperature forecast before camping.
 betterhandbook pinyinsearch extrainfo|按 H 搜名称或拼音，点配方里的材料继续追溯来源。|Search by name or pinyin with H. Follow ingredients back to their sources.
 betternails|对比同一配方中不同等级金属能打出的钉子数量。|Compare nail yield across metal tiers.
 billposting envelopes|选允许张贴的墙面贴公告。寄包裹前核对收件人再封蜡。|Post notices on permitted walls. Check recipients before sealing mail.
 bloodtrail creaturefootsteps footprints|听脚步辨方向，再找足迹和血迹。天黑前停下追踪，标记回程。|Listen for footsteps and look for tracks or blood. Mark the return before dark.
 bricklayers brickyard glazedpots|先烧一件样品，核对泥料、釉色和烧制阶段，再批量制砖或制陶。|Fire a sample and check clay, glaze and firing stage before a batch.
-buildwright buildwrightserver|把蓝图一角对准地基，核对朝向。投影不计入进度，施工仍看领地权限。|Align a projection corner with the foundation. Building requires rights. Projections earn no credit.
 butchering butcheringseraphlevelingcompatibility|猎物先挂起，再移到台面处理。屠宰技能与领地记录分别计算。|Hang the carcass before table work. Skill and territory credit are separate.
 candela oillampsanywhere|空灯拿在主手，快捷栏备适配燃料，对空潜行右键试补充。|Keep suitable fuel on the hotbar and try sneak right-click in air with the empty lamp.
 carried downed progressivebleeding|先报地标和伤情。队友靠近看救援提示，搬运伤员前确认对方同意。|Call out a landmark and injury. Approach for rescue prompts and agree before carrying someone.
-carryon carryonlib cartcarryonpatch storagetweaks|先整理箱子，查控制里的提取、背负和快速放下键。用空箱试搬上车。|Sort the chest. Check pickup, back and quick-drop keys. Test loading an empty chest.
+carryon carryonlib cartcarryonpatch storagetweaks|在控制设置中搜 CarryOn，核对拿起、换到背上和快速放下的按键。先拿空箱试装车。|Search controls for CarryOn. Check Pick Up, Swap to Back and Quick Drop. Test loading an empty chest first.
 cartwrightscaravan mountlogoutguard|空车先试坡道与转弯，停稳后下坐骑再离线。|Test slopes and turns unloaded. Stop and dismount before logout.
 catchlivestock betterentityinteraction|对准已驯化的小动物看抱取提示，先在空栏里试放。|Aim at a small tame animal for carry prompts. Try releasing it in an empty pen.
 chinesecompass|用罗盘核对朝向，记住营地相对地标的方向。|Take a compass bearing from a landmark back to camp.
 immersivemaps|拿已绘好的纸图按 P 打开标记列表，固定营地航点。|Hold a drawn map and press P to pin a waypoint for camp.
-chinesefarming|曲辕犁开地、三脚耧车播种。筒车先接短槽验证出水。|Try ploughing and drilling one row. Test a short flume from the noria.
+chinesefarming|按 H 搜「中国农耕」，可查农具组装、筒车水路和竹笼搬运。|Look up Chinese Farming in the handbook for tools, noria channels and bamboo carriers.
 cbr chiseledwallmounting chiseltools freeplace|先试一块雕墙。检查挂灯贴合、物件方向和拆下后的保留状态。|Test one carved wall. Check wall lights, item orientation and retention on removal.
 classesremoved seraphleveling|先试实际劳动再看特质变化。角色特质与领地任务分开记录。|Check trait changes after working. Personal traits are separate from territory credit.
 clickuptorches torchesheat|点亮后试取放一支火把。热量有限，夜间另备保暖衣物。|Test placing and collecting one torch. Pack warm clothing for the night.
+clothingzfightfix|衣物和盔甲叠穿时，模组会自动减少表面闪烁，无需制作额外部件。|The pack reduces flicker between overlapping clothes and armour automatically. No extra gear is needed.
+cookui|锅中先放一份食材，才能查看可做的菜与缺料。多锅共用一个配方面板。|Add an ingredient to see possible dishes and missing ingredients. All pots share one recipe panel.
 collisionflowfields evilinteractionrangehack integratedmodmanager yttenhancedinteractionfiltering|这些组件配合交通系统运行，无需单独制作。轨道交互异常时先确认准星目标。|Transport support components require no crafting. Check your target if interaction fails.
 comfybeds|床头避开烟道，预留两格和一侧起身通道。|Allow two spaces and a clear exit away from smoke.
 commercially vinconomy|先设置货物与交换条件，找同伴试买一件，核对库存和收款。|Set goods and terms. Test a single sale and check stock and payment.
@@ -38,16 +41,18 @@ flocks genelib|禽群要有觅食空间。分别记下亲代和幼畜性状。|L
 foodshelves offlinenospoil|给每类食物试一个架位。上线后核对保质期，先吃最早到期的。|Test shelf compatibility. Recheck freshness after logging in.
 foragersgamble wildfarmingfork|野食信息可能被隐藏。先辨认再食用，按植物类型查扩繁条件。|Wild foods may conceal traits. Identify before eating and check propagation.
 grasstoropes|分出一份干草留作点火，再查绳索和草箱用量。|Reserve tinder before spending grass on rope or storage.
-gunsofhistory|在游戏手册里按工作台筛选，核对木件和铸件是否配套。|Check matching wooden and cast parts at the in-game bench.
+gunsofhistory|枪匠工作台会显示零件状况。用手册反查虎钳、雕刻木件与铸模。|The gunsmith bench shows part condition. Look up the vise, carved parts and moulds in the handbook.
 herbalinfusions herbalmedicinals herbalsmokeables|分清食用、药用与熏香材料。按游戏物品说明核对加工状态和效果。|Separate beverage, medicine and incense ingredients. Check in-game processing states.
 icecycle|冬天采冰后先看冷柜接受的冰种。|Check compatible ice types before filling a cooler.
 spinningwheel|先用手纺锤出一份线，再上纺车和织机。|Make yarn with a spindle before scaling up to a wheel and loom.
 hideracks|一张皮上架后先用绳固定，再按工序刮皮。|Secure one hide with rope before scraping.
 immersivequicklimefork|检查石灰窑底座和炉箅，再按手册选择石料。|Check the kiln base and grate before selecting stone.
 immersivewoodworking loggingmod|整段树干占背包槽。落地去枝后截木，劈柴和锯板各用对应工位。|Save a bag slot for a trunk. Strip, cut and take logs to the right station.
-jsonpatcheslib launchergoauth serverbridge vsscpmod vsimgui komet|补丁、登录、联机或显示支持由整合包加载，玩家无需另找配方。|Patch, login, multiplayer and display support loads with the pack.
+jsonpatcheslib launchergoauth serverbridge vsimgui komet|补丁、登录、联机或显示支持由整合包加载，玩家无需另找配方。|Patch, login, multiplayer and display support loads with the pack.
+vsscpmod|装运石板前腾出相邻货位。随身石料过重会限制步行和骑乘。|Free up adjoining cargo slots before loading slabs. Heavy slabs restrict walking and mounting.
 kevinsfurniture|摆家具前看门扇和抽屉朝向，墙边留取用空间。|Check drawer and door direction before placing furniture by walls.
 longtermfood|远行前查肉干饼 Pemmican 配方，把口粮和留种作物分开。|Look up pemmican for long trips and keep rations apart from seed.
+modularbeds|要换寝具，空手按 Ctrl + 右键逐层拆下。铺床褥前先取下毯子。|Use Ctrl + right-click with an empty hand to remove bedding one layer at a time. Remove the blanket before fitting a topper.
 vsmechanicallocks|用备用门试锁，确认同伴持有匹配钥匙再封仓。|Try a spare door and verify partners have matching keys.
 naturalfertilizer ashes|用肥料桶处理收集物。灰烬先查用途，再比较施用前后的养分。|Process waste in fertilizer vessels. Check ash uses and compare nutrients.
 ovensmoking rusticcookery stickroast|区分烤棍、烤盘和炉内熏架。先查食材适配哪种设备。|Check which foods suit sticks, roasting dishes or oven smokers.
@@ -59,7 +64,6 @@ realsmokeqppatch realsmoke|室内先试烟道，雕刻过的转角要重新检�
 rkncrafting|控制设置搜索 RKN 制作修饰键。材料放错时空手按冲刺键加右键取回。|Find the RKN modifier in controls. Sprint and right-click empty-handed to retrieve a misplaced ingredient.
 seraphguide seraphguidepackage|手册里找新手教程，可单独练习采集与制作。领地任务仍按本页条件记账。|Use handbook tutorials for personal practice. Territory tasks use this page's conditions.
 seraphstatushud vsslssmod|按 C 悬停查看水量、胃内容物和伤情。喝水后先等吸收。|Hover stats in C to check hydration, stomach contents and wounds.
-sheydermod|画面效果可能改变夜间观感。检查照明时也要看火源状态。|Visual effects alter night lighting. Check the light source itself.
 shipwright walkableentities|试航前确认水深，船靠稳后再在甲板上卸货。|Check depth before launch. Moor before unloading on deck.
 simplevoicechat|在语音设置里测试输入设备、静音和邻近通话距离。|Test the microphone, mute control and proximity range.
 slowtox yangcoifix|饮品交互由整合包兼容处理。饮酒后留意持续醉意，出行另备淡水。|Check drink effects. Intoxication may persist, so pack fresh water.
@@ -72,7 +76,7 @@ survivalcomplements|装饰材料也可查生存配方，从成品追溯原料。
 tandemwaterwheelfix|多台水轮串接前逐台确认旋向。|Test each wheel's direction before connecting several.
 tankardsandgoblets|分装前核对杯子容量和液体名称。|Check cup capacity and liquid type before serving.
 toolsmith toolsmithweapons|主手拿工具头，副手拿柄材。装好后清空副手再完成组装。|Hold the head in your main hand and handle off hand. Clear the off hand to finish.
-tranqarrows|在游戏手册核对箭种与适用目标，先隔开家畜。|Check in-game arrow type and valid targets. Separate livestock first.
+tranqarrows|麻醉箭对玩家、首领和锈蚀生物无效。先清出围栏内的落脚处。|Tranquilliser arrows have no effect on players, bosses or rust creatures. Clear a landing spot inside the pen first.
 unbindhotkeys|在控制设置检查冲突，解绑后给常用动作补上新键。|Check conflicts in controls and rebind essential actions.
 vintagecanvas vsdirector|先试小画布。经参与者同意后用导演回放设置机位，预览短片再导出。|Test a small canvas. Agree on filming, set replay cameras and preview before export.
 vsinstrumentsreduxexpansionc vsinstrumentsredux|先用短曲测试音量与同步，再试 ABC 或 MIDI。|Check volume and synchronization before trying ABC or MIDI.
@@ -80,7 +84,6 @@ vsroofing|先做相邻两个坡面，检查屋脊和转角拼合。|Test adjoini
 vscngroundworks|先在营地出口试铺一段路基，核对工具提示与坡度。|Test a short road base by the gate and check slope and tool prompts.
 vscnlangpack vscnlangpackupdater chineselinebreak fontsettings|看不清手册时检查中文语言包版本、字体和换行设置。|Check language pack, font and wrapping if text is hard to read.
 vsscsmod|短按 Tab，在部落详情中选择「查看领地」核对边界和建造权。|Tap Tab and use Show territory in tribe details to check boundaries and build rights.
-vsslssmoddebug|生存模拟调试组件，无需玩家操作。|Survival diagnostics require no player action.
 yangtransport yttextendedrails|先核对轨距和站点方向。扩展岔路逐出口空车试跑。|Match gauge and station direction. Test each exit with an empty vehicle.
 ziplines|先建两端落脚平台，再对齐锚点，空载试行。|Build landings at both ends before lining up anchors and testing.
 precisepickedup|准星对准地上物品，空手右键精确拾取。|Aim at a dropped item and right-click with an empty hand.

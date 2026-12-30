@@ -55,11 +55,36 @@ Check(Territory.Outside.LabelFor("en") == "Wilderness · View only" && Territory
 var registry = File.ReadAllLines(Path.Combine(root, "tests/fixtures/registry.txt"))
     .Select(s => s.StartsWith('!') ? (s[1..], "entity") : s.StartsWith('@') ? (s[1..], "item") : (s, "block")).ToArray();
 var targets = new Targets(catalog, registry);
-Check(catalog.Cards.Count == 405 && catalog.Chapters.Length == 29, "catalog size");
+Check(catalog.Cards.Count == 430 && catalog.Chapters.Length == 30, "catalog size");
 Check(catalog.Chapters.All(c => !string.IsNullOrWhiteSpace(c.Sound) && c.SoundVolume is > 0 and <= 1)
     && catalog.Chapters.Select(c => c.Sound).Distinct().Count() == catalog.Chapters.Length,
     "each stage has a distinct sound and valid volume");
-Check(targets.Active.Count == catalog.Cards.Count, "every curated card resolves in recorded pack samples");
+Check(targets.Active.SetEquals(catalog.Cards.Values.Where(c => c.Event != "read").Select(c => c.Id)),
+    "every progress objective resolves in recorded pack samples");
+var hearth = new HashSet<string>();
+Check(!targets.Observe(hearth, "structure", "game:firepit-construct1") &&
+    !targets.Observe(hearth, "structure", "betterbonfires:bonfire-ashfall-cold") &&
+    targets.Observe(hearth, "structure", "betterbonfires:bonfire-hearthns-lit") &&
+    hearth.SetEquals(["fire", "hearthfire"]) &&
+    targets.Observe(hearth, "structure", "betterbonfires:bonfire-messns-embers") && hearth.Contains("messfire"),
+    "completed bonfires count across orientations, tinder and ashes do not");
+Check(targets.Observe(hearth, "structure", "betterbonfires:stonefirepit-cold") &&
+    !hearth.Contains("campkitchen") && targets.Observe(hearth, "ground", "game:bowl-black-fired") &&
+    hearth.Contains("campkitchen"), "stone firepit, twin hearth and displayed bowl complete the camp kitchen");
+var bedding = new HashSet<string>();
+Check(targets.Observe(bedding, "structure", "modularbeds:bed-unassembled-head-north") &&
+    !targets.Observe(bedding, "structure", "modularbeds:bed-nailed-head-north") &&
+    !targets.Observe(bedding, "structure", "modularbeds:bed-bare-head-north") &&
+    bedding.SetEquals(["bedframe"]), "loose, nailed and bare frames are not sleeping places");
+Check(targets.Observe(bedding, "structure", "modularbeds:bed-haypillowhay-head-north") &&
+    bedding.IsSupersetOf(["bed", "bedjoin", "madebed"]) &&
+    targets.Observe(bedding, "structure", "modularbeds:doublebed-feathercover-left-head-north") &&
+    !bedding.Contains("bunkhouse") &&
+    targets.Observe(bedding, "structure", "modularbeds:doublemattress-hay-left-head-north") &&
+    bedding.Contains("bunkhouse"), "fitted beds and standalone double mattresses earn distinct credit");
+var noBonfires = new Targets(catalog, registry.Where(r => !r.Item1.StartsWith("betterbonfires:")));
+Check(noBonfires.Active.Contains("foothold") && !noBonfires.Active.Contains("campkitchen"),
+    "the main campsite remains available without bonfires");
 Check(catalog.Cards.Values.All(c => c.Event != "get"), "no inventory conditions");
 var maps = new HashSet<string>();
 Check(!targets.Observe(maps, "structure", "immersivemapsapi:mountedmap-papyrus") &&
@@ -157,7 +182,7 @@ Check(catalog.Cards.Values.Select(c => c.Title).Distinct().Count() == catalog.Ca
 var coverage = JsonSerializer.SerializeToDocument(pack.Coverage);
 Check(coverage.RootElement.EnumerateArray().All(m => m.GetProperty("Note").GetString()!.Length > 8 &&
     m.GetProperty("NoteEn").GetString()!.Length > 8) && book.Notes(catalog.Cards["knap"]).Any(), "bilingual pack notes");
-Check(coverage.RootElement.GetArrayLength() == 154, "154 integration entries");
+Check(coverage.RootElement.GetArrayLength() == 155, "155 integration entries");
 Check(coverage.RootElement.EnumerateArray().All(m => m.GetProperty("Cards").EnumerateArray().All(c => catalog.Cards.ContainsKey(c.GetString()!))), "coverage references exist");
 var indexedMods = coverage.RootElement.EnumerateArray().ToDictionary(
     m => m.GetProperty("ModId").GetString()!,
@@ -373,7 +398,7 @@ Check(edited.Lessons[shared.Key].Zh == "独立教程" && changed.Guide.MainPath!
     "editing one tutorial preserves other cards sharing its lesson");
 var bytes = QuestPack.Compress(changed.Serialize());
 var copied = QuestPack.Unpack(bytes);
-Check(copied.Validate().Cards.Count == 405 && copied.Coverage!.Length == 154 &&
+Check(copied.Validate().Cards.Count == catalog.Cards.Count && copied.Coverage!.Length == pack.Coverage!.Length &&
     copied.Guide.Lessons.Last().Zh == "独立教程" && copied.Chapters[0].Cards[1].Plan!.Stages.Length == 3 &&
     copied.Serialize().SequenceEqual(changed.Serialize()), "compressed bilingual book round trip");
 Check(BookLanguage.Normalize(" PT_br ") == "pt-br" && BookLanguage.Valid("es-419") &&
@@ -428,7 +453,7 @@ try
     Check(store.Load(starterBytes).Chapters.Length == 2, "create default book on first server start");
     store.Save(pack.Serialize());
     Check(File.ReadAllBytes(file + ".bak").SequenceEqual(starterBytes) &&
-        new QuestPackFile(file).Load(starterBytes).Validate().Cards.Count == 405,
+        new QuestPackFile(file).Load(starterBytes).Validate().Cards.Count == catalog.Cards.Count,
         "backup and reload server book instead of replacing with starter");
     store.Save(changed.Serialize());
     Check(File.ReadAllBytes(file + ".bak").SequenceEqual(pack.Serialize()), "subsequent publish rotates backup");

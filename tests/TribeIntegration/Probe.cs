@@ -43,8 +43,9 @@ public sealed class Probe : ModSystem
     Check(true,"real vsscsmod method binding");
     var targets=Get(mod,"targets");
     var active=((IEnumerable)Get(targets,"Active")).Cast<string>().Count();
-    var count=((IDictionary)Get(Get(mod,"Tree"),"Cards")).Count;
-    Check(active==count,$"{count} cards available");
+    var cards=(IDictionary)Get(Get(mod,"Tree"),"Cards");
+    var count=cards.Values.Cast<object>().Count(c=>(string)Get(c,"Event")!="read");
+    Check(active==count,$"{active} of {count} progress objectives available");
     var matches=targets.GetType().GetMethod("Matches",Instance)!;
     bool Matches(string action,string code)=>(bool)matches.Invoke(targets,[action,code])!;
     var outputs=api.World.GridRecipes.Where(r=>r.Enabled)
@@ -68,7 +69,6 @@ public sealed class Probe : ModSystem
 
     var recipes=Activator.CreateInstance(asm.GetType("VssttMod.QuestRecipes")!,api.World)!;
     var lookup=recipes.GetType().GetMethod("For")!;
-    var cards=(IDictionary)Get(Get(mod,"Tree"),"Cards");
     var products=recipes.GetType().GetMethod("Products")!;
     var sets=cards.Keys.Cast<string>().ToDictionary(k=>k,k=>(GridRecipe[])lookup.Invoke(recipes,[cards[k]])!);
     var totals=sets.ToDictionary(k=>k.Key,k=>k.Value.Length);

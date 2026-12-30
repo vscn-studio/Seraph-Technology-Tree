@@ -110,7 +110,7 @@ System.Func<IServerPlayer, BlockPos,
 
 `scripts/make-catalog.py` 维护科技定义和模组关联。先把 `VS_PACK` 设为整合包模组 ZIP 所在目录，运行 `python -X utf8 scripts/make-catalog.py --check`，可直接比对当前整合包与独立任务包。去掉 `--check` 会更新 `books/seraph/questbook.json` 的 Chapters 和 Coverage，保留翻译、图标、配方、结构与教程。脚本排除科技树自身和独立的成就模组。
 
-常规测试使用 [tests/fixtures/registry.txt](tests/fixtures/registry.txt) 中从 1.22.8 整合包注册表提取的 575 个真实代码样本。无前缀的行代表方块，感叹号开头的行代表实体，@ 开头的行代表地图物品。新增条件时，应从实际加载后的注册表中补充对应样本。生成脚本会逐条检查目标模式是否有样本。样本覆盖检查不能证明其他整合包也加载了这些内容。
+常规测试使用 [tests/fixtures/registry.txt](tests/fixtures/registry.txt) 中从 1.22.8 整合包注册表提取的 617 个真实代码样本。无前缀的行代表方块，感叹号开头的行代表实体，@ 开头的行代表地图物品。新增条件时，应从实际加载后的注册表中补充对应样本。生成脚本会逐条检查目标模式是否有样本。样本覆盖检查不能证明其他整合包也加载了这些内容。
 
 ### 任务书与物品渲染
 
@@ -135,7 +135,7 @@ System.Func<IServerPlayer, BlockPos,
 | 项目 | 用途 |
 | --- | --- |
 | [Preview](tests/Preview) | Windows 下离屏检查卡片、滚动条、聊天链接、三档缩放、配方与材料点击、指令权限及音效。输出到 `artifacts`，使用原版窗口控件，聊天背景为模拟显示 |
-| [TribeIntegration](tests/TribeIntegration) | 在装有科技树、原 405 卡任务包、文明模拟和匹配整合包的隔离服中验证部落权限、身份、科技可用性、教程材料、配方覆盖与指令注册情况 |
+| [TribeIntegration](tests/TribeIntegration) | 在装有科技树、独立任务书、文明模拟和匹配整合包的隔离服中验证部落权限、身份、可判定任务、教程材料、配方覆盖与指令注册情况。纯阅读卡不计入可判定任务 |
 | [SaveLifecycle](tests/SaveLifecycle) | 在只装科技树和该测试模组的隔离服中，连续启动同一测试世界两次，验证科技记录恢复 |
 
 两个服务端测试模组仅用于独立的临时数据目录。将对应项目输出的 DLL 和同目录的 `modinfo.json` 放入测试服 `Mods` 下单独的子目录。结果写入服务端数据目录下的 `vssttmod-tests`。SaveLifecycle 会写入测试标记并自动关闭服务器，切勿装入正式世界。

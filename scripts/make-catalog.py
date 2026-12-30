@@ -40,12 +40,28 @@ def card(id,parent,title,flavor,goal,codes,mods='',event='structure',tip='',grou
     entry=dict(Id=id,Parent=parent,Title=title,Flavor=flavor,Goal=goal,Tip=tip or tips[event],Event=event,Codes=codes,Mods=mods)
     if ground:entry['GroundStorage']=True
     chapters[-1]['Cards'].append(entry)
+# Match completed hearths only. The two long designs also register an ns orientation.
+hearths = {
+    'stonefire': 'betterbonfires:stonefirepit-*',
+    'twigfire': 'betterbonfires:bonfire-twigs-*',
+    'coalfire': 'betterbonfires:bonfire-roast-*',
+    'tripodfire': 'betterbonfires:bonfire-tripod-*',
+    'hearthfire': 'betterbonfires:bonfire-hearth*-*',
+    'messfire': 'betterbonfires:bonfire-mess*-*',
+    'kilnfire': 'betterbonfires:bonfire-kiln-*',
+    'beaconfire': 'betterbonfires:bonfire-beacon-*',
+}
 chapter('星火初燃','石器、营火与第一间能遮风的屋子','block/torch',0.65)
 card('knap','','石器打制','石器时代','在领地内摆出石器打制面','game:knappingsurface*',tip='在领地内用燧石开始打制。摆出打制面即可，无需先做出工具。')
-card('fire','knap','篝火取暖','别让火灭了','在领地内架起篝火','game:firepit-* vsslssmod:stonefirepit*')
+card('fire','knap','篝火取暖','别让火灭了','在领地内建成火堆、围石篝火或营火炉床',
+     ['game:firepit-cold','game:firepit-lit','game:firepit-extinct',*hearths.values()],'betterbonfires',tip='搭好炉床即可。只铺引火草或只放一部分燃料还不算建成。')
 card('grassbox','fire','草编储物','家当就这么点','安置一只草编箱','grasstoropes:grasschest*','grasstoropes')
 card('storage','fire','物资储藏','别再扔地上了','建起箱子、篮子或储物容器','game:chest-* game:stationarybasket* game:storagevessel-*','carryon carryonlib storagetweaks cartcarryonpatch')
-card('bed','storage','床铺搭设','今晚有床睡','放下一张床或草铺','game:bed-* game:strawbedding* comfybeds:bed-* kevinsfurniture:furroll*','comfybeds')
+card('bed','storage','床铺搭设','今晚有床睡','放下床铺、床垫或铺好模块化床',
+     'game:bed-* game:strawbedding* comfybeds:bed-* kevinsfurniture:furroll* '
+     'modularbeds:featherroll-* modularbeds:springroll-* modularbeds:doublemattress-* '
+     'modularbeds:*bed-hay* modularbeds:*bed-feather* modularbeds:*bed-spring*',
+     'comfybeds modularbeds vsslssmod',tip='模块化床须铺上床垫。只摆床架、钉好空架或在地上躺下都不算。')
 card('rack','storage','工具收纳','各就各位','架起工具架','game:toolrack-*','precisepickedup')
 card('torch','fire','火把照明','黑夜退散','在墙上或地上立起火把','game:torch-*','clickuptorches torchesheat')
 card('trap','fire','设笼捕鱼','愿者上钩','布设渔篓或堰式鱼笼','primitivesurvival:fishbasket-* primitivesurvival:fishbasketinwater* primitivesurvival:weirtrap*','primitivesurvival')
@@ -71,7 +87,7 @@ card('mold','kiln','工具铸模','铸就开端','在领地中安放工具铸模
 card('copper','mold','铜砧锻造','铜器时代','安放一座铜砧','game:anvil-copper')
 card('forge','copper','锻炉','炉火纯青之前','建起锻炉','game:forge*')
 card('bronze','forge','青铜锻造','合金这回事','安放锡青铜、铋青铜或黑青铜砧','game:anvil-tinbronze* game:anvil-bismuthbronze* game:anvil-blackbronze*')
-card('lantern','copper','提灯照明','一灯初明','在领地中安放提灯','game:lantern-*','oillampsanywhere candela sheydermod')
+card('lantern','copper','提灯照明','一灯初明','在领地中安放提灯','game:lantern-*','oillampsanywhere candela')
 card('key','bronze','钥匙铸模','家门钥匙','安置钥匙铸模','vsmechanicallocks:keymold*','vsmechanicallocks',ground=True)
 card('workbench','bronze','工具匠工作台','工欲善其事','建立工具匠工作台','toolsmith:workbench*','toolsmith toolsmithweapons')
 card('grind','workbench','刃具研磨','磨刀不误砍柴工','安置磨刀石设施','toolsmith:grindstone* game:grindingwheel*')
@@ -84,12 +100,13 @@ chapter('田园有约','耕种、畜牧与越冬的准备','block/plant',1)
 card('field','foothold','开垦耕地','种瓜得瓜','领地中拥有耕地','game:farmland-*','farmingrevamped invfarming terraprety ashes')
 card('crop','field','作物栽培','春种一粒粟','领地中已有栽种作物','game:crop-* pemmican:crop-* herbalmedicinals:crop-*','longtermfood herbalmedicinals')
 card('irrigate','field','农田灌溉','田里不靠天','建造灌溉容器或沟渠','primitivesurvival:irrigationvessel* primitivesurvival:furrowedland*','primitivesurvival')
-card('noria','irrigate','筒车提水','水往高处走','安放中式筒车轮毂或总成','chinesefarming:noria-* chinesefarming:noriacomplete* chinesefarming:noriahub*','chinesefarming')
+card('noria','irrigate','筒车提水','水往高处走','安放筒车底座、轮毂或整机','chinesefarming:noria-* chinesefarming:noriacomplete* chinesefarming:noriahub*','chinesefarming')
 card('compost','field','堆肥','肥水不流外人田','建起堆肥堆或堆肥槽','naturalfertilizer:manurepile* vsslssmod:compostdung-* cottageindustry:compostbay*','naturalfertilizer')
 card('bees','crop','养蜂','嗡嗡嗡有限公司','安放蜂箱','game:skep-*')
 card('trough','field','牲畜饲喂','开饭铃响了','为牲畜建起食槽','game:trough-*','catchlivestock betterentityinteraction')
 card('nest','trough','禽巢搭建','先有鸡还是先有窝','安放鸡窝或巢箱','game:henbox* genelib:nestbox','genelib flocks')
-card('hutch','trough','竹笼饲养','笼里乾坤','安置竹笼','chinesefarming:bamboocage*','chinesefarming')
+card('hutch','trough','镂空竹笼','笼里乾坤','在领地内放下镂空竹笼','chinesefarming:bamboocage*','chinesefarming')
+card('tranq','hutch','搬运昏睡动物','醒来之前要到家','把昏睡的动物送进围栏',[],'tranqarrows',event='read',tip='留意肩扛提示中的苏醒时间。搬运动物不计入领地进度。')
 card('mushroom','crop','菌菇培育','蘑菇不是天上掉的','安放蘑菇培养基','wildfarmingfork:mushroomsubstrate*','wildfarmingfork foragersgamble')
 card('slaughter','trough','屠宰加工','庖丁的工作间','建成屠宰台','butchering:butchertable*','butchering butcheringseraphlevelingcompatibility')
 card('smokefood','slaughter','肉类熏制','把秋天存起来','建成熏肉架或熏制设施','butchering:smokingrack* primitivesurvival:smoker-*','butchering')
@@ -130,6 +147,7 @@ card('pump','well','手压水泵','一压一口甘泉','建造手压水泵底座
 card('filter','pump','饮水净化','清清白白一杯水','安置过滤锅或水处理设施','vsslssmod:filterpot vsslssmod:watertreatment','vsslssmod')
 card('latrine','well','厕所建造','文明从这里开始','建造厕所','vsslssmod:latrine','vsslssmod')
 card('bath','filter','沐浴设施','把风尘洗一洗','建造木浴桶或铜浴缸','vsslssmod:bathtub vsslssmod:copperbathtub','vsslssmod')
+card('ashsoap','bath','火灰制皂','灶灰也有用','用火堆灰烬制碱液，再用木桶制皂',[],'vsslssmod betterbonfires',event='read',tip='看清桶内产物再密封。制皂是操作指南，不计入公共卫生的建设条件。')
 card('chimney','fire','烟囱排烟','让烟往高处走','建造生活模拟烟囱','vsslssmod:chimney vsslssmod:chimney-*','realsmoke realsmokeqppatch vsslssmod')
 card('tea','oven','陶壶煮茶','先喝口茶再说','安置陶茶壶','herbalinfusions:clayteapot','herbalinfusions slowtox yangcoifix',ground=True)
 card('dryherbs','tea','草药晾晒','留住一缕草木香','建造草药晾架','herbalinfusions:dryingframe-* herbalinfusions:dryingframewall-*','herbalinfusions')
@@ -143,7 +161,7 @@ card('comfort','bed','家具陈设','陋室也有春天','安置家具柜或床�
 card('publichealth','bath','公共卫生','安居才能乐业','建好取水、净水、如厕和沐浴设施',['well','filter','latrine','bath'],event='all')
 chapter('山河与归途','道路、建筑与航行的准备','block/planks',0.84)
 card('path','foothold','道路铺设','路是走出来的','修建石路或夯土路','game:stonepath-* game:packeddirt desirepaths:soilpath-*','desirepaths fastpackeddirtpaths footprints')
-card('scaffold','path','脚手架搭建','再往高处搭一层','搭设施工脚手架','scaffolding:scaffolding-*','scaffolding easybuilding buildwright buildwrightserver')
+card('scaffold','path','脚手架搭建','再往高处搭一层','搭设施工脚手架','scaffolding:scaffolding-*','scaffolding easybuilding')
 card('chisel','scaffold','微方块雕刻','一凿一世界','在领地内雕刻微方块','game:chiseledblock* game:microblock*','chiseltools chiseledwallmounting freeplace')
 card('roof','scaffold','屋顶铺设','屋上有瓦，心里不慌','铺设屋顶结构的方块','vsroofing:roof-* game:slantedroofing* bricklayers:slantedroofing*','bricklayers vsroofing')
 card('garden','path','花坛营造','篱边自有小天地','建造花坛','flowerbeds:flowerbed-* flowerbeds:flowerbedlow-* flowerbeds:flowerbedhalfraised-*','flowerbeds seasonalflowers duncansgrass')
@@ -151,6 +169,7 @@ card('gate','roof','城门防御','一夫当关','建造闸门、吊桥或城门
 card('bridge','path','绳桥架设','天堑变通途','搭建绳桥','ziplines:ropebridge-* primitivesurvival:monkeybridge-*','ziplines')
 card('rope','bridge','绳索攀登','山高自有攀登处','固定攀爬绳或岩钉','ziplines:climbingrope-* ziplines:piton-*','ziplines crawlanddive')
 card('cart','path','车架装配','商队出发之前','放置车架建筑','cartwrightscaravan:cartcarcass*','cartwrightscaravan mountlogoutguard')
+card('horsehaul','cart','马辕挂车','让马儿搭把手','给成年马装马辕，挂接手推车',[],'vsscpmod equusferus cartwrightscaravan',event='read',tip='挂接动作不计入领地进度。先空车试走，再装货。')
 card('waymap','compass','绘制纸图','把回家的路画下来','主手持已绘制的纸莎草或羊皮纸地图','immersivemaps:map-papyrus immersivemaps:map-parchment','immersivemaps immersivemapsapi',event='map',tip='在有建造权的领地内，主手拿起绘制好的普通纸图。空白图不计入。')
 card('naval','waymap','船首装饰','愿乘长风','安置船首像，为船坞作准备','shipwright:agedfigurehead-*','shipwright walkableentities equusferus',ground=True)
 card('weather','waymap','气温预报','观天知冷暖','安放时序温度预报仪','dynamicseasonaltemperature:temporaltempforecaster*','dynamicseasonaltemperature betterandimprovedweather2 icecycle')
@@ -244,7 +263,8 @@ card('resin','logsaw','树脂收集','林中的琥珀','安放树脂架','loggin
 card('tar','resin','木焦油收集','松香留在罐中','放置带孔陶罐或焦油罐','immersivewoodworking:perforatedpot* immersivewoodworking:tarpot*','immersivewoodworking',ground=True)
 card('slab','trunks','半木铺板','一木两用','铺设半圆木板','immersivewoodworking:halflogslab*','immersivewoodworking')
 card('rubble','stone','碎石收集','碎石也有用','安置碎石储仓','stonequarry:rubblestorage*','stonequarryrepckfipil')
-card('cutrock','rubble','整石存放','留一块好石料','放置采石场石板','stonequarry:stoneslab-*','stonequarryrepckfipil')
+card('cutrock','rubble','整石存放','留一块好石料','放置采石场石板','stonequarry:stoneslab-*','stonequarryrepckfipil vsscpmod')
+card('firequarry','stone','火烧采石','趁岩石还热','在领地内亲手敲碎一块裂岩','game:crackedrock-*','betterbonfires',event='break',tip='判定的是开采裂岩。仅加热、浇水或让岩石直接碎落都不能代替这一步。')
 card('blast','rubble','爆破采石','开山之前','布设岩石爆破弹','primitivesurvival:rockblastingbomb* game:bomb-*','primitivesurvival')
 card('copperore','rubble','铜矿开采','山壁上一点绿','在领地内开采含自然铜的矿石','game:ore-*-nativecopper-*',event='break',tip='有建造权限的成员须在领地内亲自开采对应矿石。')
 card('coalore','copperore','煤层开采','地下的燃料','开采褐煤、烟煤或无烟煤矿石','game:ore-lignite-* game:ore-bituminouscoal-* game:ore-anthracite-*',event='break',tip='有建造权限的成员须在领地内亲自开采对应矿石。')
@@ -255,6 +275,9 @@ chapter('四时农事','果木、田间水利与谷仓设施','block/leafy-picki
 card('cutting','crop','浆果扦插','一枝也能成园','插下浆果灌木插枝','game:fruitingbushcutting-*',event='place')
 card('orchard','cutting','果树育苗','多年后乘凉','在领地栽下果树插枝','game:fruittree-cutting',event='place')
 card('hive','cutting','蜂群入巢','新邻居嗡嗡叫','领地内拥有住进蜂群的蜂箱','game:skep-*-populated-*')
+card('plough','field','曲辕犁翻土','把田垄推直','用曲辕犁翻出三行相邻耕地',[],'chinesefarming',event='read',tip='农具本身不计进度。翻出的耕地可完成「开垦耕地」。')
+card('seeder','plough','三脚耧车','三行一道走','沿中间一垄播种，试用挽具牵引',[],'chinesefarming',event='read',tip='耧车本身不计进度。种下的作物可完成「作物栽培」。')
+card('pole','seeder','竹扁担挑运','两头都是收成','将箱笼挂在扁担两端并挑起',[],'chinesefarming',event='read',tip='扁担是可搬动的实体。要记录竹笼，请另将空笼放在领地内。')
 card('flume','noria','水槽引流','一渠清水','安装筒车引水槽','chinesefarming:noriaflume-*','chinesefarming')
 card('sluice','flume','田间水闸','开合有时','安装筒车水闸','chinesefarming:noriagate-*','chinesefarming')
 card('hay','cutting','干草打捆','冬天的口粮','存放干草块或捆扎草包','game:hay-* cottageindustry:haybale','cottageindustry')
@@ -337,6 +360,7 @@ card('teahouse','teashelf','茶坊开张','请坐，喝茶','备齐草药箱、�
 chapter('岁月成酿','蒸馏、调配、陈年与窖藏','block/barrelopen',0.6)
 card('boiler','press','煮醪锅炉','汽从锅起','安装立式锅炉','game:verticalboiler-*')
 card('condenser','boiler','冷凝收集','化汽为滴','安装冷凝器','game:condenser-*')
+card('freshwater','condenser','海水取淡','盐留锅底，水入桶中','收集冷凝水并核对水质',[],'vsslssmod',event='read',tip='要看接收容器的水质说明。设备建设进度由前两项分别记录。')
 card('largevessel','boiler','大桶发酵','多酿一季','安放大型发酵桶','herbalinfusions:largefermentingvat*','herbalinfusions')
 card('still','largevessel','金属蒸馏头','收拢酒汽','安装青铜或铁制蒸馏头','herbalinfusions:bronzestillhead* herbalinfusions:ironstillhead*','herbalinfusions')
 card('worm','still','金属冷凝桶','绕几圈便凉','安放青铜或铁制盘管冷凝桶','herbalinfusions:bronzewormtub* herbalinfusions:ironwormtub*','herbalinfusions')
@@ -384,7 +408,7 @@ card('boardwalk','timber','栈道通行','湿地不湿鞋','铺设木道、石�
 card('house','shingle','梁稳瓦齐','顶上再无漏雨','备齐梁柱、梯道、屋面收边和玻璃采光','frame ladder shingle glasswork',event='all')
 
 chapter('精雕细作','雕刻投影与功能方块修饰','block/rock-hit-pickaxe',0.42)
-card('projector','chisel','雕刻投影','依样下凿','放置雕刻投影仪','chiseltools:chiselprojector*','buildwright chiseltools')
+card('projector','chisel','雕刻投影','依样下凿','放置雕刻投影仪','chiseltools:chiselprojector*','chiseltools')
 card('carvedanvil','projector','雕纹铁砧','锤下有花纹','放置雕刻砧座','chiseltools:chiseledanvil*','chiseltools')
 card('carvedforge','carvedanvil','雕纹锻炉','炉边刻痕','安装雕刻锻炉','chiseltools:chiseledforge*','chiseltools')
 card('carvedfire','projector','雕纹火塘','石围炉边','安装雕刻火塘或烟囱','chiseltools:chiseledfirepit* chiseltools:chiseledchimney*','chiseltools')
@@ -435,7 +459,7 @@ card('crate','storage','装箱分拣','贴签再入库','放置板条箱、标�
 card('produce','crate','农产分装','刚从田里来','安放农产箱、麻袋或柳条篮','cottageindustry:producecrate cottageindustry:sack cottageindustry:wickerbasket','cottageindustry')
 card('textile','crate','布匹收纳','整匹摊开','安装布架、绳架或毛毯架','purposefulstorage:clothrack* purposefulstorage:roperack* purposefulstorage:blanketrack*','purposefulstorage')
 card('pelts','textile','毛皮存放','大小分开','放置毛皮架','purposefulstorage:peltrack*','purposefulstorage')
-card('wardrobe','textile','衣橱整理','换季不慌','放置衣橱或裤架','purposefulstorage:wardrobe* purposefulstorage:pantsrack* kevinsfurniture:wardrobe*','purposefulstorage kevinsfurniture')
+card('wardrobe','textile','衣橱整理','换季不慌','放置衣橱或裤架','purposefulstorage:wardrobe* purposefulstorage:pantsrack* kevinsfurniture:wardrobe*','purposefulstorage kevinsfurniture clothingzfightfix')
 card('accessory','wardrobe','衣饰挂放','从头到脚','安装帽架、鞋架、手套架或腰带钩','purposefulstorage:hatrack* purposefulstorage:shoerack* purposefulstorage:gloverack* purposefulstorage:belthooks* kevinsfurniture:shoerack*','purposefulstorage kevinsfurniture')
 card('jewel','wardrobe','首饰展架','小物有托','放置项链座或勋章架','purposefulstorage:necklacestand* purposefulstorage:medallionrack*','purposefulstorage')
 card('saddle','pelts','鞍具收存','卸鞍歇脚','安放马鞍架或滑翔翼挂架','purposefulstorage:saddlerack* purposefulstorage:glidermount*','equusferus purposefulstorage')
@@ -495,13 +519,34 @@ card('terminus','returnbase','终点传送器','寻回足迹','安放终点传�
 card('ward','rickety','裂隙防护','挡住不速之客','建造裂隙防护装置','game:riftward')
 card('wayfarer','terminus','远行准备','出门也要有归途','备齐地图、罗盘、船首雕像和基地返回装置','waymap compass figurehead returnbase',event='all')
 
+chapter('围炉安寝','从枝火到四锅合灶，从木床架到双人床','effect/cooking',0.4)
+card('twigfire','fire','荒径枝火','四根木棍过一夜','搭起荒径枝火',hearths['twigfire'],'betterbonfires')
+card('coalfire','twigfire','炭床直烤','一层红炭','搭起炭床直烤炉床',hearths['coalfire'],'betterbonfires')
+card('stonefire','twigfire','围石篝火','石头围住一圈暖意','将原版火堆升级为围石篝火',hearths['stonefire'],'betterbonfires',tip='认准「围石篝火」。给其他炉床加可拆围石不会完成此项。')
+card('tripodfire','twigfire','三足架锅','今夜有汤','建成三足架锅炉床',hearths['tripodfire'],'betterbonfires')
+card('hearthfire','tripodfire','双锅营火','一边煨汤，一边炖肉','建成双锅营火炉床',hearths['hearthfire'],'betterbonfires cookui')
+card('cookcheck','hearthfire','对锅查菜谱','还差哪一味','在多锅营火中切换配方提示',[],'cookui betterbonfires',event='read',tip='配方提示由客户端显示。查看提示和做出菜肴都不单独计进度。')
+card('messfire','hearthfire','长灶与烤串','给烤串留个位子','建成长灶与烤串炉床',hearths['messfire'],'betterbonfires')
+card('kilnfire','messfire','泥炭合灶','四口锅一起开','建成泥炭合灶炉床',hearths['kilnfire'],'betterbonfires cookui')
+card('beaconfire','coalfire','斜搭大火堆','远处也看得见','建成斜搭大火堆',hearths['beaconfire'],'betterbonfires')
+card('campkitchen','hearthfire','营地开伙','来盛一碗','备齐围石篝火、双锅营火和烧制的陶碗','stonefire hearthfire bowl',event='all')
+card('bedframe','bed','单人床架','先把木料锯齐','放下普通、板条或加固单人床架','modularbeds:bed-* modularbeds:slattedbed-* modularbeds:sturdybed-*','modularbeds attributerenderinglibrary')
+card('bedjoin','bedframe','钉床铺垫','锤声停了就能睡','给组装好的单人床铺上床垫',
+     [f'modularbeds:{frame}-{pad}*' for frame in ('bed','slattedbed','sturdybed') for pad in ('hay','feather','spring')],
+     'modularbeds',tip='单人床架已装干草床、羽毛床垫或弹簧床垫才算完成。单放床垫不算。')
+card('bedroll','bedframe','随行床垫','在路上也睡个好觉','把羽毛或弹簧床垫单独铺在地上','modularbeds:featherroll-* modularbeds:springroll-*','modularbeds')
+card('doublepad','bedroll','双人床垫','两张拼成一张','在地上单独铺开双人床垫','modularbeds:doublemattress-*','modularbeds')
+card('doubleframe','bedframe','双人床架','并肩看星星','放下任一款双人床架','modularbeds:doublebed-* modularbeds:doubleslattedbed-* modularbeds:doublesturdybed-*','modularbeds attributerenderinglibrary')
+card('madebed','bedjoin','添枕加毯','枕边留一盏灯','给模块化床加装枕头或毯子','modularbeds:*bed-*pillow* modularbeds:*bed-*cover*','modularbeds',tip='单人床、双人床都可以。只装床垫或绗缝床褥还需添枕头或毯子。')
+card('bunkhouse','madebed','客舍留宿','给过路人留个铺','备齐铺垫的单人床、双人床架、双人床垫，并添枕或毯','bedjoin doubleframe doublepad madebed',event='all')
+
 dest=ROOT/'books/seraph/questbook.json'
 # Every installed mod has a named connection. Infrastructure stays informational.
 for ch in chapters:
  for c in ch['Cards']:
   c['Mods'].extend({
    'knap':['toolsmith'], 'fire':['loggingmod','vsslssmod','realsmoke'],
-   'jonas':['craftablelocusts'], 'publichealth':['vsslssmoddebug']
+   'jonas':['craftablelocusts'], 'publichealth':['vsslssmod']
   }.get(c['Id'],[]))
 attached={}
 for ch in chapters:
@@ -526,6 +571,8 @@ for group,mods in groups.items():
 # Catch additions to the pack explicitly so changes require an intentional choice.
 unmapped=set(scan)-set(attached)
 if unmapped:raise SystemExit('Missing integration assignments '+str(sorted(unmapped)))
+stale=set(attached)-set(scan)
+if stale:raise SystemExit('Remove obsolete integration assignments '+str(sorted(stale)))
 notes={}
 for line in (ROOT/'scripts/pack-notes.txt').read_text(encoding='utf8').splitlines():
  ids,zh,en=line.split('|')
@@ -556,11 +603,11 @@ for ch in chapters:
     ch.update({key:old[key] for key in ('NameEn','ThemeEn') if key in old})
     for c in ch['Cards']:
         old=existing.get(c['Id'],{})
-        c.update({key:old[key] for key in ('TitleEn','GoalEn','TipEn','FlavorEn','Icon','Recipes','Plan') if key in old})
+        c.update({key:old[key] for key in ('TitleEn','FlavorEn','GoalEn','TipEn','Icon','Recipes','Plan') if key in old})
 if args.check:
     if book['Chapters']!=chapters or book['Coverage']!=coverage:
         raise SystemExit(f'Out of date: {dest}')
 else:
     book.update(Chapters=chapters,Coverage=coverage)
-    dest.write_text(json.dumps(book,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+    dest.write_bytes((json.dumps(book,ensure_ascii=False,indent=2)+'\n').encode('utf8'))
 print(len(chapters),'chapters',sum(len(x['Cards']) for x in chapters),'cards',len(coverage),'mods')

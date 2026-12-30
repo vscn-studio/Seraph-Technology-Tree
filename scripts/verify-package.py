@@ -34,7 +34,7 @@ with zipfile.ZipFile(path) as z:
  assert pack['Format']==1 and 'Commands' not in pack and 'Commands' not in starter
  tree=pack['Chapters']
  ids={card['Id'] for ch in tree for card in ch['Cards']}
- assert len(ids)==405 and len(tree)==29
+ assert len(ids)==430 and len(tree)==30
  for name in names:
   if name.startswith('assets/'):assert z.read(name)==(root/name).read_bytes(),name
  book=pack['Guide']
@@ -50,6 +50,6 @@ with zipfile.ZipFile(path) as z:
  assert len(set(lessons))==len(lessons)
  assert set(lessons)=={c['Id'] for ch in tree for c in ch['Cards'] if c['Event']!='all'}
  coverage=pack['Coverage']
- assert len(coverage)==154 and len({m['ModId'] for m in coverage})==154
+ assert len(coverage)==155 and len({m['ModId'] for m in coverage})==155
  assert all(set(m['Cards'])<=ids for m in coverage)
  print('Package verified',info['version'],len(tree),'chapters',len(ids),'cards','one introduction',len(lessons),'guided tasks',len(coverage),'mods',len(names),'entries')

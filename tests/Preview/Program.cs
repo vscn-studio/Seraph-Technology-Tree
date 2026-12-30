@@ -129,7 +129,9 @@ class Program
             Invoke("Join",reader);
             Check(replies["reader"] is TreeSnapshot { CanEdit:false, BookVersion:1, Book:not null } &&
                 replies["author"] is TreeSnapshot { CanEdit:true, BookVersion:1, Book:not null }, "per-player join");
-            var request = new BookSave { BaseVersion=1, Data=QuestPack.Compress(Pack.Serialize()) };
+            var book = Pack;
+            int expectedCount = book.Validate().Cards.Count;
+            var request = new BookSave { BaseVersion=1, Data=QuestPack.Compress(book.Serialize()) };
             Invoke("SaveBook",reader,request);
             Check(replies["reader"] is BookError { Reason:"edit-denied" },"reader publish denied");
             author.Privileged=false;
@@ -142,8 +144,8 @@ class Program
             Invoke("SaveBook",author,request);
             Check(replies["author"] is TreeSnapshot { Saved:true, BookVersion:2 } &&
                 replies["reader"] is TreeSnapshot { Saved:false, BookVersion:2, Book: { } data } &&
-                QuestPack.Unpack(data).Validate().Cards.Count==405 &&
-                mod.Tree.Cards.Count==405 && file.Load([]).Validate().Cards.Count==405,
+                QuestPack.Unpack(data).Validate().Cards.Count==expectedCount &&
+                mod.Tree.Cards.Count==expectedCount && file.Load([]).Validate().Cards.Count==expectedCount,
                 "server broadcast, file and progress catalog agree");
             Invoke("SaveBook",author,request);
             Check(replies["author"] is BookError { Reason:"edit-conflict" }, "stale revision rejected");
@@ -458,7 +460,7 @@ class Program
         protocols["chattype"] = link => typed = link.Href;
         var items=new QuestItems(api,catalog);
         foreach (var id in catalog.Cards.Keys) items.Render(window,id,40,40,32,.016f);
-        Check(drawn==405 && items.Get("knap")!.Itemstack!.Collectible.Code.Path=="flint", "runtime icons");
+        Check(drawn==catalog.Cards.Count && items.Get("knap")!.Itemstack!.Collectible.Code.Path=="flint", "runtime icons");
         int plans=0;
         foreach (var plan in catalog.Cards.Values.Select(c => c.Plan).OfType<QuestBlueprint.Plan>().Distinct())
         {
@@ -541,7 +543,8 @@ class Program
             Check(click.Handled,"directory click");
             mx=my=-1;
         }
-        Row(1,.87); Check(list.items.Count>30 && list.items[1].Value=="-", "expand");
+        int collapsedRows = 1 + catalog.Chapters.Length;
+        Row(1,.87); Check(list.items.Count==collapsedRows+catalog.Chapters[0].Cards.Length && list.items[1].Value=="-", "expand");
         Frame("tree");
         var cells=(Dictionary<string,GuiElementMainMenuCell>)typeof(TechnologyCanvas).GetField("cells",Fields)!
             .GetValue(tree.SingleComposer.GetElement("canvas"))!;
@@ -561,7 +564,7 @@ class Program
         mx=iconX; my=iconY;
         Check(CoversIcon(false) && rowShades.Count(r=>!r.Hover)==2,"expanded group and selected task");
         dialogs.OfType<QuestPageDialog>().Single().TryClose();
-        Row(1,.87); Check(list.items.Count==30 && list.items[1].Value=="+", "collapse");
+        Row(1,.87); Check(list.items.Count==collapsedRows && list.items[1].Value=="+", "collapse");
         Row(0,.1);
         var page=dialogs.OfType<QuestPageDialog>().Single();
         Check(!tree.ShouldReceiveRenderEvents() && page.IsOpened(),"separate introduction");
@@ -742,8 +745,8 @@ class Program
         mx=my=-1;
         Frame("task");
         Check(double.IsFinite(page.SingleComposer.GetRichtext("body").Bounds.absY), "full tutorial visible");
-        Check(page.SingleComposer.GetRichtext("materials").Components.OfType<ItemstackTextComponent>().Count()==4,
-            "clickable grass, stick, firewood and firestarter");
+        Check(page.SingleComposer.GetRichtext("materials").Components.OfType<ItemstackTextComponent>().Count()==5,
+            "clickable grass, stick, firewood, firestarter and twig fire");
         void ClickStack(string element, int component, string item, int divisions=1)
         {
             var rich=page.SingleComposer.GetRichtext(element);
@@ -1144,7 +1147,7 @@ class Program
             "discard reloads server book and reader cannot edit");
         tree.TryClose();
         foreach(var texture in textures.Values) texture.Dispose();
-        Console.WriteLine($"PASS {language} {scale}x editor, directory drag, draft and sync, 405 icons, {plans} structures, navigation and audio");
+        Console.WriteLine($"PASS {language} {scale}x editor, directory drag, draft and sync, {catalog.Cards.Count} icons, {plans} structures, navigation and audio");
     }
 
     static void Chat(Catalog catalog,string language)

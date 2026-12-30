@@ -32,22 +32,32 @@
           "Parent": "knap",
           "Title": "篝火取暖",
           "Flavor": "别让火灭了",
-          "Goal": "在领地内架起篝火",
-          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
+          "Goal": "在领地内建成火堆、围石篝火或营火炉床",
+          "Tip": "搭好炉床即可。只铺引火草或只放一部分燃料还不算建成。",
           "Event": "structure",
           "Codes": [
-            "game:firepit-*",
-            "vsslssmod:stonefirepit*"
+            "game:firepit-cold",
+            "game:firepit-lit",
+            "game:firepit-extinct",
+            "betterbonfires:stonefirepit-*",
+            "betterbonfires:bonfire-twigs-*",
+            "betterbonfires:bonfire-roast-*",
+            "betterbonfires:bonfire-tripod-*",
+            "betterbonfires:bonfire-hearth*-*",
+            "betterbonfires:bonfire-mess*-*",
+            "betterbonfires:bonfire-kiln-*",
+            "betterbonfires:bonfire-beacon-*"
           ],
           "Mods": [
+            "betterbonfires",
             "loggingmod",
             "vsslssmod",
             "realsmoke"
           ],
           "TitleEn": "Campfires",
           "FlavorEn": "Keep the fire alive",
-          "GoalEn": "Build a firepit in your territory.",
-          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "GoalEn": "Build a firepit, stone firepit or bonfire in your territory.",
+          "TipEn": "Finish the hearth. Tinder and partially built fires do not count.",
           "Icon": "game:firestarter",
           "Recipes": [
             "game:firestarter"
@@ -65,8 +75,8 @@
                 ]
               },
               {
-                "Zh": "逐根放入四根劈柴",
-                "En": "Add four pieces of firewood",
+                "Zh": "空手右键选原版火堆，再放四根劈柴",
+                "En": "Choose the vanilla firepit, then add four firewood",
                 "Parts": [
                   {
                     "Code": "game:firepit-cold",
@@ -143,28 +153,38 @@
           "Parent": "storage",
           "Title": "床铺搭设",
           "Flavor": "今晚有床睡",
-          "Goal": "放下一张床或草铺",
-          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
+          "Goal": "放下床铺、床垫或铺好模块化床",
+          "Tip": "模块化床须铺上床垫。只摆床架、钉好空架或在地上躺下都不算。",
           "Event": "structure",
           "Codes": [
             "game:bed-*",
             "game:strawbedding*",
             "comfybeds:bed-*",
-            "kevinsfurniture:furroll*"
+            "kevinsfurniture:furroll*",
+            "modularbeds:featherroll-*",
+            "modularbeds:springroll-*",
+            "modularbeds:doublemattress-*",
+            "modularbeds:*bed-hay*",
+            "modularbeds:*bed-feather*",
+            "modularbeds:*bed-spring*"
           ],
           "Mods": [
-            "comfybeds"
+            "comfybeds",
+            "modularbeds",
+            "vsslssmod"
           ],
           "TitleEn": "Bedding",
           "FlavorEn": "A bed for the night",
-          "GoalEn": "Place a bed or straw bedding.",
-          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "GoalEn": "Place a bed, bedding or a mattress.",
+          "TipEn": "Fit a mattress to a modular frame. A loose or bare frame and sleeping on the ground do not count.",
           "Recipes": [
             "game:strawbedding*",
             "game:bed-*",
-            "game:strawbedding*",
             "comfybeds:bed-*",
-            "kevinsfurniture:furroll*"
+            "kevinsfurniture:furroll*",
+            "modularbeds:featherroll-*",
+            "modularbeds:springroll-*",
+            "modularbeds:doublemattress-*"
           ]
         },
         {
@@ -954,8 +974,7 @@
           ],
           "Mods": [
             "oillampsanywhere",
-            "candela",
-            "sheydermod"
+            "candela"
           ],
           "TitleEn": "Lanterns",
           "FlavorEn": "The first light",
@@ -1265,7 +1284,7 @@
           "Parent": "irrigate",
           "Title": "筒车提水",
           "Flavor": "水往高处走",
-          "Goal": "安放中式筒车轮毂或总成",
+          "Goal": "安放筒车底座、轮毂或整机",
           "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
           "Event": "structure",
           "Codes": [
@@ -1276,9 +1295,9 @@
           "Mods": [
             "chinesefarming"
           ],
-          "TitleEn": "Norias",
+          "TitleEn": "Water Lifting with a Noria",
           "FlavorEn": "Water runs uphill",
-          "GoalEn": "Install a noria hub or a complete water lift.",
+          "GoalEn": "Place a noria base, hub or complete wheel.",
           "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
           "Recipes": [
             "chinesefarming:noria-south"
@@ -1518,9 +1537,9 @@
         {
           "Id": "hutch",
           "Parent": "trough",
-          "Title": "竹笼饲养",
+          "Title": "镂空竹笼",
           "Flavor": "笼里乾坤",
-          "Goal": "安置竹笼",
+          "Goal": "在领地内放下镂空竹笼",
           "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
           "Event": "structure",
           "Codes": [
@@ -1530,9 +1549,27 @@
             "chinesefarming"
           ],
           "TitleEn": "Bamboo Cages",
-          "FlavorEn": "A little world of its own",
-          "GoalEn": "Set up a bamboo cage.",
+          "FlavorEn": "A little room to travel",
+          "GoalEn": "Set down a bamboo cage in your territory.",
           "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress."
+        },
+        {
+          "Id": "tranq",
+          "Parent": "hutch",
+          "Title": "搬运昏睡动物",
+          "Flavor": "醒来之前要到家",
+          "Goal": "把昏睡的动物送进围栏",
+          "Tip": "留意肩扛提示中的苏醒时间。搬运动物不计入领地进度。",
+          "Event": "read",
+          "Codes": [],
+          "Mods": [
+            "tranqarrows"
+          ],
+          "TitleEn": "Moving Sleeping Animals",
+          "FlavorEn": "Home before they wake",
+          "GoalEn": "Carry a sleeping animal into a pen.",
+          "TipEn": "Watch the wake-up timer while carrying. Moving animals does not earn territory progress.",
+          "Icon": "tranqarrows:arrow-tranq-flint"
         },
         {
           "Id": "mushroom",
@@ -2704,6 +2741,25 @@
           "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress."
         },
         {
+          "Id": "ashsoap",
+          "Parent": "bath",
+          "Title": "火灰制皂",
+          "Flavor": "灶灰也有用",
+          "Goal": "用火堆灰烬制碱液，再用木桶制皂",
+          "Tip": "看清桶内产物再密封。制皂是操作指南，不计入公共卫生的建设条件。",
+          "Event": "read",
+          "Codes": [],
+          "Mods": [
+            "vsslssmod",
+            "betterbonfires"
+          ],
+          "TitleEn": "Soap from Hearth Ash",
+          "FlavorEn": "A second use for ashes",
+          "GoalEn": "Make lye from ash and turn it into soap in a barrel.",
+          "TipEn": "Check the preview before sealing. Soap is optional for Public Health.",
+          "Icon": "vsslssmod:soap"
+        },
+        {
           "Id": "chimney",
           "Parent": "fire",
           "Title": "烟囱排烟",
@@ -2955,7 +3011,7 @@
             "bath"
           ],
           "Mods": [
-            "vsslssmoddebug"
+            "vsslssmod"
           ],
           "TitleEn": "Public Health",
           "FlavorEn": "A good home makes good work",
@@ -3008,9 +3064,7 @@
           ],
           "Mods": [
             "scaffolding",
-            "easybuilding",
-            "buildwright",
-            "buildwrightserver"
+            "easybuilding"
           ],
           "TitleEn": "Scaffolding",
           "FlavorEn": "One level higher",
@@ -3167,6 +3221,29 @@
           "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
           "Recipes": [
             "cartwrightscaravan:cart-cart-basiccart-*"
+          ]
+        },
+        {
+          "Id": "horsehaul",
+          "Parent": "cart",
+          "Title": "马辕挂车",
+          "Flavor": "让马儿搭把手",
+          "Goal": "给成年马装马辕，挂接手推车",
+          "Tip": "挂接动作不计入领地进度。先空车试走，再装货。",
+          "Event": "read",
+          "Codes": [],
+          "Mods": [
+            "vsscpmod",
+            "equusferus",
+            "cartwrightscaravan"
+          ],
+          "TitleEn": "Hitching a Handcart",
+          "FlavorEn": "Let the horse take the weight",
+          "GoalEn": "Fit shafts to an adult horse and hitch a cart.",
+          "TipEn": "Hitching earns no territory credit. Test the empty cart before loading it.",
+          "Icon": "vsscpmod:carriageshaft",
+          "Recipes": [
+            "vsscpmod:carriageshaft"
           ]
         },
         {
@@ -4954,7 +5031,8 @@
           "TitleEn": "Gun Part Molds",
           "FlavorEn": "A mechanism takes shape",
           "GoalEn": "Place a fired gunsmith's mold.",
-          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress."
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "gunsofhistory:castmold-blue-fired-gunspring"
         },
         {
           "Id": "gunshop",
@@ -5193,12 +5271,33 @@
             "stonequarry:stoneslab-*"
           ],
           "Mods": [
-            "stonequarryrepckfipil"
+            "stonequarryrepckfipil",
+            "vsscpmod"
           ],
           "TitleEn": "Stone Slabs",
           "FlavorEn": "Save the good stone",
           "GoalEn": "Place a quarry slab.",
           "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress."
+        },
+        {
+          "Id": "firequarry",
+          "Parent": "stone",
+          "Title": "火烧采石",
+          "Flavor": "趁岩石还热",
+          "Goal": "在领地内亲手敲碎一块裂岩",
+          "Tip": "判定的是开采裂岩。仅加热、浇水或让岩石直接碎落都不能代替这一步。",
+          "Event": "break",
+          "Codes": [
+            "game:crackedrock-*"
+          ],
+          "Mods": [
+            "betterbonfires"
+          ],
+          "TitleEn": "Fire-Setting",
+          "FlavorEn": "While the rock is hot",
+          "GoalEn": "Mine one cracked rock in your territory.",
+          "TipEn": "Break the cracked block yourself. Heating, dousing or shattering rock with water alone does not count.",
+          "Icon": "game:crackedrock-granite"
         },
         {
           "Id": "blast",
@@ -5354,6 +5453,72 @@
           "FlavorEn": "The neighbors are buzzing",
           "GoalEn": "Have a populated skep in your territory.",
           "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress."
+        },
+        {
+          "Id": "plough",
+          "Parent": "field",
+          "Title": "曲辕犁翻土",
+          "Flavor": "把田垄推直",
+          "Goal": "用曲辕犁翻出三行相邻耕地",
+          "Tip": "农具本身不计进度。翻出的耕地可完成「开垦耕地」。",
+          "Event": "read",
+          "Codes": [],
+          "Mods": [
+            "chinesefarming"
+          ],
+          "TitleEn": "The Curved-Beam Plough",
+          "FlavorEn": "Keep the furrow straight",
+          "GoalEn": "Plough three rows side by side.",
+          "TipEn": "The farmland counts towards Tillage. The plough itself earns no credit.",
+          "Icon": "chinesefarming:quyuanli",
+          "Recipes": [
+            "chinesefarming:quyuanli",
+            "chinesefarming:ploughassembly-*"
+          ]
+        },
+        {
+          "Id": "seeder",
+          "Parent": "plough",
+          "Title": "三脚耧车",
+          "Flavor": "三行一道走",
+          "Goal": "沿中间一垄播种，试用挽具牵引",
+          "Tip": "耧车本身不计进度。种下的作物可完成「作物栽培」。",
+          "Event": "read",
+          "Codes": [],
+          "Mods": [
+            "chinesefarming"
+          ],
+          "TitleEn": "The Three-Row Seed Drill",
+          "FlavorEn": "Three rows in one pass",
+          "GoalEn": "Sow down the centre row and try a harness.",
+          "TipEn": "The resulting crops count towards Crops. The drill itself earns no credit.",
+          "Icon": "chinesefarming:sanjiaolou",
+          "Recipes": [
+            "chinesefarming:sanjiaolou",
+            "chinesefarming:draftharness"
+          ]
+        },
+        {
+          "Id": "pole",
+          "Parent": "seeder",
+          "Title": "竹扁担挑运",
+          "Flavor": "两头都是收成",
+          "Goal": "将箱笼挂在扁担两端并挑起",
+          "Tip": "扁担是可搬动的实体。要记录竹笼，请另将空笼放在领地内。",
+          "Event": "read",
+          "Codes": [],
+          "Mods": [
+            "chinesefarming"
+          ],
+          "TitleEn": "Bamboo Carrying Pole",
+          "FlavorEn": "A harvest on each end",
+          "GoalEn": "Hang containers from a pole and lift the load.",
+          "TipEn": "The pole is a movable entity. Set an empty cage down separately for Bamboo Cages.",
+          "Icon": "chinesefarming:carryingpole",
+          "Recipes": [
+            "chinesefarming:carryingpole",
+            "chinesefarming:bamboocage"
+          ]
         },
         {
           "Id": "flume",
@@ -7099,6 +7264,28 @@
           "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress."
         },
         {
+          "Id": "freshwater",
+          "Parent": "condenser",
+          "Title": "海水取淡",
+          "Flavor": "盐留锅底，水入桶中",
+          "Goal": "收集冷凝水并核对水质",
+          "Tip": "要看接收容器的水质说明。设备建设进度由前两项分别记录。",
+          "Event": "read",
+          "Codes": [],
+          "Mods": [
+            "vsslssmod"
+          ],
+          "TitleEn": "Fresh Water from the Sea",
+          "FlavorEn": "Salt stays in the boiler",
+          "GoalEn": "Collect condensed water and check its quality.",
+          "TipEn": "Read the receiving vessel's water quality. The two preceding tasks record the equipment.",
+          "Icon": "vsslssmod:seasalt",
+          "Recipes": [
+            "game:verticalboiler-*",
+            "game:condenser-*"
+          ]
+        },
+        {
           "Id": "largevessel",
           "Parent": "boiler",
           "Title": "大桶发酵",
@@ -7942,7 +8129,6 @@
             "chiseltools:chiselprojector*"
           ],
           "Mods": [
-            "buildwright",
             "chiseltools"
           ],
           "TitleEn": "Projection",
@@ -8984,7 +9170,8 @@
           ],
           "Mods": [
             "purposefulstorage",
-            "kevinsfurniture"
+            "kevinsfurniture",
+            "clothingzfightfix"
           ],
           "TitleEn": "Wardrobes",
           "FlavorEn": "Ready for a change of season",
@@ -10025,12 +10212,709 @@
       ],
       "NameEn": "Exploration",
       "ThemeEn": "Field supplies, seafaring and ancient devices"
+    },
+    {
+      "Name": "围炉安寝",
+      "Theme": "从枝火到四锅合灶，从木床架到双人床",
+      "Sound": "effect/cooking",
+      "SoundVolume": 0.4,
+      "Cards": [
+        {
+          "Id": "twigfire",
+          "Parent": "fire",
+          "Title": "荒径枝火",
+          "Flavor": "四根木棍过一夜",
+          "Goal": "搭起荒径枝火",
+          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
+          "Event": "structure",
+          "Codes": [
+            "betterbonfires:bonfire-twigs-*"
+          ],
+          "Mods": [
+            "betterbonfires"
+          ],
+          "TitleEn": "Trail Fire",
+          "FlavorEn": "Four sticks for the night",
+          "GoalEn": "Build a twig fire.",
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "betterbonfires:bonfire-twigs-cold"
+        },
+        {
+          "Id": "coalfire",
+          "Parent": "twigfire",
+          "Title": "炭床直烤",
+          "Flavor": "一层红炭",
+          "Goal": "搭起炭床直烤炉床",
+          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
+          "Event": "structure",
+          "Codes": [
+            "betterbonfires:bonfire-roast-*"
+          ],
+          "Mods": [
+            "betterbonfires"
+          ],
+          "TitleEn": "Charcoal Grilling",
+          "FlavorEn": "A bed of glowing coals",
+          "GoalEn": "Build a charcoal hearth for direct roasting.",
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "betterbonfires:bonfire-roast-cold"
+        },
+        {
+          "Id": "stonefire",
+          "Parent": "twigfire",
+          "Title": "围石篝火",
+          "Flavor": "石头围住一圈暖意",
+          "Goal": "将原版火堆升级为围石篝火",
+          "Tip": "认准「围石篝火」。给其他炉床加可拆围石不会完成此项。",
+          "Event": "structure",
+          "Codes": [
+            "betterbonfires:stonefirepit-*"
+          ],
+          "Mods": [
+            "betterbonfires"
+          ],
+          "TitleEn": "Stone Firepit",
+          "FlavorEn": "A ring of warmth",
+          "GoalEn": "Upgrade a vanilla firepit with stones.",
+          "TipEn": "Look for the stone firepit name. Removable edging on another hearth does not count.",
+          "Icon": "betterbonfires:stonefirepit-cold",
+          "Plan": {
+            "Stages": [
+              {
+                "Zh": "选择围石篝火，添四根劈柴",
+                "En": "Select the stone design and add four firewood",
+                "Parts": [
+                  {
+                    "Code": "game:firepit-cold",
+                    "PivotY": 0.5
+                  }
+                ]
+              },
+              {
+                "Zh": "无明火时一次加十二块同种散石",
+                "En": "Add twelve matching stones when there are no flames",
+                "Parts": [
+                  {
+                    "Code": "betterbonfires:stonefirepit-cold",
+                    "PivotY": 0.5
+                  }
+                ]
+              },
+              {
+                "Zh": "用火把或起火器点燃",
+                "En": "Light it with a torch or firestarter",
+                "Parts": [
+                  {
+                    "Code": "betterbonfires:stonefirepit-lit",
+                    "PivotY": 0.5
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "Id": "tripodfire",
+          "Parent": "twigfire",
+          "Title": "三足架锅",
+          "Flavor": "今夜有汤",
+          "Goal": "建成三足架锅炉床",
+          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
+          "Event": "structure",
+          "Codes": [
+            "betterbonfires:bonfire-tripod-*"
+          ],
+          "Mods": [
+            "betterbonfires"
+          ],
+          "TitleEn": "Tripod Cooking",
+          "FlavorEn": "Soup tonight",
+          "GoalEn": "Build a tripod hearth.",
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "betterbonfires:bonfire-tripod-cold",
+          "Plan": {
+            "Stages": [
+              {
+                "Zh": "在平地中心铺一份干草",
+                "En": "Lay one dry grass at the centre",
+                "Parts": [
+                  {
+                    "Code": "game:firepit-construct1",
+                    "PivotY": 0.5
+                  }
+                ]
+              },
+              {
+                "Zh": "选三足架锅，放入劈柴 ×4",
+                "En": "Choose the design and add 4 firewood",
+                "Parts": [
+                  {
+                    "Code": "betterbonfires:bonfire-tripod-cold",
+                    "PivotY": 0.5,
+                    "Shape": "betterbonfires:shapes/block/bonfire/tripod.json",
+                    "Elements": [
+                      "AshAndCoals/*",
+                      "Fuel1/*",
+                      "Kindling/*"
+                    ]
+                  }
+                ]
+              },
+              {
+                "Zh": "用木棍 ×6 搭支架",
+                "En": "Fit the rack with 6 sticks",
+                "Parts": [
+                  {
+                    "Code": "betterbonfires:bonfire-tripod-cold",
+                    "PivotY": 0.5,
+                    "Shape": "betterbonfires:shapes/block/bonfire/tripod.json",
+                    "Elements": [
+                      "AshAndCoals/*",
+                      "Fuel1/*",
+                      "Kindling/*",
+                      "GreenwoodRails1/*"
+                    ]
+                  }
+                ]
+              },
+              {
+                "Zh": "挂上陶锅 ×1",
+                "En": "Hang a pot",
+                "Parts": [
+                  {
+                    "Code": "betterbonfires:bonfire-tripod-cold",
+                    "PivotY": 0.5,
+                    "Shape": "betterbonfires:shapes/block/bonfire/tripod.json",
+                    "Elements": [
+                      "AshAndCoals/*",
+                      "Fuel1/*",
+                      "Kindling/*",
+                      "GreenwoodRails1/*",
+                      "Pot1/*",
+                      "Lid1/*"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "Id": "hearthfire",
+          "Parent": "tripodfire",
+          "Title": "双锅营火",
+          "Flavor": "一边煨汤，一边炖肉",
+          "Goal": "建成双锅营火炉床",
+          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
+          "Event": "structure",
+          "Codes": [
+            "betterbonfires:bonfire-hearth*-*"
+          ],
+          "Mods": [
+            "betterbonfires",
+            "cookui"
+          ],
+          "TitleEn": "Twin-Pot Fire",
+          "FlavorEn": "Soup on one side, stew on the other",
+          "GoalEn": "Build a twin-pot hearth.",
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "betterbonfires:bonfire-hearth-cold",
+          "Plan": {
+            "Stages": [
+              {
+                "Zh": "在平地中心铺一份干草",
+                "En": "Lay one dry grass at the centre",
+                "Parts": [
+                  {
+                    "Code": "game:firepit-construct1",
+                    "PivotY": 0.5
+                  }
+                ]
+              },
+              {
+                "Zh": "选双锅营火，放入劈柴 ×6",
+                "En": "Choose the design and add 6 firewood",
+                "Parts": [
+                  {
+                    "Code": "betterbonfires:bonfire-hearth-cold",
+                    "PivotY": 0.5,
+                    "Shape": "betterbonfires:shapes/block/bonfire/hearth.json",
+                    "Elements": [
+                      "AshAndCoals/*",
+                      "Fuel1/*",
+                      "Fuel2/*",
+                      "Kindling/*"
+                    ]
+                  }
+                ]
+              },
+              {
+                "Zh": "用木棍 ×7 搭支架",
+                "En": "Fit the rack with 7 sticks",
+                "Parts": [
+                  {
+                    "Code": "betterbonfires:bonfire-hearth-cold",
+                    "PivotY": 0.5,
+                    "Shape": "betterbonfires:shapes/block/bonfire/hearth.json",
+                    "Elements": [
+                      "AshAndCoals/*",
+                      "Fuel1/*",
+                      "Fuel2/*",
+                      "Kindling/*",
+                      "GreenwoodRails1/*"
+                    ]
+                  }
+                ]
+              },
+              {
+                "Zh": "挂上陶锅 ×2",
+                "En": "Hang 2 pots",
+                "Parts": [
+                  {
+                    "Code": "betterbonfires:bonfire-hearth-cold",
+                    "PivotY": 0.5,
+                    "Shape": "betterbonfires:shapes/block/bonfire/hearth.json",
+                    "Elements": [
+                      "AshAndCoals/*",
+                      "Fuel1/*",
+                      "Fuel2/*",
+                      "Kindling/*",
+                      "GreenwoodRails1/*",
+                      "Pot1/*",
+                      "Pot2/*",
+                      "Lid1/*"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "Id": "cookcheck",
+          "Parent": "hearthfire",
+          "Title": "对锅查菜谱",
+          "Flavor": "还差哪一味",
+          "Goal": "在多锅营火中切换配方提示",
+          "Tip": "配方提示由客户端显示。查看提示和做出菜肴都不单独计进度。",
+          "Event": "read",
+          "Codes": [],
+          "Mods": [
+            "cookui",
+            "betterbonfires"
+          ],
+          "TitleEn": "Checking Pot Recipes",
+          "FlavorEn": "What is missing?",
+          "GoalEn": "Switch recipe hints between cooking pots.",
+          "TipEn": "Recipe hints run on the client. Viewing them and cooking a dish earn no separate credit.",
+          "Icon": "game:claypot-blue-fired"
+        },
+        {
+          "Id": "messfire",
+          "Parent": "hearthfire",
+          "Title": "长灶与烤串",
+          "Flavor": "给烤串留个位子",
+          "Goal": "建成长灶与烤串炉床",
+          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
+          "Event": "structure",
+          "Codes": [
+            "betterbonfires:bonfire-mess*-*"
+          ],
+          "Mods": [
+            "betterbonfires"
+          ],
+          "TitleEn": "Long Hearth and Spit",
+          "FlavorEn": "Leave room for the roast",
+          "GoalEn": "Build a long hearth with a spit.",
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "betterbonfires:bonfire-mess-cold",
+          "Plan": {
+            "Stages": [
+              {
+                "Zh": "在平地中心铺一份干草",
+                "En": "Lay one dry grass at the centre",
+                "Parts": [
+                  {
+                    "Code": "game:firepit-construct1",
+                    "PivotY": 0.5
+                  }
+                ]
+              },
+              {
+                "Zh": "选长灶与烤串，放入劈柴 ×8",
+                "En": "Choose the design and add 8 firewood",
+                "Parts": [
+                  {
+                    "Code": "betterbonfires:bonfire-mess-cold",
+                    "PivotY": 0.5,
+                    "Shape": "betterbonfires:shapes/block/bonfire/mess.json",
+                    "Elements": [
+                      "AshAndCoals/*",
+                      "Fuel1/*",
+                      "Fuel2/*",
+                      "Fuel3/*",
+                      "Kindling/*"
+                    ]
+                  }
+                ]
+              },
+              {
+                "Zh": "用木棍 ×10 搭支架",
+                "En": "Fit the rack with 10 sticks",
+                "Parts": [
+                  {
+                    "Code": "betterbonfires:bonfire-mess-cold",
+                    "PivotY": 0.5,
+                    "Shape": "betterbonfires:shapes/block/bonfire/mess.json",
+                    "Elements": [
+                      "AshAndCoals/*",
+                      "Fuel1/*",
+                      "Fuel2/*",
+                      "Fuel3/*",
+                      "Kindling/*",
+                      "GreenwoodRails1/*"
+                    ]
+                  }
+                ]
+              },
+              {
+                "Zh": "挂上陶锅 ×2，右侧留给烤串",
+                "En": "Hang 2 pots and leave the right side for the spit",
+                "Parts": [
+                  {
+                    "Code": "betterbonfires:bonfire-mess-cold",
+                    "PivotY": 0.5,
+                    "Shape": "betterbonfires:shapes/block/bonfire/mess.json",
+                    "Elements": [
+                      "AshAndCoals/*",
+                      "Fuel1/*",
+                      "Fuel2/*",
+                      "Fuel3/*",
+                      "Kindling/*",
+                      "GreenwoodRails1/*",
+                      "Pot1/*",
+                      "Pot2/*",
+                      "Lid1/*",
+                      "Spit3/*"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "Id": "kilnfire",
+          "Parent": "messfire",
+          "Title": "泥炭合灶",
+          "Flavor": "四口锅一起开",
+          "Goal": "建成泥炭合灶炉床",
+          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
+          "Event": "structure",
+          "Codes": [
+            "betterbonfires:bonfire-kiln-*"
+          ],
+          "Mods": [
+            "betterbonfires",
+            "cookui"
+          ],
+          "TitleEn": "Four-Pot Peat Hearth",
+          "FlavorEn": "Four pots on the go",
+          "GoalEn": "Build a peat hearth.",
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "betterbonfires:bonfire-kiln-cold",
+          "Plan": {
+            "Stages": [
+              {
+                "Zh": "在平地中心铺一份干草",
+                "En": "Lay one dry grass at the centre",
+                "Parts": [
+                  {
+                    "Code": "game:firepit-construct1",
+                    "PivotY": 0.5
+                  }
+                ]
+              },
+              {
+                "Zh": "选泥炭合灶，放入泥炭砖 ×12",
+                "En": "Choose the design and add 12 peat bricks",
+                "Parts": [
+                  {
+                    "Code": "betterbonfires:bonfire-kiln-cold",
+                    "PivotY": 0.5,
+                    "Shape": "betterbonfires:shapes/block/bonfire/kiln.json",
+                    "Elements": [
+                      "AshAndCoals/*",
+                      "Fuel1/*",
+                      "Fuel2/*",
+                      "Fuel3/*",
+                      "Fuel4/*"
+                    ]
+                  }
+                ]
+              },
+              {
+                "Zh": "用木棍 ×14 搭支架",
+                "En": "Fit the rack with 14 sticks",
+                "Parts": [
+                  {
+                    "Code": "betterbonfires:bonfire-kiln-cold",
+                    "PivotY": 0.5,
+                    "Shape": "betterbonfires:shapes/block/bonfire/kiln.json",
+                    "Elements": [
+                      "AshAndCoals/*",
+                      "Fuel1/*",
+                      "Fuel2/*",
+                      "Fuel3/*",
+                      "Fuel4/*",
+                      "GreenwoodRails1/*",
+                      "GreenwoodRails2/*"
+                    ]
+                  }
+                ]
+              },
+              {
+                "Zh": "挂上陶锅 ×4",
+                "En": "Hang 4 pots",
+                "Parts": [
+                  {
+                    "Code": "betterbonfires:bonfire-kiln-cold",
+                    "PivotY": 0.5,
+                    "Shape": "betterbonfires:shapes/block/bonfire/kiln.json",
+                    "Elements": [
+                      "AshAndCoals/*",
+                      "Fuel1/*",
+                      "Fuel2/*",
+                      "Fuel3/*",
+                      "Fuel4/*",
+                      "GreenwoodRails1/*",
+                      "GreenwoodRails2/*",
+                      "Pot1/*",
+                      "Pot2/*",
+                      "Pot3/*",
+                      "Pot4/*",
+                      "Lid1/*",
+                      "Lid3/*"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "Id": "beaconfire",
+          "Parent": "coalfire",
+          "Title": "斜搭大火堆",
+          "Flavor": "远处也看得见",
+          "Goal": "建成斜搭大火堆",
+          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
+          "Event": "structure",
+          "Codes": [
+            "betterbonfires:bonfire-beacon-*"
+          ],
+          "Mods": [
+            "betterbonfires"
+          ],
+          "TitleEn": "Lean-To Bonfire",
+          "FlavorEn": "Visible from afar",
+          "GoalEn": "Build a large lean-to bonfire.",
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "betterbonfires:bonfire-beacon-cold"
+        },
+        {
+          "Id": "campkitchen",
+          "Parent": "hearthfire",
+          "Title": "营地开伙",
+          "Flavor": "来盛一碗",
+          "Goal": "备齐围石篝火、双锅营火和烧制的陶碗",
+          "Tip": "同一领地须掌握以下全部技术，先后顺序不限。",
+          "Event": "all",
+          "Codes": [
+            "stonefire",
+            "hearthfire",
+            "bowl"
+          ],
+          "Mods": [],
+          "TitleEn": "Camp Kitchen",
+          "FlavorEn": "Come and get a bowl",
+          "GoalEn": "Provide a stone firepit, a twin-pot fire and a fired bowl.",
+          "TipEn": "Learn all the technologies below in one territory, in any order."
+        },
+        {
+          "Id": "bedframe",
+          "Parent": "bed",
+          "Title": "单人床架",
+          "Flavor": "先把木料锯齐",
+          "Goal": "放下普通、板条或加固单人床架",
+          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
+          "Event": "structure",
+          "Codes": [
+            "modularbeds:bed-*",
+            "modularbeds:slattedbed-*",
+            "modularbeds:sturdybed-*"
+          ],
+          "Mods": [
+            "modularbeds",
+            "attributerenderinglibrary"
+          ],
+          "TitleEn": "Single Bed Frames",
+          "FlavorEn": "Saw the boards to size",
+          "GoalEn": "Place a simple, slatted or sturdy single frame.",
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "modularbeds:bed-unassembled-head-north"
+        },
+        {
+          "Id": "bedjoin",
+          "Parent": "bedframe",
+          "Title": "钉床铺垫",
+          "Flavor": "锤声停了就能睡",
+          "Goal": "给组装好的单人床铺上床垫",
+          "Tip": "单人床架已装干草床、羽毛床垫或弹簧床垫才算完成。单放床垫不算。",
+          "Event": "structure",
+          "Codes": [
+            "modularbeds:bed-hay*",
+            "modularbeds:bed-feather*",
+            "modularbeds:bed-spring*",
+            "modularbeds:slattedbed-hay*",
+            "modularbeds:slattedbed-feather*",
+            "modularbeds:slattedbed-spring*",
+            "modularbeds:sturdybed-hay*",
+            "modularbeds:sturdybed-feather*",
+            "modularbeds:sturdybed-spring*"
+          ],
+          "Mods": [
+            "modularbeds"
+          ],
+          "TitleEn": "Fitting a Mattress",
+          "FlavorEn": "Sleep when the hammer falls silent",
+          "GoalEn": "Fit a mattress to an assembled single bed.",
+          "TipEn": "Fit a hay bed, feather mattress or spring mattress to a single frame. A loose mattress does not count.",
+          "Icon": "modularbeds:bed-hay-head-north",
+          "Recipes": [
+            "game:bed-hay-head-north",
+            "modularbeds:featherroll-*",
+            "modularbeds:springroll-*"
+          ]
+        },
+        {
+          "Id": "bedroll",
+          "Parent": "bedframe",
+          "Title": "随行床垫",
+          "Flavor": "在路上也睡个好觉",
+          "Goal": "把羽毛或弹簧床垫单独铺在地上",
+          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
+          "Event": "structure",
+          "Codes": [
+            "modularbeds:featherroll-*",
+            "modularbeds:springroll-*"
+          ],
+          "Mods": [
+            "modularbeds"
+          ],
+          "TitleEn": "Portable Mattresses",
+          "FlavorEn": "Rest on the road",
+          "GoalEn": "Lay a feather or spring mattress directly on the ground.",
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "modularbeds:featherroll-feather-head-north"
+        },
+        {
+          "Id": "doublepad",
+          "Parent": "bedroll",
+          "Title": "双人床垫",
+          "Flavor": "两张拼成一张",
+          "Goal": "在地上单独铺开双人床垫",
+          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
+          "Event": "structure",
+          "Codes": [
+            "modularbeds:doublemattress-*"
+          ],
+          "Mods": [
+            "modularbeds"
+          ],
+          "TitleEn": "Double Mattresses",
+          "FlavorEn": "Two become one",
+          "GoalEn": "Lay a double mattress directly on the ground.",
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "modularbeds:doublemattress-hay-left-head-north"
+        },
+        {
+          "Id": "doubleframe",
+          "Parent": "bedframe",
+          "Title": "双人床架",
+          "Flavor": "并肩看星星",
+          "Goal": "放下任一款双人床架",
+          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
+          "Event": "structure",
+          "Codes": [
+            "modularbeds:doublebed-*",
+            "modularbeds:doubleslattedbed-*",
+            "modularbeds:doublesturdybed-*"
+          ],
+          "Mods": [
+            "modularbeds",
+            "attributerenderinglibrary"
+          ],
+          "TitleEn": "Double Bed Frames",
+          "FlavorEn": "Room for two",
+          "GoalEn": "Place any double bed frame.",
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "modularbeds:doublebed-unassembled-left-head-north"
+        },
+        {
+          "Id": "madebed",
+          "Parent": "bedjoin",
+          "Title": "添枕加毯",
+          "Flavor": "枕边留一盏灯",
+          "Goal": "给模块化床加装枕头或毯子",
+          "Tip": "单人床、双人床都可以。只装床垫或绗缝床褥还需添枕头或毯子。",
+          "Event": "structure",
+          "Codes": [
+            "modularbeds:*bed-*pillow*",
+            "modularbeds:*bed-*cover*"
+          ],
+          "Mods": [
+            "modularbeds"
+          ],
+          "TitleEn": "Pillows and Blankets",
+          "FlavorEn": "A light at the bedside",
+          "GoalEn": "Add a pillow or blanket to a modular bed.",
+          "TipEn": "Single and double beds both count. A mattress or linen topper alone still needs a pillow or blanket.",
+          "Icon": "modularbeds:pillow-hay",
+          "Recipes": [
+            "modularbeds:pillow-*",
+            "modularbeds:linentopper-*"
+          ]
+        },
+        {
+          "Id": "bunkhouse",
+          "Parent": "madebed",
+          "Title": "客舍留宿",
+          "Flavor": "给过路人留个铺",
+          "Goal": "备齐铺垫的单人床、双人床架、双人床垫，并添枕或毯",
+          "Tip": "同一领地须掌握以下全部技术，先后顺序不限。",
+          "Event": "all",
+          "Codes": [
+            "bedjoin",
+            "doubleframe",
+            "doublepad",
+            "madebed"
+          ],
+          "Mods": [],
+          "TitleEn": "Guest Quarters",
+          "FlavorEn": "Room for a traveller",
+          "GoalEn": "Provide a fitted single bed, double frame, double mattress and a pillow or blanket.",
+          "TipEn": "Learn all the technologies below in one territory, in any order."
+        }
+      ],
+      "NameEn": "Hearth and Home",
+      "ThemeEn": "From twig fires to four pots, from loose frames to double beds"
     }
   ],
   "Guide": {
     "Introduction": {
-      "Zh": "欢迎参加复古物语非官方中文社区的文明模拟第一轮测试。食物会腐坏，井水需要处理，木料要一段段加工。一个人能在荒野走多远，一群人又能怎样建起村镇？\n第一天先找淡水和能过夜的高地。按 C 查看水量、胃内容物和伤情，注意饮水提示，过滤不能除盐。捡燧石和木棍做刀斧，割香蒲编篮，留一个空背包槽运树干。剥枝、截取原木、劈柴，天黑前点起篝火，备好火把和草铺。\n按 N 打开科技树。点「继续引导」从领地尚未掌握的一项开始，点左侧阶段看分支。点任务卡片查看完整教程和配方，点物品图标查手册。野外可以练习，短按 Tab 查看部落和领地。有建造权的成员共享领地进度，金色边框表示已掌握。分支是建议顺序，可以分工并行。\n安顿后，烧陶装粮、挖井净水、耕种备冬。木炭和铸模帮村子迈入金属时代。风车带动石磨，筒车给犁沟送水，铁路和商铺把矿区、农田与集市连在一起。修路前看看谁缺盐、谁有余粮，试着商量一次交换。\n我们希望百人文明模拟中的分工、贸易、冲突和治理由参与者共同塑造。活动构想见 mods.vintagestory.at/slssmod，开放时间与规则以当期公告为准。\n欢迎到 vintagestory.top 分享聚落故事、参与翻译和新手教学。若发现教程对不上配方或进度，记下模组版本、操作步骤和所在领地，在 github.com/vscn-studio 查找对应项目反馈。",
-      "En": "Welcome to the first civilization playtest by the independent Chinese Vintage Story community. Food spoils, water needs treatment and timber takes work. How far can a lone traveller get? What can a village build together?\nFind fresh water and a safe campsite. Check hydration, stomach contents and injuries with C. Filters cannot remove salt. Make flint tools, cut reeds and weave a basket. Leave a bag slot free to haul trunks. Strip branches, cut logs and split wood. Prepare fire, light and bedding before dark.\nPress N and choose Continue for the first outstanding task in your territory. Select a chapter to explore branches. Open a card for the full guide and recipes. Select an item to open the handbook. Practise anywhere. Tap Tab for tribes and land. Builders share territory progress. Gold borders mark learned tasks. Split the work in any order.\nFire pottery, secure a well and plant for winter. Make charcoal and moulds for metalworking. Power a mill with wind, feed furrows with a noria and connect mines to markets by rail. Decide who needs salt and who has grain to spare.\nPlayers will shape trade, conflict and government in the proposed hundred-player simulation. Read mods.vintagestory.at/slssmod for the concept and check current announcements for dates and rules.\nJoin vintagestory.top to translate guides, teach newcomers or share settlement stories. Report mismatches with mod versions, territory and steps to the relevant project at github.com/vscn-studio."
+      "Zh": "欢迎参加复古物语非官方中文社区的文明模拟第一轮测试。食物会腐坏，井水需要处理，木料要一段段加工。一个人能在荒野走多远，一群人又能怎样建起村镇？\n第一天先找淡水和能过夜的高地。按 C 查看水量、胃内容物和伤情，注意饮水提示，过滤不能除盐。捡燧石和木棍做刀斧，割香蒲编篮，留一个空背包槽运树干。剥枝、截取原木、劈柴，来不及劈柴时，在平地铺干草，添四根木棍也能生火。天黑前备好火把和草铺。\n按 N 打开科技树。点「继续引导」从领地尚未掌握的一项开始，点左侧阶段看分支。点任务卡片查看完整教程和配方，点物品图标查手册。野外可以练习，短按 Tab 查看部落和领地。有建造权的成员共享领地进度，金色边框表示已掌握。分支是建议顺序，可以分工并行。「围炉安寝」收录各式炉床和模块化床的搭法。标为纯阅读的操作指南不计入进度。\n安顿后，烧陶装粮、挖井净水、耕种备冬。木炭和铸模帮村子迈入金属时代。风车带动石磨，筒车给犁沟送水，铁路和商铺把矿区、农田与集市连在一起。修路前看看谁缺盐、谁有余粮，试着商量一次交换。\n我们希望百人文明模拟中的分工、贸易、冲突和治理由参与者共同塑造。活动构想见 mods.vintagestory.at/slssmod，开放时间与规则以当期公告为准。\n欢迎到 vintagestory.top 分享聚落故事、参与翻译和新手教学。若发现教程对不上配方或进度，记下模组版本、操作步骤和所在领地，在 github.com/vscn-studio 查找对应项目反馈。",
+      "En": "Welcome to the first civilization playtest by the independent Chinese Vintage Story community. Food spoils, water needs treatment and timber takes work. How far can a lone traveller get? What can a village build together?\nFind fresh water and a safe campsite. Check hydration, stomach contents and injuries with C. Filters cannot remove salt. Make flint tools, cut reeds and weave a basket. Leave a bag slot free to haul trunks. Strip branches, cut logs and split wood. Four sticks on dry grass will do if you have no firewood. Prepare torches and bedding before dark.\nPress N and choose Continue for the first outstanding task in your territory. Select a chapter to explore branches. Open a card for the full guide and recipes. Select an item to open the handbook. Practise anywhere. Tap Tab for tribes and land. Builders share territory progress. Gold borders mark learned tasks. Split the work in any order. See Hearth and Home for bonfires and modular beds. Reading guides do not count towards progress.\nFire pottery, secure a well and plant for winter. Make charcoal and moulds for metalworking. Power a mill with wind, feed furrows with a noria and connect mines to markets by rail. Decide who needs salt and who has grain to spare.\nPlayers will shape trade, conflict and government in the proposed hundred-player simulation. Read mods.vintagestory.at/slssmod for the concept and check current announcements for dates and rules.\nJoin vintagestory.top to translate guides, teach newcomers or share settlement stories. Report mismatches with mod versions, territory and steps to the relevant project at github.com/vscn-studio."
     },
     "MainPath": [
       "knap",
@@ -10044,6 +10928,7 @@
       "clay",
       "kiln",
       "bowl",
+      "tripodfire",
       "vessel",
       "field",
       "crop",
@@ -10054,6 +10939,8 @@
       "forge",
       "bronze",
       "bronzeage",
+      "bedframe",
+      "bedjoin",
       "bucket",
       "wellwall",
       "well",
@@ -10138,26 +11025,27 @@
         "Cards": [
           "fire"
         ],
-        "Zh": "用石刀割草。打开 RKN 地面台面，用两行两列摆起火器。远排左边放干草、右边放木棍，近排左边放木棍。空手长按右键完成。\n远离草木，拿剩下的干草潜行右键铺底。右键逐根放入四块木柴。\n手持起火器，潜行长按右键直到点燃。失败就松开再试。把可烤的生食放入烹饪槽，补充燃料，等熟食进入输出槽。",
-        "En": "Cut grass with a knife. Open the RKN surface. In a two by two area place grass far left and sticks far right and near left. Hold right-click empty-handed to finish.\nClear a spot away from brush. Sneak and right-click with the remaining grass. Add four firewood individually.\nSneak and hold right-click with the firestarter. Retry if necessary. Put suitable raw food in the cooking slot, maintain fuel and collect cooked food.",
+        "Zh": "在 RKN 台面摆起火器。远排左边放干草、右边放木棍，近排左边再放木棍。空手长按右键完成。\n找干燥平地，手持另一份干草按 Shift + 右键。赶路时直接右键添四根木棍，搭出荒径枝火。\n想按图示搭原版火堆，先空手右键引火草，选「原版火堆」，再逐根放入四根劈柴。跳过选款直接添劈柴会搭成三足架锅。\n手持起火器潜行长按右键，失败就松开再试。点燃后再添食物。更多炉床见「围炉安寝」。",
+        "En": "Make a firestarter on the RKN surface. Put dry grass at far left, sticks at far right and near left. Hold right-click empty-handed.\nOn dry, level ground, Shift + right-click with the other grass. For a quick trail fire, right-click with four sticks.\nFor the vanilla firepit shown here, right-click the tinder empty-handed, select the vanilla option and add four firewood. Skipping the menu with firewood selects a tripod instead.\nSneak and hold right-click with the firestarter. Release and retry if needed. Add food once lit. See Hearth and Home for more designs.",
         "Handbook": "fire",
-        "PrepareZh": "干草 ×2、木棍 ×2、木柴 ×4",
-        "PrepareEn": "2 dry grass, 2 sticks, 4 firewood",
-        "ResultZh": "生火后可烤食物、点火把",
-        "ResultEn": "Cook food and light torches",
+        "PrepareZh": "干草 ×2、木棍 ×2，另备木棍或劈柴 ×4",
+        "PrepareEn": "2 dry grass, 2 sticks, plus 4 sticks or 4 firewood",
+        "ResultZh": "炉床建好即可记入进度，点燃后可烤食物",
+        "ResultEn": "A completed hearth earns credit. Light it to roast food",
         "Materials": [
           "game:drygrass",
           "game:stick",
           "game:firewood",
-          "game:firestarter"
+          "game:firestarter",
+          "betterbonfires:bonfire-twigs-cold"
         ]
       },
       {
         "Cards": [
           "storage"
         ],
-        "Zh": "用同一种材料摆固定篮。三行三列，中间留空，外围八格各放三份。空手长按右键完成。\n固定篮放在床边，右键试存物品。领地也认可箱子和储物缸，装在身上的手提篮不计。",
-        "En": "Use just one reed type. Leave the centre empty and put three in each outer cell of a three by three grid. Hold right-click empty-handed.\nPlace the stationary basket near the bed. Test storage. Chests and storage vessels also count. A worn bag does not.",
+        "Zh": "用同一种材料摆固定篮。三行三列，中间留空，外围八格各放三份。空手长按右键完成。\n固定篮放在床边，右键试存物品。领地也认可箱子和储物缸，装在身上的手提篮不计。\n打开控制设置，搜 CarryOn，确认搬运交互已启用。先用空箱练习拿起、换到背上和放下，运回领地后把箱子安放好。",
+        "En": "Use just one reed type. Leave the centre empty and put three in each outer cell of a three by three grid. Hold right-click empty-handed.\nPlace the stationary basket near the bed. Test storage. Chests and storage vessels also count. A worn bag does not.\nSearch controls for CarryOn and check that interaction is enabled. Practise picking up, moving to your back and setting down an empty chest. Place it inside the territory after hauling.",
         "Handbook": "storage",
         "PrepareZh": "香蒲 ×24 或纸莎草 ×24",
         "PrepareEn": "24 cattails or 24 papyrus",
@@ -10189,15 +11077,17 @@
         "Cards": [
           "bed"
         ],
-        "Zh": "在屋内找两格相连的平地，床头避开火源和烟道。\n对准地面放床，右键试躺。多人世界能否跳过夜晚取决于服务器的睡眠规则。",
-        "En": "Allow two clear spaces away from the fire and flue.\nPlace the bed and try lying down. Multiplayer sleep rules can vary.",
+        "Zh": "选干燥、昏暗又通风的床位，避开烟道。放下干草床或便携床垫，瞄准床铺查看睡眠质量和每小时恢复量。\n右键试躺，按潜行键起床。野外站稳后也能按 K 躺下，再按 K 起身。多人时间加速另看服务器规则。\n有木板和锯后，可按「围炉安寝」中的单人床架教程装床，再把干草床铺到架上。",
+        "En": "Find a dry, dim, ventilated spot away from smoke. Place a hay bed or portable mattress and aim at it to check sleep quality and recovery per hour.\nRight-click to lie down and sneak to get up. In the field, stand still and press K to lie down, then K again to get up. Time acceleration depends on server rules.\nOnce you have boards and a saw, follow Single Bed Frames in Hearth and Home. Your hay bed can go on the assembled frame.",
         "Handbook": "climate",
-        "PrepareZh": "草铺或床、两格平地",
-        "PrepareEn": "Bedding or bed, two clear blocks",
-        "ResultZh": "有地方躺下休息",
-        "ResultEn": "A place to rest",
+        "PrepareZh": "干草床或便携床垫、两格平地",
+        "PrepareEn": "Hay bed or portable mattress, two level blocks",
+        "ResultZh": "可检查睡眠质量的床位",
+        "ResultEn": "A sleeping spot with a quality preview",
         "Materials": [
-          "game:drygrass"
+          "game:drygrass",
+          "game:bed-hay-head-north",
+          "modularbeds:featherroll-feather-head-north"
         ]
       },
       {
@@ -10453,8 +11343,7 @@
       {
         "Cards": [
           "ingotmold",
-          "key",
-          "gunmold"
+          "key"
         ],
         "Zh": "用黏土选择需要的模具，塑成生坯后放入坑窑烧制。\n把烧好的空模摆在熔炼处。用坩埚熔化适配金属后浇注，等铸件冷却再取出。",
         "En": "Shape the required mould in clay and fire it.\nPlace it near the crucible. Pour compatible molten metal and let the casting cool.",
@@ -10631,8 +11520,8 @@
         "Cards": [
           "sluice"
         ],
-        "Zh": "在直渠中间留一格，沿水流方向安装分水闸，两端接同高木渠。\n右键切换闸门。先看上游是否有水，再看下游供水是否随开关变化。",
-        "En": "Fit the gate between two straight flumes at equal height.\nToggle it with right-click. Check the supply upstream and the change downstream.",
+        "Zh": "在直渠中间留一格，沿水流方向安装分水闸，两端接同高木渠。\n右键切换闸门。先看上游是否有水，再看下游供水是否随开关变化。\n关闸后沟里的水面会消失，已经湿润的耕地仍会保留水分。检查闸门时看下游水面，不要只看土色。",
+        "En": "Fit the gate between two straight flumes at equal height.\nToggle it with right-click. Check the supply upstream and the change downstream.\nWhen the gate closes, water disappears from the downstream furrow but the soil retains its moisture. Check the water surface to test the gate.",
         "Handbook": "farm",
         "PrepareZh": "淡水、木制水槽、分水闸",
         "PrepareEn": "Fresh water, flumes, gate",
@@ -10677,8 +11566,7 @@
       {
         "Cards": [
           "trough",
-          "nest",
-          "hutch"
+          "nest"
         ],
         "Zh": "先围好畜栏，把喂食区和产蛋区分开，留门方便补料。\n对准食槽查看可投放饲料。给禽类安排巢箱，幼畜长大后注意栏内空间。",
         "En": "Fence the pen. Separate feeding and nesting areas.\nCheck species-specific feed. Leave space for young animals.",
@@ -10873,8 +11761,7 @@
       },
       {
         "Cards": [
-          "quarry",
-          "cutrock"
+          "quarry"
         ],
         "Zh": "选择一段同种岩石相连的岩壁，清出楔入面。\n对齐楔与羽，依次敲击。整块石料脱离后再按需要切成板材。",
         "En": "Expose a continuous face of the same rock.\nAlign plugs and feathers. Hammer in sequence before cutting slabs.",
@@ -11021,17 +11908,17 @@
       },
       {
         "Cards": [
-          "gunsmith",
           "gunstock"
         ],
-        "Zh": "从枪匠工作台查看目标部件，分别备好木料、金属和模具。\n先完成枪托和铸件加工，核对部件规格再装配。领地只记录本页列出的设施或工序。",
-        "En": "Inspect the in-game bench and sort wood, metal and moulds.\nMatch the game parts at the station. Credit depends on the listed facility.",
-        "PrepareZh": "枪匠台、木料、加工工具",
-        "PrepareEn": "Gunsmith bench, timber, tools",
-        "ResultZh": "可加工枪械零件",
-        "ResultEn": "Station for firearm parts",
+        "Zh": "在有建造权的地面手持木板，按住 Ctrl + Shift 再右键。选取要雕刻的木件，确认地上出现雕刻台面。\n持刀右键削去高亮木料。工具模式可切换逐格削切和整列粗削，也能转动工件。领地记录台面，无需等到成品入包。",
+        "En": "Hold a board over ground where you can build and Ctrl + Shift + right-click. Choose a wooden workpiece and check that the carving surface appears.\nRight-click with a knife to remove highlighted wood. Use tool modes for a single voxel, a whole column or a new angle. The surface earns credit before the piece is finished.",
+        "PrepareZh": "一块木板、刀、空地",
+        "PrepareEn": "A board, knife and clear ground",
+        "ResultZh": "摆出可选择工件的雕刻台面",
+        "ResultEn": "A carving surface with a choice of workpieces",
         "Materials": [
-          "gunsofhistory:gunsmithbench-north",
+          "game:plank-oak",
+          "game:knife-generic-flint",
           "gunsofhistory:carvingsurface-acacia"
         ]
       },
@@ -11057,17 +11944,17 @@
         "Cards": [
           "filter"
         ],
-        "Zh": "将接水桶放在导流锅伸出的管口下方。把过滤锅叠在导流锅正上方，两只锅各占半格。\n按顺序放入 1 份砾石或 4 块碎石、2 块木炭和 1 块亚麻布。从上方加入原水，检查桶内余量。\n过滤不能除盐。过滤后的淡水建议再煮沸，放凉后饮用。",
-        "En": "Set an open bucket under the outlet pipe. Stack the filter directly on the drain pot. Each occupies half a block.\nAdd one gravel or four stones, two charcoal and one linen cloth in order. Pour from above and check the bucket.\nFiltration does not remove salt. Boil filtered fresh water and let it cool before drinking.",
+        "Zh": "刀、原木、斧横排可做过滤锅。最简单的接法是放在敞口木桶正上方。想把水引到旁边，按图搭导流锅和接水桶。\n将接水桶放在导流锅伸出的管口下方。把过滤锅叠在导流锅正上方，两只锅各占半格。\n按顺序放入 1 份砾石或 4 块碎石、2 块木炭和 1 块亚麻布。从上方加入原水，检查桶内余量。\n每锅可装 10 升水，一套滤材可处理 160 升。过滤不能除盐。过滤后的淡水建议再煮沸，放凉后饮用。",
+        "En": "Craft a filter pot with a knife, log and axe in one row. Set it directly above an open barrel. To route water to the side, use the drain and bucket shown here.\nSet an open bucket under the outlet pipe. Stack the filter directly on the drain pot. Each occupies half a block.\nAdd one gravel or four stones, two charcoal and one linen cloth in order. Pour from above and check the bucket.\nFiltration does not remove salt. Boil filtered fresh water and let it cool before drinking.\nThe pot holds 10 L and one set of filter media treats 160 L.",
         "Handbook": "water",
-        "PrepareZh": "两只锅、桶、砾石、木炭、亚麻布",
-        "PrepareEn": "Both pots, bucket, gravel, charcoal, linen",
+        "PrepareZh": "过滤锅、敞口桶、砾石、木炭、亚麻布，可选导流锅",
+        "PrepareEn": "Filter pot, open barrel, gravel, charcoal, linen, optional drain pot",
         "ResultZh": "过滤淡水仍建议煮沸放凉",
         "ResultEn": "Boil and cool filtered fresh water",
         "Materials": [
           "vsslssmod:filterpot",
           "vsslssmod:drainpot",
-          "game:woodbucket",
+          "game:barrel",
           "game:gravel-granite",
           "game:charcoal",
           "game:linen-normal-down"
@@ -11077,8 +11964,8 @@
         "Cards": [
           "latrine"
         ],
-        "Zh": "在远离厨房和取水点的地方留出清理通道。\n厕板正下方 16 格内摆敞口木桶，保持中间畅通。收集粪浆后查肥料桶配方。",
-        "En": "Site away from food and water. Leave access for cleaning.\nKeep a clear drop to an open bucket below. Route waste to compost.",
+        "Zh": "在远离厨房和取水点的地方留出清理通道。\n厕板正下方 16 格内摆敞口木桶，保持中间畅通。收集粪浆后查肥料桶配方。\n空手 Shift + 右键入座，松开 Shift 等待完成，再按 Shift 起身。提前起身会中断。搬运后记得清洗。",
+        "En": "Site away from food and water. Leave access for cleaning.\nKeep a clear drop to an open bucket below. Route waste to compost.\nShift + right-click empty-handed to sit. Release Shift and wait for completion before pressing it again to stand. Getting up early cancels the action. Wash after handling waste.",
         "Handbook": "clean",
         "PrepareZh": "厕所组件、远离水源的空地",
         "PrepareEn": "Latrine parts, site away from water",
@@ -11089,16 +11976,18 @@
         "Cards": [
           "bath"
         ],
-        "Zh": "浴桶周围留出进出位置，备好干净的水和清洁用品。\n按容器提示加水，查看水温和清洁状态后再使用。",
-        "En": "Allow room to enter and exit. Bring treated water and soap.\nCheck water temperature and cleanliness before use.",
+        "Zh": "木浴桶容量 200 升。铜浴桶长三格，容量 300 升，放置前先清出完整空间。注入至少 40 升水，查看水质和水温。\n手持肥皂右键加皂。进入浴桶坐下或保持低姿态约五秒，开始和结束时都要有至少 40 升水。\n看到清洗完成再起身，检查水量和脏污。按需换水或补水，再让下一位使用。",
+        "En": "A wooden tub holds 200 L. A copper tub is three blocks long and holds 300 L. Clear its footprint and add at least 40 L. Check quality and temperature.\nRight-click with soap to add it. Sit or crouch in the tub for about five seconds. The tub must have at least 40 L at both the start and end of washing.\nWait for confirmation before standing up. Check cleanliness and water level. Refill or change the water before the next bath.",
         "Handbook": "clean",
-        "PrepareZh": "浴缸、清水、接水容器",
-        "PrepareEn": "Bath, water, container",
-        "ResultZh": "有清洁身体的设施",
-        "ResultEn": "A place to wash",
+        "PrepareZh": "木浴桶或铜浴桶、至少 40 升水，可选肥皂",
+        "PrepareEn": "Wooden or copper tub, at least 40 L water, optional soap",
+        "ResultZh": "浴桶可反复清洗，每次成功洗浴消耗 10 升水",
+        "ResultEn": "A reusable bath that consumes 10 L per successful wash",
         "Materials": [
           "vsslssmod:bathtub",
-          "game:woodbucket"
+          "vsslssmod:copperbathtub",
+          "game:woodbucket",
+          "vsslssmod:soap"
         ]
       },
       {
@@ -12226,27 +13115,28 @@
         "Cards": [
           "pump"
         ],
-        "Zh": "确认井道与取水点，先安放手泵底座。把接水位置留在能从岸边操作的一侧。\n按底座的补件提示完成装配，准备空桶试抽。出水后先看水质，抽出的水仍要处理。",
-        "En": "Check the water source and place the pump base with an accessible outlet.\nFit parts as prompted and try an empty bucket. Check water quality before treatment.",
+        "Zh": "把四颗石头摆成方形做石座，放在连续井壁顶端。出水嘴朝你放置时面向的方向，前面留一格接水。\n副手拿锤，主手持铁板右键装底板，再用四份铁钉子和垫片固定。用烙铁居中、四周各一张铁板的配方做套筒，右键装上。\n用木棍与铁棒做摇杆，两张皮革和针线包做活塞。依次安装。出水嘴下放敞口容器，清空双手，对准摇杆长按右键。\n井内储量升到九成才开始滴水。还没出水时先查井壁和储量，接满后松手，查看水质再处理。",
+        "En": "Craft the base from a square of four stones. Place it on continuous well lining. The spout faces the direction you are looking. Leave a block in front for collection.\nHold a hammer off hand and right-click with an iron plate in your main hand. Fasten with four sets of iron nails and strips. Surround a soldering iron with four iron plates in a cross to make the sleeve. Fit it with right-click.\nCraft the handle from a stick and iron rod and the piston from two leather and a sewing kit. Fit them in order. Place an open vessel under the spout and hold right-click on the handle with both hands empty.\nFlow starts at 90% well capacity. Check the lining and reserve if the spout stays dry. Release when full and check water quality.",
         "Handbook": "water",
-        "PrepareZh": "手泵底座、抽水组件、空桶",
-        "PrepareEn": "Pump base, pump parts, empty bucket",
-        "ResultZh": "能把原水抽入桶内",
-        "ResultEn": "Pumped raw water",
+        "PrepareZh": "石块 ×4、锤、铁板、铁钉子和垫片 ×4、手泵组件",
+        "PrepareEn": "4 stones, hammer, iron plates, 4 sets of iron nails and strips, pump parts",
+        "ResultZh": "底座放好即可记录，装齐后能向容器泵水",
+        "ResultEn": "The base earns credit. Finish assembly to pump water",
         "Materials": [
           "vsslssmod:pumpbase",
-          "vsslssmod:pumphandle",
-          "vsslssmod:pumppiston",
+          "game:metalplate-iron",
+          "game:metalnailsandstrips-iron",
           "vsslssmod:pumpsleeve",
-          "game:woodbucket"
+          "vsslssmod:pumphandle",
+          "vsslssmod:pumppiston"
         ]
       },
       {
         "Cards": [
           "drain"
         ],
-        "Zh": "先放一只开口木桶，旁边垫一格实心方块。将导流锅放在台面上，让伸出的管口对准桶口。\n先倒入少量水，确认流进桶里。管口下方没有接水容器时，流出的水会损失。需要过滤时，再往导流锅上叠过滤锅。",
-        "En": "Put an open bucket beside a block. Place the drain pot on that block with the pipe over the bucket.\nTest with a little water. Without a receiver the water is lost. Stack a filter on the drain pot when needed.",
+        "Zh": "先放一只开口木桶，旁边垫一格实心方块。将导流锅放在台面上，让伸出的管口对准桶口。\n先倒入少量水，确认流进桶里。管口下方没有接水容器时，流出的水会损失。需要过滤时，再往导流锅上叠过滤锅。\n上排按刀、原木、斧排列，第二排中间放另一根原木。导流锅可逐级下降半格或一格，加一块亚麻布可粗滤洗浴用水。",
+        "En": "Put an open bucket beside a block. Place the drain pot on that block with the pipe over the bucket.\nTest with a little water. Without a receiver the water is lost. Stack a filter on the drain pot when needed.\nCraft with a knife, a log and an axe across the top and another log below the centre. Chain drains in half-block or full-block drops. Add linen for coarse filtering of bathwater.",
         "Handbook": "water",
         "PrepareZh": "导流锅、稳固台面、开口木桶",
         "PrepareEn": "Drain pot, solid worktop, open bucket",
@@ -12276,8 +13166,8 @@
         "Cards": [
           "noria"
         ],
-        "Zh": "沿水流留 9 格、宽 5 格、高 7 格。站在田地一侧，把底座放在有支撑的淡水河床，出口朝自己。\n右键依次装 8 根支撑梁、1 根木轴、2 个小型四向轮毂、12 根支撑梁。\n轮圈用 16 木板、2 树脂、1 份铁钉子和垫片。竹筒用 18 竹桩、12 木板、4 绳索捆。\n接水槽用 8 木板、2 树脂、2 份铁钉子和垫片。再右键启动，空手右键切换灌溉、混合、动力。\n从底座数第 4 层接轴。从中心朝出口第 3 格接渠，渠末端旁的犁沟要低一格。",
-        "En": "Clear 9 blocks along the flow, 5 across and 7 high. Stand on the field side to place the base on a supported fresh riverbed.\nRight-click with 8 beams, 1 axle, 2 small four-way hubs, then 12 beams.\nRims need 16 boards, 2 resin and 1 iron nail set. Add 18 bamboo stakes, 12 boards and 4 rope bundles.\nFit the trough with 8 boards, 2 resin and 2 nail sets. Right-click to start. Use an empty hand to cycle modes.\nConnect an axle at layer four. Start a channel three cells towards the outlet. End beside a furrow one block lower.",
+        "Zh": "沿水流留 9 格、宽 5 格、高 7 格。站在田地一侧，把底座放在有支撑的淡水河床，出口朝自己。\n右键依次装 8 根支撑梁、1 根木轴、2 个小型四向轮毂、12 根支撑梁。\n轮圈用 16 木板、2 树脂、1 份铁钉子和垫片。竹筒用 18 竹桩、12 木板、4 绳索捆。\n接水槽用 8 木板、2 树脂、2 份铁钉子和垫片。再右键启动，空手右键切换灌溉、混合、动力。\n从底座数第 4 层接轴。从中心朝出口第 3 格接渠，渠末端旁的犁沟要低一格。\n静水、盐水或只沿轴向流动的水带不动筒车。累计运转四个游戏小时后会停机，手持一块木板右键维修。拆装不能清除磨损。",
+        "En": "Clear 9 blocks along the flow, 5 across and 7 high. Stand on the field side to place the base on a supported fresh riverbed.\nRight-click with 8 beams, 1 axle, 2 small four-way hubs, then 12 beams.\nRims need 16 boards, 2 resin and 1 iron nail set. Add 18 bamboo stakes, 12 boards and 4 rope bundles.\nFit the trough with 8 boards, 2 resin and 2 nail sets. Right-click to start. Use an empty hand to cycle modes.\nConnect an axle at layer four. Start a channel three cells towards the outlet. End beside a furrow one block lower.\nStill water, salt water and flow along the axle cannot drive the wheel. After four game hours of operation, right-click with one board to repair it. Reassembly keeps the wear.",
         "Handbook": "farm",
         "PrepareZh": "锤、原木 ×6、铁钉子和垫片 ×2",
         "PrepareEn": "Hammer, 6 logs, 2 iron nails and strips",
@@ -12327,8 +13217,8 @@
         "Cards": [
           "flume"
         ],
-        "Zh": "从筒车中心朝出口第 3 格铺第一段木渠。\n同高续接木渠，末端对着低一格的犁沟。切换到灌溉或混合模式看沟中水面。",
-        "En": "Start three cells from the noria centre towards the outlet.\nExtend at equal height. End beside a furrow one block below. Check flow in irrigation or mixed mode.",
+        "Zh": "从筒车中心朝出口第 3 格铺第一段木渠。\n同高续接木渠，末端对着低一格的犁沟。切换到灌溉或混合模式看沟中水面。\n八块木板围住一根木棍可做四段木渠。转弯和分流处自动连接。要向下一级送水，末端前方留空，在下方一格续接木渠。",
+        "En": "Start three cells from the noria centre towards the outlet.\nExtend at equal height. End beside a furrow one block below. Check flow in irrigation or mixed mode.\nSurround one stick with eight boards for four flumes. Turns and branches connect automatically. For a drop, leave the space ahead clear and continue one block lower.",
         "Handbook": "farm",
         "PrepareZh": "木板、木棍、筒车出水口",
         "PrepareEn": "Boards, sticks, noria outlet",
@@ -12507,8 +13397,8 @@
         "Cards": [
           "wellwall"
         ],
-        "Zh": "确认地下水补给，留出梯子和安全通道。井口附近避开厕所和污水。\n沿井道连续安装井壁，逐层排查缺口，最上端留给井口。",
-        "En": "Check groundwater and reserve ladder access. Keep waste away.\nLine the shaft continuously. Check for gaps and keep the top clear for the wellhead.",
+        "Zh": "确认地下水补给，留出梯子和安全通道。井口附近避开厕所和污水。\n沿井道连续安装井壁，逐层排查缺口，最上端留给井口。\n井壁底部要有顶面坚实的基础，井口向下最多检查 64 层。深井的实际储量仍取决于地下水补给。",
+        "En": "Check groundwater and reserve ladder access. Keep waste away.\nLine the shaft continuously. Check for gaps and keep the top clear for the wellhead.\nStart on a solid top face. The wellhead checks up to 64 layers below. A deep shaft still needs groundwater recharge.",
         "Handbook": "water",
         "PrepareZh": "井壁材料、梯子、挖掘工具",
         "PrepareEn": "Well lining, ladder, digging tools",
@@ -12535,6 +13425,501 @@
           "game:clay-blue",
           "game:bowl-blue-raw",
           "game:bowl-blue-fired"
+        ]
+      },
+      {
+        "Cards": [
+          "twigfire"
+        ],
+        "Zh": "在平整的实心地面用干草按 Shift + 右键。保持自动选款，用木棍右键四次，或按 Ctrl + 右键一次放齐。\n点火后手持生红肉按 Shift + 右键放一块。空手右键打开炉床，从右边取熟肉。想煮汤，另搭三足架锅。",
+        "En": "Shift + right-click dry, solid ground with grass. Leave selection on automatic. Right-click four times with sticks or Ctrl + right-click to add all four.\nLight the fire and Shift + right-click with raw red meat to roast one piece. Open it empty-handed and take cooked meat from the right. Use a tripod for soup.",
+        "Handbook": "fire",
+        "PrepareZh": "干草 ×1、木棍 ×4、火种",
+        "PrepareEn": "1 dry grass, 4 sticks, ignition source",
+        "ResultZh": "一格直烤位，赶路时可现搭现用",
+        "ResultEn": "One direct roasting slot on a single block",
+        "Materials": [
+          "game:drygrass",
+          "game:stick",
+          "game:firestarter",
+          "game:redmeat-raw"
+        ]
+      },
+      {
+        "Cards": [
+          "coalfire"
+        ],
+        "Zh": "铺好引火草，直接放四份木炭。用点燃的火把对准炉床按住右键约三秒。\n先烤一块肉确认有进度，再按 Ctrl + 右键补入同类生食。左格逐件加工，右格满了就会暂停，记得取走成品。",
+        "En": "Lay tinder and add four charcoal without changing the design. Hold right-click on the hearth with a lit torch for about three seconds.\nTest one piece of meat. Once progress starts, Ctrl + right-click to add more of the same food. Items cook one at a time. Empty the right slot when full to resume roasting.",
+        "Handbook": "fire",
+        "PrepareZh": "干草 ×1、木炭 ×4、火种、生食",
+        "PrepareEn": "1 dry grass, 4 charcoal, ignition source, raw food",
+        "ResultZh": "可成批直烤食物的炭床",
+        "ResultEn": "A charcoal bed for roasting a stack of food",
+        "Materials": [
+          "game:drygrass",
+          "game:charcoal",
+          "game:torch-basic-lit-up",
+          "game:redmeat-raw"
+        ]
+      },
+      {
+        "Cards": [
+          "stonefire"
+        ],
+        "Zh": "铺干草后空手右键，选「围石篝火」。逐根放入四根劈柴，先搭好原版火堆。已有原版火堆也能直接升级。\n等明火熄灭，手持至少十二块同种散石，按 Shift + 右键一次围好。若放进去的散石能从围石格取回，说明搭的是另一种炉床。",
+        "En": "Right-click the tinder empty-handed and select Stone Firepit. Add four firewood one by one to build its vanilla base. An existing vanilla firepit works too.\nWait for the flames to go out. Hold at least twelve matching stones and Shift + right-click once. If the stones can be removed from an edging slot, you are working on another hearth.",
+        "Handbook": "fire",
+        "PrepareZh": "干草 ×1、劈柴 ×4、同种散石 ×12",
+        "PrepareEn": "1 dry grass, 4 firewood, 12 stones of one kind",
+        "ResultZh": "围石篝火保留原有库存，新燃料可多烧三成",
+        "ResultEn": "A stone firepit keeps its inventory and new fuel lasts 30% longer",
+        "Materials": [
+          "game:drygrass",
+          "game:firewood",
+          "game:stone-granite",
+          "game:firepit-cold",
+          "betterbonfires:stonefirepit-cold"
+        ]
+      },
+      {
+        "Cards": [
+          "tripodfire"
+        ],
+        "Zh": "在引火草上直接添四根劈柴。这里先记炉床，挂锅还要搭支架。\n先取出炉位上的食物，手持六根木棍按 Ctrl + Shift + 右键搭架。只按 Shift + 右键会把木棍当燃料。\n持烧好的空陶锅右键挂上，点火后打开炉床，把食材分放到锅旁的格子。煮好后拿碗右键盛取。",
+        "En": "Add four firewood directly to the tinder. The hearth earns credit before the rack is fitted.\nClear the cooking slot and Ctrl + Shift + right-click with six sticks to build the rack. Shift + right-click alone feeds them to the fire.\nRight-click with a fired empty pot to hang it. Light the hearth, open it and divide ingredients among the adjacent slots. Serve with a bowl.",
+        "Handbook": "fire",
+        "PrepareZh": "干草 ×1、劈柴 ×4、木棍 ×6、烧好的陶锅",
+        "PrepareEn": "1 dry grass, 4 firewood, 6 sticks, fired cooking pot",
+        "ResultZh": "一口可挂锅的紧凑炉灶",
+        "ResultEn": "A single cooking pot on a compact hearth",
+        "Materials": [
+          "game:drygrass",
+          "game:firewood",
+          "game:stick",
+          "game:claypot-blue-fired",
+          "game:bowl-blue-fired"
+        ]
+      },
+      {
+        "Cards": [
+          "hearthfire"
+        ],
+        "Zh": "在一排三格的正中铺引火草，面向长边的垂直方向。空手右键选「双锅营火」，加六根劈柴。第一根决定朝向。\n清空炉位，手持七根木棍按 Ctrl + Shift + 右键搭架。拿两口空陶锅依次右键，第二口会挂到空位。\n点火后空手打开界面。每行是一口锅，试把两块生红肉分放在同一行的两个食材格。拿碗对准煮好的锅盛取。",
+        "En": "Lay tinder in the middle of three blocks with the row running left to right. Right-click empty-handed, choose the twin-pot design and add six firewood. The first piece sets the orientation.\nClear the hearth and Ctrl + Shift + right-click with seven sticks. Right-click with two empty pots in turn. The second takes the free hook.\nLight it and open the panel empty-handed. Each row is one pot. Try a piece of raw red meat in each of two ingredient slots on the same row. Serve from the finished pot with a bowl.",
+        "Handbook": "fire",
+        "PrepareZh": "三格平地、干草 ×1、劈柴 ×6、木棍 ×7、陶锅 ×2",
+        "PrepareEn": "3 level blocks, 1 dry grass, 6 firewood, 7 sticks, 2 pots",
+        "ResultZh": "两行炉位分别烹煮，可同时备两锅饭",
+        "ResultEn": "Two rows cook two independent meals",
+        "Materials": [
+          "game:drygrass",
+          "game:firewood",
+          "game:stick",
+          "game:claypot-blue-fired",
+          "game:redmeat-raw",
+          "game:bowl-blue-fired"
+        ]
+      },
+      {
+        "Cards": [
+          "cookcheck"
+        ],
+        "Zh": "向锅旁的食材格放一份原料，空锅不会查询。瞄准这口锅打开炉床，查看 Cook UI 列出的候选菜肴和缺料。\n把鼠标停在另一行的锅、原料或成品上约 0.2 秒，面板会跟着切换。按同一行的提示补料，核对预计产量和成品格空间。",
+        "En": "Put one ingredient beside a pot. Empty pots have no suggestions. Open the hearth while aiming at this pot and check Cook UI for dishes and missing ingredients.\nHover over the pot, ingredients or output in another row for about 0.2 seconds to switch the panel. Add the missing ingredients to that row and check the yield and output space.",
+        "Handbook": "food",
+        "PrepareZh": "装好陶锅的双锅营火、第一份食材",
+        "PrepareEn": "A twin-pot fire with pots, one ingredient",
+        "ResultZh": "根据当前锅的缺料提示备齐食材",
+        "ResultEn": "A shopping list for the selected pot",
+        "Materials": [
+          "game:claypot-blue-fired",
+          "game:redmeat-raw",
+          "game:bowl-blue-fired",
+          "betterbonfires:bonfire-hearth-cold"
+        ]
+      },
+      {
+        "Cards": [
+          "messfire"
+        ],
+        "Zh": "在横向三格的中间铺草，空手右键选「长灶与烤串」，添八根劈柴。清空炉位后手持十根木棍按 Ctrl + Shift + 右键。\n前两行可挂锅，最右侧烤串只放生食。点燃后给烤串添肉，出炉的熟肉及时取走。想知道还剩多少，打开窗口看数量。",
+        "En": "Place tinder in the middle of a three-block row, right-click empty-handed and choose the long hearth. Add eight firewood. Clear the slots and Ctrl + Shift + right-click with ten sticks.\nUse the first two rows for pots. The spit on the right takes food only. Light the fire, add meat and take cooked portions as they finish. Check the panel for the remaining count.",
+        "Handbook": "fire",
+        "PrepareZh": "三格平地、干草 ×1、劈柴 ×8、木棍 ×10",
+        "PrepareEn": "3 level blocks, 1 dry grass, 8 firewood, 10 sticks",
+        "ResultZh": "两口锅和一根独立烤串共用火源",
+        "ResultEn": "Two pots and a spit share a fire",
+        "Materials": [
+          "game:drygrass",
+          "game:firewood",
+          "game:stick",
+          "game:claypot-blue-fired",
+          "game:redmeat-raw"
+        ]
+      },
+      {
+        "Cards": [
+          "kilnfire"
+        ],
+        "Zh": "在九格实心地面的中心铺草，自动选款时用泥炭砖按 Ctrl + 右键放齐十二块。若不能搭建，检查四角支撑和领地边界。\n保持炉位空置，用十四根木棍按 Ctrl + Shift + 右键架锅。挂上最多四口空锅，点火。\n先给一锅分配食材，再照同样的方法填下一行。每行单独看温度、进度和产量，成品满格先取走。",
+        "En": "Lay tinder at the centre of nine solid blocks. On automatic, Ctrl + right-click with twelve peat bricks. Check corner supports and territory boundaries if building fails.\nWith the slots empty, Ctrl + Shift + right-click with fourteen sticks. Hang up to four empty pots and light the fire.\nFill the ingredient slots for one pot before moving to the next row. Check temperature, progress and yield separately. Clear full outputs.",
+        "Handbook": "fire",
+        "PrepareZh": "3 × 3 平地、干草 ×1、泥炭砖 ×12、木棍 ×14",
+        "PrepareEn": "3 × 3 level ground, 1 dry grass, 12 peat bricks, 14 sticks",
+        "ResultZh": "四个锅位可分批供餐",
+        "ResultEn": "Four cooking stations for a crowd",
+        "Materials": [
+          "game:drygrass",
+          "game:peatbrick",
+          "game:stick",
+          "game:claypot-blue-fired",
+          "game:bowl-blue-fired"
+        ]
+      },
+      {
+        "Cards": [
+          "beaconfire"
+        ],
+        "Zh": "在开阔平地正中铺草，空手右键选「斜搭大火堆」。手持十二根劈柴按 Ctrl + 右键放齐，用点燃的火把长按右键引火。\n站在外围取暖，四个炉位都可以直接烤食物。这里没有锅架。手持同种散石右键可加围石，在窗口里能取回。",
+        "En": "Lay grass in an open area. Right-click empty-handed and choose the lean-to bonfire. Ctrl + right-click with twelve firewood, then hold right-click with a lit torch.\nKeep to the edge for warmth. All four slots roast food directly and have no pot hooks. Right-click with matching stones to add edging. Retrieve them in the panel.",
+        "Handbook": "fire",
+        "PrepareZh": "3 × 3 平地、干草 ×1、劈柴 ×12、火种",
+        "PrepareEn": "3 × 3 level ground, 1 dry grass, 12 firewood, ignition source",
+        "ResultZh": "大型取暖火堆，四个炉位可直烤",
+        "ResultEn": "A large warming fire with four roasting slots",
+        "Materials": [
+          "game:drygrass",
+          "game:firewood",
+          "game:torch-basic-lit-up",
+          "game:stone-granite"
+        ]
+      },
+      {
+        "Cards": [
+          "bedframe"
+        ],
+        "Zh": "先做普通床架。用桦木板试一次，上排三格、下排左右两格各放两块木板，下排中间放锯。\n选好床头方向，在两格平地上放下床架。想换样式可点配方查看板条床架和加固床架。板条款还要用木棍。\n现在能看到床架，睡觉还要钉牢并装床垫。留出床边通道，便于下一步操作。",
+        "En": "Try a simple birch frame. Put two boards in each of the three top slots and in the two bottom corners. Place the saw in the lower centre.\nChoose a direction and place the frame on two clear blocks. Open the recipes to compare slatted and sturdy frames. The slatted design also uses sticks.\nLeave the side clear. Fasten the frame and add a mattress before sleeping.",
+        "Handbook": "build",
+        "PrepareZh": "锯、同种木板 ×10、相连两格平地",
+        "PrepareEn": "Saw, 10 matching boards and two level blocks",
+        "ResultZh": "一副可继续组装的单人床架",
+        "ResultEn": "A loose single frame ready for assembly",
+        "Materials": [
+          "game:saw-copper",
+          "game:plank-birch",
+          "game:stick",
+          "modularbeds:bed-unassembled-head-north"
+        ]
+      },
+      {
+        "Cards": [
+          "bedjoin"
+        ],
+        "Zh": "手持金属钉子和垫片右键松散的床架。看到钉子就位的提示后，主手换锤，按住右键约三秒钉牢。\n对准空床架右键装上原版干草床、羽毛床垫或弹簧床垫。若床垫铺在地上，收起后重新对准床架。\n试躺前查看床铺的睡眠质量。已铺好枕毯的单人床也能完成本项。",
+        "En": "Right-click the loose frame with metal nails and strips. When the nails are in place, hold a hammer in your main hand and hold right-click for about three seconds.\nAim at the bare frame and right-click with a vanilla hay bed, feather mattress or spring mattress. If the pad lands on the floor, retrieve it and aim at the frame again.\nCheck sleep quality before lying down. A single bed with pillows or blankets still counts.",
+        "Handbook": "build",
+        "PrepareZh": "单人床架、金属钉子和垫片、锤、床垫",
+        "PrepareEn": "Single frame, metal nails and strips, hammer, mattress",
+        "ResultZh": "床架装好床垫，能躺下休息",
+        "ResultEn": "A fitted single bed ready for sleep",
+        "Materials": [
+          "modularbeds:bed-unassembled-head-north",
+          "game:metalnailsandstrips-iron",
+          "game:hammer-iron",
+          "game:bed-hay-head-north",
+          "modularbeds:featherroll-feather-head-north",
+          "modularbeds:springroll-spring-head-north"
+        ]
+      },
+      {
+        "Cards": [
+          "bedroll"
+        ],
+        "Zh": "三行三列的四角各放一块亚麻布，中间一排每格放四根羽毛。做弹簧床垫时，中排改放弹簧、关节、弹簧。\n选两格空地，直接铺开床垫。要带回家用，收起后右键钉好的单人床架。直接装在架上的床垫归入「钉床铺垫」。",
+        "En": "Put linen in each corner of a three-by-three grid and four feathers in each middle-row slot. For the spring version, use a spring, a joint and a spring across the middle instead.\nLay the mattress directly on two clear blocks. Pick it up to travel or right-click an assembled frame at home. Installing it straight onto a frame counts towards Fitting a Mattress.",
+        "Handbook": "cloth",
+        "PrepareZh": "亚麻布 ×4、羽毛 ×12，或弹簧 ×2 和关节 ×1",
+        "PrepareEn": "4 linen and either 12 feathers or 2 springs and 1 joint",
+        "ResultZh": "一张可单独铺地或装到床架上的床垫",
+        "ResultEn": "A portable mattress for the floor or a frame",
+        "Materials": [
+          "game:linen-normal-down",
+          "game:feather",
+          "game:jonasframes-spring01",
+          "game:jonasframes-joint01",
+          "modularbeds:featherroll-feather-head-north",
+          "modularbeds:springroll-spring-head-north"
+        ]
+      },
+      {
+        "Cards": [
+          "doublepad"
+        ],
+        "Zh": "横向并排放两张原版干草床，合成双人干草床垫。也可用两张羽毛床垫或两张弹簧床垫，别混用。\n在两格见方的空地上单独铺开，让领地先记下这张双人床垫。装床时再收起，对准组装好的双人床架使用。",
+        "En": "Place two vanilla hay beds side by side to make a double hay mattress. Two feather or two spring mattresses also work. Keep the pair identical.\nLay the double mattress on a clear two-by-two floor for credit. Pick it up again to fit it to a completed double frame.",
+        "Handbook": "cloth",
+        "PrepareZh": "同款干草床或同款单人床垫 ×2、两格见方的空地",
+        "PrepareEn": "Two matching hay beds or single mattresses, a 2 × 2 space",
+        "ResultZh": "可单独使用或装上双人床架的床垫",
+        "ResultEn": "A double mattress for the floor or a double frame",
+        "Materials": [
+          "game:bed-hay-head-north",
+          "modularbeds:featherroll-feather-head-north",
+          "modularbeds:springroll-spring-head-north",
+          "modularbeds:doublemattress-hay-left-head-north"
+        ]
+      },
+      {
+        "Cards": [
+          "doubleframe"
+        ],
+        "Zh": "把两副未装配的同款单人床架横排合成。普通、板条、加固三款各有对应的双人床架。\n留出两格见方的平地，放下双人床架即可记录。持两套同材质的钉子和垫片右键安装，再用锤长按右键约三秒。\n将双人床垫一次铺上。手上只有两张单人床垫时，先按「双人床垫」的配方合并。",
+        "En": "Craft two matching loose frames side by side. Simple, slatted and sturdy frames each have a double version.\nPlace the frame on a clear two-by-two floor for credit. Right-click with two matching sets of nails and strips, then hold right-click with a hammer for about three seconds.\nFit a double mattress in one piece. Combine single mattresses first as shown in Double Mattresses.",
+        "Handbook": "build",
+        "PrepareZh": "同款单人床架 ×2、同材质钉子和垫片 ×2、锤",
+        "PrepareEn": "2 matching loose frames, 2 matching sets of nails and strips, hammer",
+        "ResultZh": "可安装整张双人床垫的床架",
+        "ResultEn": "A frame that accepts a double mattress",
+        "Materials": [
+          "modularbeds:bed-unassembled-head-north",
+          "modularbeds:doublebed-unassembled-left-head-north",
+          "game:metalnailsandstrips-iron",
+          "game:hammer-iron",
+          "modularbeds:doublemattress-hay-left-head-north"
+        ]
+      },
+      {
+        "Cards": [
+          "madebed"
+        ],
+        "Zh": "最简单的做法是把四份干草叠在制作格里做干草枕，再右键已装床垫的模块化床。也可以铺上适配的毯子。\n想铺绗缝亚麻床褥，先取下毯子。从床垫一角开始，固定同一端的另一角，再到床的另一端固定余下两角，最后加枕毯。\n双人床用双人床褥，可用两张单人床褥并排合成。改铺毛皮时，单人床用大型或巨型，双人床用巨型。",
+        "En": "Stack four dry grass in one crafting slot to make a hay pillow. Right-click a modular bed that already has a mattress. A compatible blanket also counts.\nFor a quilted linen topper, remove the blanket. Start at one corner, secure the other corner at that end, then fasten both at the opposite end. Finish with a pillow or blanket.\nCombine two single toppers side by side for a double bed. If using cured hides instead, choose large or huge for a single bed and huge for a double.",
+        "Handbook": "cloth",
+        "PrepareZh": "铺好床垫的床、干草 ×4 或现成枕毯",
+        "PrepareEn": "Fitted bed, 4 dry grass or a prepared pillow or blanket",
+        "ResultZh": "可单独拆换的枕头、毯子和床褥",
+        "ResultEn": "Replaceable pillows, blankets and toppers",
+        "Materials": [
+          "game:drygrass",
+          "modularbeds:pillow-hay",
+          "modularbeds:pillow-feather",
+          "modularbeds:linentopper-single",
+          "modularbeds:linentopper-double"
+        ]
+      },
+      {
+        "Cards": [
+          "plough"
+        ],
+        "Zh": "用铁砧锻造犁铧和犁壁。按手册分别备齐犁床总成、牵引犁架和扶手调深总成，再用锤子配合铁钉子和垫片组装。\n面向田垄右键平地放犁。空手右键犁梢握住，按 Shift + 右键放下犁铧，向前推。遇到石块或作物先抬犁。\n到行尾抬起犁铧，横移一格再放下。并排翻出三行，方便耧车沿中间一行播种。",
+        "En": "Forge the share and mouldboard. Follow the handbook for the plough head, draw frame and handle assembly. Join them with a hammer and iron nails and strips.\nFace the row and right-click level ground. Right-click the handles empty-handed, then Shift + right-click to lower the share. Push forward. Raise it before rocks or crops.\nLift at the end of each row and move over one block. Prepare three adjoining rows so the seed drill can follow the centre.",
+        "Handbook": "farm",
+        "PrepareZh": "曲辕犁、三行相邻的空地",
+        "PrepareEn": "Curved-beam plough, room for three rows",
+        "ResultZh": "三脚耧车可以一次走完的田垄",
+        "ResultEn": "Three adjacent rows ready for a seed drill",
+        "Materials": [
+          "chinesefarming:quyuanli",
+          "chinesefarming:draftharness",
+          "game:metalnailsandstrips-iron",
+          "game:hammer-iron"
+        ]
+      },
+      {
+        "Cards": [
+          "seeder"
+        ],
+        "Zh": "把耧车放在中垄。手持种子右键耧斗，可混装至多 64 粒。空手右键后扶把，按 Shift + 右键放下耧脚并前推。\n转弯前抬起耧脚。耧脚下若不能播种，种子会掉在地面。查看余量，捡回漏下的种子。\n要借畜力，用挽具右键成年马或鹿，牵到农具四格内，持牵绳右键农具。放下耧脚，骑上役畜前进。套具者空手 Ctrl + 右键农具可卸具。",
+        "En": "Place the drill on the middle row. Right-click the hopper with seeds. It holds up to 64 mixed seeds. Grab the rear handles empty-handed, Shift + right-click to lower the feet and push.\nRaise the feet before turning. Seeds drop on unsuitable ground. Check the hopper and pick up spills.\nFor animal power, fit a harness to an adult horse or elk. Lead it within four blocks and right-click the implement with the lead. Lower the feet and ride forward. The person who fitted the harness can Ctrl + right-click the tool empty-handed to unhitch.",
+        "Handbook": "farm",
+        "PrepareZh": "三脚耧车、种子、三行耕地，可选农用挽具",
+        "PrepareEn": "Seed drill, seeds, three tilled rows, optional harness",
+        "ResultZh": "三行播种，转弯时可停止落种",
+        "ResultEn": "Sow three rows and stop seed flow for turns",
+        "Materials": [
+          "chinesefarming:sanjiaolou",
+          "game:seeds-flax",
+          "chinesefarming:draftharness",
+          "game:rope"
+        ]
+      },
+      {
+        "Cards": [
+          "pole"
+        ],
+        "Zh": "第一排横放三根竹桩，第二排左右两端各放一根绳索。做成扁担后右键平地放下，两头留空。\n拿竹笼、箱、筐或桶右键扁担两端挂上。空手右键中段挑起，搬到粮仓再放下，两端仍会连着。\n空手 Ctrl + 右键可单独取下普通容器。装有生物的竹笼、水桶等整件货物，空手右键直接取回。",
+        "En": "Put three bamboo stakes across the top row with a rope below each end. Right-click level ground to set down the pole. Keep both ends clear.\nRight-click either end with a cage, chest, basket or bucket. Right-click the middle empty-handed to lift both loads. They stay attached when set down.\nCtrl + right-click empty-handed to detach an ordinary container. For whole loads such as occupied cages and water buckets, right-click empty-handed.",
+        "Handbook": "haul",
+        "PrepareZh": "竹桩 ×3、绳索 ×2、箱笼",
+        "PrepareEn": "3 bamboo stakes, 2 ropes, containers",
+        "ResultZh": "两端容器可以随扁担一起搬走",
+        "ResultEn": "Both containers travel with the pole",
+        "Materials": [
+          "game:bamboostakes",
+          "game:rope",
+          "chinesefarming:carryingpole",
+          "chinesefarming:bamboocage"
+        ]
+      },
+      {
+        "Cards": [
+          "hutch"
+        ],
+        "Zh": "在九宫格中间留空，上排中格放绳索，外围其余七格放竹桩。成品放在领地内即可记录。\n右键开盖存货，关盖后空手 Ctrl + 右键可连货收起。要捕捉兔、鸡等小动物，先清空笼子，拿在手上右键目标。\n一笼一只，尽快对准空地右键放生。笼中最多存活两个游戏日，放蝴蝶时气温还要达到 0°C。",
+        "En": "Leave the centre empty, place rope at top centre and fill the other seven slots with bamboo stakes. Place the cage in your territory for credit.\nRight-click to open it. Close it and Ctrl + right-click empty-handed to pack the contents. To catch a rabbit or chicken, empty the cage and right-click the animal with it.\nCarry one animal at a time. Right-click clear ground to release it promptly. The limit is two game days. Butterflies need at least 0°C for release.",
+        "Handbook": "animals",
+        "PrepareZh": "竹桩 ×7、绳索 ×1、空地",
+        "PrepareEn": "7 bamboo stakes, 1 rope, space to set down the cage",
+        "ResultZh": "八格收纳或临时运送一只小动物",
+        "ResultEn": "Eight storage slots or temporary transport for one small animal",
+        "Materials": [
+          "game:bamboostakes",
+          "game:rope",
+          "chinesefarming:bamboocage"
+        ]
+      },
+      {
+        "Cards": [
+          "tranq"
+        ],
+        "Zh": "按 H 查「麻醉动物」并确认目标适用。等游戏显示动物已昏睡，先腾出手，潜行右键把它扛到肩上。\n沿路看剩余时间。体型越大的动物越难搬，先找好落脚点。对准栏内有空间的地面，潜行右键放下。\n若提示空间不足，换一块空地再试。动物醒来会挣脱，免疫的目标请换用其他引导方式。",
+        "En": "Look up the animal tranquillisation guide with H and check the target. Wait for the sleep notification. Free a hand and sneak right-click to carry it.\nWatch the timer. Larger animals slow you down, so plan the route first. Aim at clear ground inside the fence and sneak right-click to set the animal down.\nIf space is blocked, choose another spot. The animal breaks free on waking. Use another way to lead immune animals.",
+        "Handbook": "animals",
+        "PrepareZh": "游戏内麻醉箭、空围栏、返程路线",
+        "PrepareEn": "In-game tranquilliser arrows, a pen and a clear return route",
+        "ResultZh": "赶在动物醒来前将它送入围栏",
+        "ResultEn": "Move a sleeping animal into a pen before it wakes",
+        "Materials": [
+          "tranqarrows:arrow-tranq-flint",
+          "game:arrow-flint",
+          "game:barrel"
+        ]
+      },
+      {
+        "Cards": [
+          "horsehaul"
+        ],
+        "Zh": "先看手册中的马辕配方。对准成年马的马毯位，若已有马毯就空手 Ctrl + 右键取下，再持马辕按同样的键装上。\n下马并清空双手。对准车把按住 Ctrl + 右键拖到马旁，保持按住，把准星移到马毯位上的马辕。挂好再松手，骑上马试走。\n下马后空手对准车把或马毯位按 Ctrl + Shift + 右键解挂。要卸下马辕，再对马毯位按 Ctrl + 右键。",
+        "En": "Look up the carriage shafts recipe. Aim at the blanket slot of an adult horse. Ctrl + right-click empty-handed to remove any blanket, then repeat with the shafts to fit them.\nDismount and empty both hands. Hold Ctrl + right-click on the handles, drag the cart over and keep holding while aiming at the shafts in the blanket slot. Release once hitched and ride.\nDismount and Ctrl + Shift + right-click the handles or blanket slot with empty hands to unhitch. Ctrl + right-click the slot to remove the shafts.",
+        "Handbook": "haul",
+        "PrepareZh": "成年马、马辕、宽或窄手推车",
+        "PrepareEn": "Adult horse, carriage shafts and a wide or narrow handcart",
+        "ResultZh": "马匹可牵引手推车，解挂后能保留马辕",
+        "ResultEn": "A horse-drawn cart with reusable shafts",
+        "Materials": [
+          "vsscpmod:carriageshaft",
+          "game:metalnailsandstrips-iron"
+        ]
+      },
+      {
+        "Cards": [
+          "firequarry"
+        ],
+        "Zh": "贴着普通岩壁或在岩顶下搭火堆。火堆正下方的支撑石不受热，矿石也不适用。点火后对准要处理的岩面看温度。\n等到提示「可泼水」，对准岩石用水桶按 Ctrl + 右键，或用洒水壶长按右键约 1.5 秒。浇到炉床会灭火。\n若岩石没裂就重新加热。出现裂岩时，换镐亲自敲碎。也可以直接开采领地内已有的裂岩。",
+        "En": "Build a fire beside natural rock or under a rocky overhang. The block supporting the fire stays cold and ore is unsuitable. Light it and aim at the rock to check its temperature.\nWait for the dousing prompt. Ctrl + right-click the rock with a water bucket or hold right-click with a watering can for about 1.5 seconds. Dousing the hearth puts it out.\nReheat intact rock if needed. When cracks appear, mine the block with a pick. Existing cracked rock in your territory also qualifies.",
+        "Handbook": "mining",
+        "PrepareZh": "岩壁、火堆、水桶或洒水壶、合适的镐",
+        "PrepareEn": "Rock face, fire, water bucket or watering can, suitable pick",
+        "ResultZh": "开采一块裂岩，取得散石",
+        "ResultEn": "Mine cracked rock for loose stones",
+        "Materials": [
+          "game:rock-granite",
+          "game:firewood",
+          "game:woodbucket",
+          "game:wateringcan-blue-fired",
+          "game:crackedrock-granite",
+          "game:pickaxe-copper"
+        ]
+      },
+      {
+        "Cards": [
+          "cutrock"
+        ],
+        "Zh": "敲下最后一枚石楔前先清出一片平地。若提示放不下石板，原岩会保留，清理好再敲。\n看石板提示的含石量，重石板先装进连续的车船货位，到工地再卸。若正在拖运，等石板落稳，清空双手，按 Shift + 右键放置。\n走近落地的采石场石板确认领地记录。装在货位里或仍在拖动时不会触发。",
+        "En": "Clear level ground before striking the last wedge. If the slab cannot fit, the rock stays in place. Clear space and strike again.\nCheck the stone count. Load heavy slabs into adjacent cart or ship slots and unload at the work site. When dragging, let the slab settle on firm support and Shift + right-click with both hands empty.\nApproach the placed slab for credit. Cargo and slabs still being dragged do not count.",
+        "Handbook": "mining",
+        "PrepareZh": "石板、完整支撑面、相邻空货位",
+        "PrepareEn": "Quarried slab, solid support, adjoining cargo slots",
+        "ResultZh": "石板落地后可继续加工",
+        "ResultEn": "A placed slab ready for processing",
+        "Materials": [
+          "stonequarry:plugandfeather-copper-0-up-north",
+          "game:hammer-copper",
+          "game:rock-granite"
+        ]
+      },
+      {
+        "Cards": [
+          "ashsoap"
+        ],
+        "Zh": "在营火窗口取出「火堆灰烬」。用原版木桶装五升水和三份炽天使的灰烬，确认预览为碱液，密封 24 个游戏小时。\n从成品中分出半升碱液，与一份脂肪或炼制脂肪放入空木桶。核对产物，密封 12 个游戏小时，得到一块肥皂。\n手持肥皂右键浴桶添加清洁次数，最多储备五次。碱液单独存放，别与饮水混用。",
+        "En": "Collect hearth ash from the bonfire panel. Put five litres of water and three Seraph ash in a vanilla barrel. Check for lye in the preview and seal for 24 game hours.\nTransfer half a litre of the lye to an empty barrel with one fat or rendered fat. Confirm the output and seal for 12 game hours to make a bar of soap.\nRight-click a bathtub with soap to store up to five cleaning uses. Keep lye separate from drinking water.",
+        "Handbook": "clean",
+        "PrepareZh": "火堆灰烬 ×3、清水 5 升、木桶、脂肪 ×1",
+        "PrepareEn": "3 hearth ash, 5 L water, barrel, 1 fat",
+        "ResultZh": "得到可为浴桶补充清洁次数的肥皂",
+        "ResultEn": "Soap to replenish a bathtub",
+        "Materials": [
+          "vsslssmod:ash",
+          "game:barrel",
+          "game:woodbucket",
+          "vsslssmod:lye",
+          "game:fat",
+          "vsslssmod:soap"
+        ]
+      },
+      {
+        "Cards": [
+          "freshwater"
+        ],
+        "Zh": "按手册接好原版锅炉和冷凝器，补充冷却水，放好空容器。锅炉加海水并持续供热，水温至少达到 100°C 才能蒸出。\n只煮海水会把盐留在剩液中。另收冷凝水，检查容器上的水质说明，物品名称仍可能显示为水。\n锅炉中每积够 20 克残盐可空手取出一份海盐。没有出水时检查冷却水、连接和接收空间。",
+        "En": "Connect a vanilla boiler and condenser as shown in the handbook. Add coolant and an empty receiving vessel. Heat seawater in the boiler to at least 100°C and maintain the heat.\nBoiling leaves salt in the remaining liquid. Collect the condensate separately and check the water quality tooltip. The item name may still be water.\nCollect sea salt empty-handed from the boiler in units of 20 grams. If nothing drips, check cooling water, connections and receiving space.",
+        "Handbook": "water",
+        "PrepareZh": "原版立式锅炉、冷凝器、冷却水、接收容器",
+        "PrepareEn": "Vanilla vertical boiler, condenser, coolant and receiving vessel",
+        "ResultZh": "得到带蒸馏水标记的水，锅炉内留盐",
+        "ResultEn": "Water marked as distilled, with salt left in the boiler",
+        "Materials": [
+          "game:verticalboiler-north",
+          "game:condenser-north",
+          "game:woodbucket",
+          "vsslssmod:seasalt"
+        ]
+      },
+      {
+        "Cards": [
+          "gunsmith"
+        ],
+        "Zh": "按 H 找枪匠虎钳的锻造配方。得到虎钳后，在制作台上排从左到右放四块木板、四块木板和一个虎钳。下排两端各放一根木棍。\n把工作台摆在领地内，打开界面查看左侧零件槽。领地记的是工作台，后续雕刻台面和铸模各有独立任务。",
+        "En": "Look up the smithing recipe for a gunsmith vise with H. Across the top row place four boards, four more boards and the vise. Put a stick in each lower corner.\nPlace the bench inside your territory and open it to inspect the part slots on the left. The carving surface and fired mould are recorded separately.",
+        "PrepareZh": "枪匠虎钳、木板 ×8、木棍 ×2",
+        "PrepareEn": "Gunsmith vise, 8 boards, 2 sticks",
+        "ResultZh": "可查看零件状况的枪匠工作台",
+        "ResultEn": "A bench that shows part condition",
+        "Materials": [
+          "game:plank-oak",
+          "gunsofhistory:gunsmithtool-vise-iron",
+          "game:stick",
+          "gunsofhistory:gunsmithbench-north"
+        ]
+      },
+      {
+        "Cards": [
+          "gunmold"
+        ],
+        "Zh": "用黏土开始塑形，在模具列表里选枪件铸模，例如弹簧模。完成生坯后放入坑窑，等烧好再取出。\n检查名称中是否仍标着生坯。在领地内摆出烧好的空模，摆在地面存放位也可以。背包里的模具和普通工具模不计。",
+        "En": "Start clay forming and select a gunsmith mould, such as the spring mould. Finish the raw clay form and fire it in a pit kiln.\nCheck that the mould is fired, then set it out in your territory. A ground storage display counts. Moulds in your inventory and ordinary tool moulds do not.",
+        "Handbook": "clay",
+        "PrepareZh": "黏土、坑窑、模具摆放处",
+        "PrepareEn": "Clay, pit kiln, clear space for a mould",
+        "ResultZh": "可在工坊摆放的烧制枪件铸模",
+        "ResultEn": "A fired casting mould for the workshop",
+        "Materials": [
+          "game:clay-blue",
+          "gunsofhistory:castmold-blue-raw-gunspring",
+          "gunsofhistory:castmold-blue-fired-gunspring"
         ]
       }
     ]
@@ -12569,6 +13954,17 @@
       "Role": "content",
       "Note": "低端靠水，高端留出水口。启动后先看旋向。",
       "NoteEn": "Keep the low end by water and leave the upper outlet clear. Check rotation."
+    },
+    {
+      "ModId": "attributerenderinglibrary",
+      "Archive": "AttributeRenderingLibrary-v3.2.0 (1).zip",
+      "Cards": [
+        "bedframe",
+        "doubleframe"
+      ],
+      "Role": "system",
+      "Note": "床架的木纹和金属颜色随材料变化，显示组件由整合包自动加载。",
+      "NoteEn": "Wood grain and metal colours follow the frame materials. The pack loads the rendering library automatically."
     },
     {
       "ModId": "autosaveindicator",
@@ -12609,6 +14005,27 @@
       "Role": "system",
       "Note": "对比同一配方中不同等级金属能打出的钉子数量。",
       "NoteEn": "Compare nail yield across metal tiers."
+    },
+    {
+      "ModId": "betterbonfires",
+      "Archive": "betterbonfires-1.0.1.zip",
+      "Cards": [
+        "fire",
+        "ashsoap",
+        "firequarry",
+        "twigfire",
+        "coalfire",
+        "stonefire",
+        "tripodfire",
+        "hearthfire",
+        "cookcheck",
+        "messfire",
+        "kilnfire",
+        "beaconfire"
+      ],
+      "Role": "content",
+      "Note": "对准引火草或炉床按 Shift + H 可查「更好的篝火」。搭建中途不能换燃料种类。",
+      "NoteEn": "Press Shift + H over tinder or a hearth for Better Bonfires. Use one fuel type throughout construction."
     },
     {
       "ModId": "billposting",
@@ -12663,27 +14080,6 @@
       "NoteEn": "Fire a sample and check clay, glaze and firing stage before a batch."
     },
     {
-      "ModId": "buildwright",
-      "Archive": "buildwright-1.0.11.zip",
-      "Cards": [
-        "scaffold",
-        "projector"
-      ],
-      "Role": "system",
-      "Note": "把蓝图一角对准地基，核对朝向。投影不计入进度，施工仍看领地权限。",
-      "NoteEn": "Align a projection corner with the foundation. Building requires rights. Projections earn no credit."
-    },
-    {
-      "ModId": "buildwrightserver",
-      "Archive": "buildwrightserver-1.0.11.zip",
-      "Cards": [
-        "scaffold"
-      ],
-      "Role": "system",
-      "Note": "把蓝图一角对准地基，核对朝向。投影不计入进度，施工仍看领地权限。",
-      "NoteEn": "Align a projection corner with the foundation. Building requires rights. Projections earn no credit."
-    },
-    {
       "ModId": "butcheringseraphlevelingcompatibility",
       "Archive": "Butchering + Seraph Leveling Compatibility-1.1.1.zip",
       "Cards": [
@@ -12729,23 +14125,23 @@
     },
     {
       "ModId": "carryon",
-      "Archive": "CarryOn-1.22.0_v2.0.0-rc.2.zip",
+      "Archive": "CarryOn-1.22.0_v2.0.0.zip",
       "Cards": [
         "storage"
       ],
       "Role": "content",
-      "Note": "先整理箱子，查控制里的提取、背负和快速放下键。用空箱试搬上车。",
-      "NoteEn": "Sort the chest. Check pickup, back and quick-drop keys. Test loading an empty chest."
+      "Note": "在控制设置中搜 CarryOn，核对拿起、换到背上和快速放下的按键。先拿空箱试装车。",
+      "NoteEn": "Search controls for CarryOn. Check Pick Up, Swap to Back and Quick Drop. Test loading an empty chest first."
     },
     {
       "ModId": "carryonlib",
-      "Archive": "CarryOnLib-1.22.0_v1.0.0-rc.2.zip",
+      "Archive": "CarryOnLib-1.22.0_v1.0.0.zip",
       "Cards": [
         "storage"
       ],
       "Role": "system",
-      "Note": "先整理箱子，查控制里的提取、背负和快速放下键。用空箱试搬上车。",
-      "NoteEn": "Sort the chest. Check pickup, back and quick-drop keys. Test loading an empty chest."
+      "Note": "在控制设置中搜 CarryOn，核对拿起、换到背上和快速放下的按键。先拿空箱试装车。",
+      "NoteEn": "Search controls for CarryOn. Check Pick Up, Swap to Back and Quick Drop. Test loading an empty chest first."
     },
     {
       "ModId": "cartcarryonpatch",
@@ -12754,14 +14150,15 @@
         "storage"
       ],
       "Role": "system",
-      "Note": "先整理箱子，查控制里的提取、背负和快速放下键。用空箱试搬上车。",
-      "NoteEn": "Sort the chest. Check pickup, back and quick-drop keys. Test loading an empty chest."
+      "Note": "在控制设置中搜 CarryOn，核对拿起、换到背上和快速放下的按键。先拿空箱试装车。",
+      "NoteEn": "Search controls for CarryOn. Check Pick Up, Swap to Back and Quick Drop. Test loading an empty chest first."
     },
     {
       "ModId": "cartwrightscaravan",
       "Archive": "Cartwrights Caravan-1.9.1.zip",
       "Cards": [
-        "cart"
+        "cart",
+        "horsehaul"
       ],
       "Role": "content",
       "Note": "空车先试坡道与转弯，停稳后下坐骑再离线。",
@@ -12790,16 +14187,19 @@
     },
     {
       "ModId": "chinesefarming",
-      "Archive": "chinesefarming-1.0.5.zip",
+      "Archive": "chinesefarming-1.0.7.zip",
       "Cards": [
         "noria",
         "hutch",
+        "plough",
+        "seeder",
+        "pole",
         "flume",
         "sluice"
       ],
       "Role": "content",
-      "Note": "曲辕犁开地、三脚耧车播种。筒车先接短槽验证出水。",
-      "NoteEn": "Try ploughing and drilling one row. Test a short flume from the noria."
+      "Note": "按 H 搜「中国农耕」，可查农具组装、筒车水路和竹笼搬运。",
+      "NoteEn": "Look up Chinese Farming in the handbook for tools, noria channels and bamboo carriers."
     },
     {
       "ModId": "cbr",
@@ -12863,6 +14263,16 @@
       "NoteEn": "Test placing and collecting one torch. Pack warm clothing for the night."
     },
     {
+      "ModId": "clothingzfightfix",
+      "Archive": "clothingzfightfix_1.0.1.zip",
+      "Cards": [
+        "wardrobe"
+      ],
+      "Role": "system",
+      "Note": "衣物和盔甲叠穿时，模组会自动减少表面闪烁，无需制作额外部件。",
+      "NoteEn": "The pack reduces flicker between overlapping clothes and armour automatically. No extra gear is needed."
+    },
+    {
       "ModId": "collisionflowfields",
       "Archive": "collisionflowfields.zip",
       "Cards": [
@@ -12891,6 +14301,18 @@
       "Role": "system",
       "Note": "先设置货物与交换条件，找同伴试买一件，核对库存和收款。",
       "NoteEn": "Set goods and terms. Test a single sale and check stock and payment."
+    },
+    {
+      "ModId": "cookui",
+      "Archive": "cookui_0.0.9.zip",
+      "Cards": [
+        "hearthfire",
+        "cookcheck",
+        "kilnfire"
+      ],
+      "Role": "system",
+      "Note": "锅中先放一份食材，才能查看可做的菜与缺料。多锅共用一个配方面板。",
+      "NoteEn": "Add an ingredient to see possible dishes and missing ingredients. All pots share one recipe panel."
     },
     {
       "ModId": "cottageindustry",
@@ -13030,6 +14452,7 @@
       "ModId": "equusferus",
       "Archive": "equusferus_1.0.6.zip",
       "Cards": [
+        "horsehaul",
         "naval",
         "saddle"
       ],
@@ -13210,15 +14633,15 @@
     },
     {
       "ModId": "gunsofhistory",
-      "Archive": "gunsofhistory_1.1.0.zip",
+      "Archive": "gunsofhistory_2.0.0.zip",
       "Cards": [
         "gunsmith",
         "gunstock",
         "gunmold"
       ],
       "Role": "content",
-      "Note": "在游戏手册里按工作台筛选，核对木件和铸件是否配套。",
-      "NoteEn": "Check matching wooden and cast parts at the in-game bench."
+      "Note": "枪匠工作台会显示零件状况。用手册反查虎钳、雕刻木件与铸模。",
+      "NoteEn": "The gunsmith bench shows part condition. Look up the vise, carved parts and moulds in the handbook."
     },
     {
       "ModId": "herbalinfusions",
@@ -13324,7 +14747,7 @@
     },
     {
       "ModId": "immersivemaps",
-      "Archive": "immersivemaps_1.2.1.zip",
+      "Archive": "Immersive Maps-1.2.1.zip",
       "Cards": [
         "waymap",
         "council"
@@ -13487,6 +14910,22 @@
       "Role": "content",
       "Note": "用备用门试锁，确认同伴持有匹配钥匙再封仓。",
       "NoteEn": "Try a spare door and verify partners have matching keys."
+    },
+    {
+      "ModId": "modularbeds",
+      "Archive": "ModularBeds_0.7.0.zip",
+      "Cards": [
+        "bed",
+        "bedframe",
+        "bedjoin",
+        "bedroll",
+        "doublepad",
+        "doubleframe",
+        "madebed"
+      ],
+      "Role": "content",
+      "Note": "要换寝具，空手按 Ctrl + 右键逐层拆下。铺床褥前先取下毯子。",
+      "NoteEn": "Use Ctrl + right-click with an empty hand to remove bedding one layer at a time. Remove the blanket before fitting a topper."
     },
     {
       "ModId": "mountlogoutguard",
@@ -13724,7 +15163,7 @@
     },
     {
       "ModId": "seraphguide",
-      "Archive": "seraphguide-1.0.6.zip",
+      "Archive": "seraphguide-1.0.7.zip",
       "Cards": [
         "archive"
       ],
@@ -13734,7 +15173,7 @@
     },
     {
       "ModId": "seraphguidepackage",
-      "Archive": "seraphguidepackage-1.0.6.zip",
+      "Archive": "seraphguidepackage-1.0.7.zip",
       "Cards": [
         "archive"
       ],
@@ -13761,16 +15200,6 @@
       "Role": "system",
       "Note": "补丁、登录、联机或显示支持由整合包加载，玩家无需另找配方。",
       "NoteEn": "Patch, login, multiplayer and display support loads with the pack."
-    },
-    {
-      "ModId": "sheydermod",
-      "Archive": "SheyderMod 2.1.1.zip",
-      "Cards": [
-        "lantern"
-      ],
-      "Role": "system",
-      "Note": "画面效果可能改变夜间观感。检查照明时也要看火源状态。",
-      "NoteEn": "Visual effects alter night lighting. Check the light source itself."
     },
     {
       "ModId": "shipwright",
@@ -13885,8 +15314,8 @@
         "storage"
       ],
       "Role": "system",
-      "Note": "先整理箱子，查控制里的提取、背负和快速放下键。用空箱试搬上车。",
-      "NoteEn": "Sort the chest. Check pickup, back and quick-drop keys. Test loading an empty chest."
+      "Note": "在控制设置中搜 CarryOn，核对拿起、换到背上和快速放下的按键。先拿空箱试装车。",
+      "NoteEn": "Search controls for CarryOn. Check Pick Up, Swap to Back and Quick Drop. Test loading an empty chest first."
     },
     {
       "ModId": "survivalcomplements",
@@ -13952,13 +15381,14 @@
     },
     {
       "ModId": "tranqarrows",
-      "Archive": "TranqArrows_1.0.1.zip",
+      "Archive": "TranqArrows_1.0.3.zip",
       "Cards": [
+        "tranq",
         "apothecary"
       ],
       "Role": "content",
-      "Note": "在游戏手册核对箭种与适用目标，先隔开家畜。",
-      "NoteEn": "Check in-game arrow type and valid targets. Separate livestock first."
+      "Note": "麻醉箭对玩家、首领和锈蚀生物无效。先清出围栏内的落脚处。",
+      "NoteEn": "Tranquilliser arrows have no effect on players, bosses or rust creatures. Clear a landing spot inside the pen first."
     },
     {
       "ModId": "unbindhotkeys",
@@ -14065,7 +15495,7 @@
     },
     {
       "ModId": "vscnlangpack",
-      "Archive": "vscnlangpack-26.12.25.zip",
+      "Archive": "vscnlangpack-26.12.29.zip",
       "Cards": [
         "archive"
       ],
@@ -14111,13 +15541,15 @@
     },
     {
       "ModId": "vsscpmod",
-      "Archive": "vsscpmod_1.0.23.zip",
+      "Archive": "vsscpmod_1.0.24.zip",
       "Cards": [
-        "council"
+        "horsehaul",
+        "council",
+        "cutrock"
       ],
       "Role": "content",
-      "Note": "补丁、登录、联机或显示支持由整合包加载，玩家无需另找配方。",
-      "NoteEn": "Patch, login, multiplayer and display support loads with the pack."
+      "Note": "装运石板前腾出相邻货位。随身石料过重会限制步行和骑乘。",
+      "NoteEn": "Free up adjoining cargo slots before loading slabs. Heavy slabs restrict walking and mounting."
     },
     {
       "ModId": "vsscsmod",
@@ -14131,32 +15563,26 @@
     },
     {
       "ModId": "vsslssmod",
-      "Archive": "vsslssmod-1.0.41.zip",
+      "Archive": "vsslssmod-1.0.44.zip",
       "Cards": [
         "fire",
+        "bed",
         "well",
         "pump",
         "filter",
         "latrine",
         "bath",
+        "ashsoap",
         "chimney",
         "comfort",
+        "publichealth",
+        "freshwater",
         "wellwall",
         "drain"
       ],
       "Role": "content",
       "Note": "按 C 悬停查看水量、胃内容物和伤情。喝水后先等吸收。",
       "NoteEn": "Hover stats in C to check hydration, stomach contents and wounds."
-    },
-    {
-      "ModId": "vsslssmoddebug",
-      "Archive": "vsslssmoddebug-1.0.41.zip",
-      "Cards": [
-        "publichealth"
-      ],
-      "Role": "system",
-      "Note": "生存模拟调试组件，无需玩家操作。",
-      "NoteEn": "Survival diagnostics require no player action."
     },
     {
       "ModId": "walkableentities",
@@ -14275,7 +15701,7 @@
     },
     {
       "ModId": "vscnlangpackupdater",
-      "Archive": "中文社区汉化包更新器-26.12.25.zip",
+      "Archive": "中文社区汉化包更新器-26.12.29.zip",
       "Cards": [
         "archive"
       ],
