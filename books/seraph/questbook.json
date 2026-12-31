@@ -126,26 +126,33 @@
           "Parent": "fire",
           "Title": "物资储藏",
           "Flavor": "别再扔地上了",
-          "Goal": "建起箱子、篮子或储物容器",
+          "Goal": "安放箱子、固定篮或储物缸",
           "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
           "Event": "structure",
           "Codes": [
             "game:chest-*",
+            "game:labeledchest-*",
             "game:stationarybasket*",
-            "game:storagevessel-*"
+            "game:storagevessel-*",
+            "grasstoropes:grasschest-*",
+            "glazedpots:storagevessel-*"
           ],
           "Mods": [
             "carryon",
             "carryonlib",
             "storagetweaks",
-            "cartcarryonpatch"
+            "cartcarryonpatch",
+            "grasstoropes",
+            "glazedpots"
           ],
           "TitleEn": "Storage",
           "FlavorEn": "Off the floor at last",
-          "GoalEn": "Set up a chest, basket or storage vessel.",
+          "GoalEn": "Place a chest, stationary basket or storage vessel.",
           "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
           "Recipes": [
-            "game:stationarybasket-*"
+            "game:stationarybasket-*",
+            "grasstoropes:grasschest-*",
+            "game:chest-*"
           ]
         },
         {
@@ -295,7 +302,7 @@
         },
         {
           "Id": "workspace",
-          "Parent": "rack",
+          "Parent": "knap",
           "Title": "手工制作台",
           "Flavor": "有个地方下手",
           "Goal": "放置实体制作台面",
@@ -527,6 +534,29 @@
           }
         },
         {
+          "Id": "claypot",
+          "Parent": "kiln",
+          "Title": "第一口陶锅",
+          "Flavor": "围着火堆分一锅汤",
+          "Goal": "在地上摆出烧好的陶锅",
+          "Tip": "把空陶锅或装有熟食的陶锅摆在地面上，等任务亮起再移到炉床。生坯和炉内物品不计入。",
+          "Event": "structure",
+          "Codes": [
+            "game:claypot-*-fired",
+            "game:claypot-*-cooked"
+          ],
+          "Mods": [
+            "betterbonfires",
+            "cookui"
+          ],
+          "GroundStorage": true,
+          "TitleEn": "The First Cooking Pot",
+          "FlavorEn": "One stew to share",
+          "GoalEn": "Set a fired cooking pot on the ground.",
+          "TipEn": "Display an empty fired pot or a pot of cooked food before moving it to a hearth. Unfired clay and items inside a fire do not count.",
+          "Icon": "game:claypot-blue-fired"
+        },
+        {
           "Id": "vessel",
           "Parent": "kiln",
           "Title": "陶缸储藏",
@@ -755,23 +785,25 @@
         },
         {
           "Id": "roast",
-          "Parent": "oven",
+          "Parent": "claypot",
           "Title": "炉边烘烤",
           "Flavor": "慢火有回甘",
-          "Goal": "安置乡野烤盘或烤架",
+          "Goal": "安置烧好的乡野烤盘或熏架",
           "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
           "Event": "structure",
           "Codes": [
-            "rusticcookery:roastingdish-*",
+            "rusticcookery:roastingdish-*-fired",
             "rusticcookery:smokerack-*"
           ],
           "Mods": [
-            "rusticcookery"
+            "rusticcookery",
+            "betterbonfires"
           ],
           "TitleEn": "Roasting",
           "FlavorEn": "Slow heat, sweet rewards",
-          "GoalEn": "Place a rustic roasting dish or rack.",
-          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress."
+          "GoalEn": "Place a fired roasting dish or a smoking rack.",
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "rusticcookery:roastingdish-blue-fired"
         },
         {
           "Id": "clayage",
@@ -808,18 +840,19 @@
           "Parent": "kiln",
           "Title": "工具铸模",
           "Flavor": "铸就开端",
-          "Goal": "在领地中安放工具铸模",
+          "Goal": "在领地中安放烧好的工具铸模",
           "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
           "Event": "structure",
           "Codes": [
-            "game:toolmold-*"
+            "game:toolmold-*-fired-*"
           ],
           "Mods": [],
           "GroundStorage": true,
           "TitleEn": "Tool Molds",
           "FlavorEn": "Cast the first tool",
-          "GoalEn": "Set down a tool mold in your territory.",
-          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress."
+          "GoalEn": "Set out a fired tool mould in the territory.",
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "game:toolmold-blue-fired-pickaxe"
         },
         {
           "Id": "copper",
@@ -986,11 +1019,11 @@
           "Parent": "bronze",
           "Title": "钥匙铸模",
           "Flavor": "家门钥匙",
-          "Goal": "安置钥匙铸模",
+          "Goal": "安置烧好的钥匙铸模",
           "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
           "Event": "structure",
           "Codes": [
-            "vsmechanicallocks:keymold*"
+            "vsmechanicallocks:keymold-burned-*"
           ],
           "Mods": [
             "vsmechanicallocks"
@@ -998,8 +1031,9 @@
           "GroundStorage": true,
           "TitleEn": "Key Molds",
           "FlavorEn": "The key to the front door",
-          "GoalEn": "Set down a key mold.",
-          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress."
+          "GoalEn": "Set out a fired key mould.",
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "vsmechanicallocks:keymold-burned-normal-north"
         },
         {
           "Id": "workbench",
@@ -1038,7 +1072,9 @@
             "toolsmith:grindstone*",
             "game:grindingwheel*"
           ],
-          "Mods": [],
+          "Mods": [
+            "toolsmith"
+          ],
           "TitleEn": "Sharpening",
           "FlavorEn": "Time well spent",
           "GoalEn": "Install a grindstone or grinding wheel.",
@@ -1908,7 +1944,8 @@
             "cottageindustry:largewaterwheel-*"
           ],
           "Mods": [
-            "tandemwaterwheelfix"
+            "tandemwaterwheelfix",
+            "cottageindustry"
           ],
           "TitleEn": "Water Power",
           "FlavorEn": "Patience turns the wheel",
@@ -2169,7 +2206,7 @@
         },
         {
           "Id": "split",
-          "Parent": "sawhorse",
+          "Parent": "workspace",
           "Title": "木料劈分",
           "Flavor": "劈开一条新路",
           "Goal": "安放劈木墩或伐木工台",
@@ -2177,10 +2214,15 @@
           "Event": "structure",
           "Codes": [
             "loggingmod:splittinglog*",
-            "loggingmod:buckingstation*"
+            "loggingmod:debarkedsplittinglog*",
+            "loggingmod:boundsplittinglog*",
+            "loggingmod:advancedsplittinglog*",
+            "loggingmod:buckingstation*",
+            "immersivewoodworking:choppingblock*"
           ],
           "Mods": [
-            "loggingmod"
+            "loggingmod",
+            "immersivewoodworking"
           ],
           "TitleEn": "Log Splitting",
           "FlavorEn": "Split a new path",
@@ -2518,7 +2560,7 @@
       "Cards": [
         {
           "Id": "well",
-          "Parent": "foothold",
+          "Parent": "wellwall",
           "Title": "水井汲水",
           "Flavor": "吃水不忘挖井人",
           "Goal": "建造井口或汲水滑轮",
@@ -2605,7 +2647,7 @@
         },
         {
           "Id": "filter",
-          "Parent": "pump",
+          "Parent": "well",
           "Title": "饮水净化",
           "Flavor": "清清白白一杯水",
           "Goal": "安置过滤锅或水处理设施",
@@ -2700,6 +2742,24 @@
               }
             ]
           }
+        },
+        {
+          "Id": "hydration",
+          "Parent": "filter",
+          "Title": "饮水与体温",
+          "Flavor": "等一等再喝",
+          "Goal": "检查水质和温度，确认饮水已被吸收",
+          "Tip": "看准交互提示。空手对已摆放的水桶按 Shift + 右键会清洗身体。",
+          "Event": "read",
+          "Codes": [],
+          "Mods": [
+            "vsslssmod"
+          ],
+          "TitleEn": "Water and Body Temperature",
+          "FlavorEn": "Give it time to cool",
+          "GoalEn": "Check water quality and temperature, then confirm absorption.",
+          "TipEn": "Check the interaction prompt. Shift + right-clicking a placed bucket with empty hands washes your body.",
+          "Icon": "game:woodbucket"
         },
         {
           "Id": "latrine",
@@ -2811,7 +2871,7 @@
         },
         {
           "Id": "tea",
-          "Parent": "oven",
+          "Parent": "claypot",
           "Title": "陶壶煮茶",
           "Flavor": "先喝口茶再说",
           "Goal": "安置陶茶壶",
@@ -2823,13 +2883,15 @@
           "Mods": [
             "herbalinfusions",
             "slowtox",
-            "yangcoifix"
+            "yangcoifix",
+            "betterbonfires"
           ],
           "GroundStorage": true,
           "TitleEn": "Brewing Tea",
           "FlavorEn": "First, a cup of tea",
           "GoalEn": "Place a clay teapot.",
-          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress."
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "herbalinfusions:clayteapot"
         },
         {
           "Id": "dryherbs",
@@ -4517,6 +4579,30 @@
           "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress."
         },
         {
+          "Id": "pushbeam",
+          "Parent": "axle",
+          "Title": "人力推杆",
+          "Flavor": "今天轮到我推磨",
+          "Goal": "在传动轴上装好人力推杆",
+          "Tip": "装到轴上后走近立柱即可。只做出手中的推杆还需安装。",
+          "Event": "structure",
+          "Codes": [
+            "cottageindustry:pushbeam",
+            "cottageindustry:pushbeamshaft-*"
+          ],
+          "Mods": [
+            "cottageindustry"
+          ],
+          "TitleEn": "Hand-Powered Beam",
+          "FlavorEn": "My turn at the mill",
+          "GoalEn": "Fit a push beam to an upright axle.",
+          "TipEn": "Approach the installed post for credit. The loose beam still needs to be fitted.",
+          "Icon": "cottageindustry:pushbeam",
+          "Recipes": [
+            "cottageindustry:pushbeam"
+          ]
+        },
+        {
           "Id": "hopper",
           "Parent": "angle",
           "Title": "漏斗进料",
@@ -5104,7 +5190,7 @@
         },
         {
           "Id": "boundlog",
-          "Parent": "chopblock",
+          "Parent": "split",
           "Title": "加固劈木墩",
           "Flavor": "扎牢再劈",
           "Goal": "放置捆扎或高级劈木墩",
@@ -5120,7 +5206,8 @@
           "TitleEn": "Bound Blocks",
           "FlavorEn": "Bind before splitting",
           "GoalEn": "Place a bound or advanced chopping block.",
-          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress."
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "loggingmod:boundsplittinglog-oak"
         },
         {
           "Id": "logsaw",
@@ -5205,12 +5292,12 @@
           "Parent": "resin",
           "Title": "木焦油收集",
           "Flavor": "松香留在罐中",
-          "Goal": "放置带孔陶罐或焦油罐",
+          "Goal": "放置烧好的带孔陶罐或焦油罐",
           "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
           "Event": "structure",
           "Codes": [
-            "immersivewoodworking:perforatedpot*",
-            "immersivewoodworking:tarpot*"
+            "immersivewoodworking:perforatedpot-*-fired",
+            "immersivewoodworking:tarpot"
           ],
           "Mods": [
             "immersivewoodworking"
@@ -5218,7 +5305,7 @@
           "GroundStorage": true,
           "TitleEn": "Wood Tar",
           "FlavorEn": "Pine in a pot",
-          "GoalEn": "Place a leaky vessel or tar pot.",
+          "GoalEn": "Place a fired perforated pot or a tar pot.",
           "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress."
         },
         {
@@ -6387,18 +6474,21 @@
           "Parent": "baketop",
           "Title": "馅饼上桌",
           "Flavor": "切开才知馅",
-          "Goal": "在领地摆放一份馅饼",
-          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
+          "Goal": "在领地内摆放一份进过烤炉的馅饼",
+          "Tip": "半熟、烤好和烤焦的馅饼均可记录。分餐前先检查熟度。",
           "Event": "structure",
           "Codes": [
-            "game:pie-*"
+            "game:pie-partbaked",
+            "game:pie-perfect",
+            "game:pie-charred"
           ],
           "Mods": [],
           "GroundStorage": true,
           "TitleEn": "Serving Pie",
           "FlavorEn": "Slice to reveal the filling",
-          "GoalEn": "Place a pie in your territory.",
-          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress."
+          "GoalEn": "Set down a pie that has been in the oven.",
+          "TipEn": "Part-baked, perfect and charred pies count. Check doneness before serving.",
+          "Icon": "game:pie-perfect"
         },
         {
           "Id": "sieve",
@@ -7607,7 +7697,7 @@
         },
         {
           "Id": "bowl",
-          "Parent": "kilndoor",
+          "Parent": "kiln",
           "Title": "陶碗上桌",
           "Flavor": "盛一碗热汤",
           "Goal": "摆放烧制的陶碗",
@@ -7628,13 +7718,15 @@
           "Parent": "bowl",
           "Title": "瓷釉餐具",
           "Flavor": "一抹光泽",
-          "Goal": "摆放瓷碗、釉碗或釉面杯",
+          "Goal": "摆放烧好的瓷碗、釉碗或釉面杯",
           "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
           "Event": "structure",
           "Codes": [
-            "bricklayers:porcelainbowl*",
-            "bricklayers:glazedbowl*",
-            "bricklayers:glazedmug*"
+            "bricklayers:porcelainbowl-burnt-*",
+            "bricklayers:porcelainbowl-meal-*",
+            "bricklayers:glazedbowl-burnt-*",
+            "bricklayers:glazedbowl-meal-*",
+            "bricklayers:glazedmug-burnt-*"
           ],
           "Mods": [
             "bricklayers"
@@ -7642,19 +7734,21 @@
           "GroundStorage": true,
           "TitleEn": "Fine Tableware",
           "FlavorEn": "A hint of shine",
-          "GoalEn": "Set out a porcelain bowl, glazed bowl or glazed cup.",
-          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress."
+          "GoalEn": "Display a fired porcelain bowl, glazed bowl or glazed mug.",
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "bricklayers:glazedbowl-burnt-clear-black-plain"
         },
         {
           "Id": "porcelainlamp",
           "Parent": "porcelain",
           "Title": "瓷灯映夜",
           "Flavor": "碗中一豆光",
-          "Goal": "安置瓷制油灯",
+          "Goal": "安置烧好的瓷制油灯",
           "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
           "Event": "structure",
           "Codes": [
-            "bricklayers:porcelainoillamp*"
+            "bricklayers:porcelainoillamp-*",
+            "bricklayers:porcelainoillampempty-genie-fired-*"
           ],
           "Mods": [
             "bricklayers"
@@ -7662,20 +7756,67 @@
           "GroundStorage": true,
           "TitleEn": "Porcelain Lamps",
           "FlavorEn": "A spark in a bowl",
-          "GoalEn": "Place a porcelain oil lamp.",
+          "GoalEn": "Place a fired porcelain oil lamp.",
           "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress."
+        },
+        {
+          "Id": "glazestamp",
+          "Parent": "porcelain",
+          "Title": "纹样上蜡",
+          "Flavor": "留一枚方格印",
+          "Goal": "摆出上蜡或着色的纹样模具",
+          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
+          "Event": "structure",
+          "Codes": [
+            "bricklayers:pattern-waxed-*",
+            "bricklayers:pattern-colored-*"
+          ],
+          "Mods": [
+            "bricklayers"
+          ],
+          "GroundStorage": true,
+          "TitleEn": "Waxing a Pattern Stamp",
+          "FlavorEn": "A chequered impression",
+          "GoalEn": "Set out a waxed or coloured pattern stamp.",
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "bricklayers:pattern-waxed-checker"
+        },
+        {
+          "Id": "patternware",
+          "Parent": "glazestamp",
+          "Title": "印花复烧",
+          "Flavor": "再进一次窑",
+          "Goal": "在地上摆出待复烧的格纹杯、格纹或条纹花盆、种植盆",
+          "Tip": "先摆出带纹样的生坯，再送去烧制。复烧后的杯子和花盆分别计入瓷釉餐具和彩釉花器。",
+          "Event": "structure",
+          "Codes": [
+            "bricklayers:glazedmug-raw-*-checker",
+            "bricklayers:glazedflowerpot-raw-*-checker",
+            "bricklayers:glazedflowerpot-raw-*-lines",
+            "bricklayers:glazedplanter-raw-*-checker",
+            "bricklayers:glazedplanter-raw-*-lines"
+          ],
+          "Mods": [
+            "bricklayers"
+          ],
+          "GroundStorage": true,
+          "TitleEn": "A Second Firing",
+          "FlavorEn": "Back into the kiln",
+          "GoalEn": "Display an unfired checked mug or a checked or striped flowerpot or planter.",
+          "TipEn": "Set down the patterned piece before firing it again. Fired mugs and planters count towards the finished tableware and planter tasks.",
+          "Icon": "bricklayers:glazedmug-raw-clear-black-checker"
         },
         {
           "Id": "colourpot",
           "Parent": "porcelain",
           "Title": "彩釉花器",
           "Flavor": "花与釉相衬",
-          "Goal": "放置上釉花盆或种植盆",
+          "Goal": "放置烧好的上釉花盆或种植盆",
           "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
           "Event": "structure",
           "Codes": [
-            "bricklayers:glazedflowerpot*",
-            "bricklayers:glazedplanter*",
+            "bricklayers:glazedflowerpot-burnt-*",
+            "bricklayers:glazedplanter-burnt-*",
             "glazedpots:flowerpot*",
             "glazedpots:clayplanter*"
           ],
@@ -7686,7 +7827,7 @@
           "GroundStorage": true,
           "TitleEn": "Glazed Planters",
           "FlavorEn": "Flowers to match the glaze",
-          "GoalEn": "Place a glazed flowerpot or planter.",
+          "GoalEn": "Place a fired glazed flowerpot or planter.",
           "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress."
         },
         {
@@ -7694,12 +7835,12 @@
           "Parent": "porcelain",
           "Title": "彩陶储液",
           "Flavor": "各色各一缸",
-          "Goal": "放置彩色储物缸、缸底或小液缸",
+          "Goal": "放置烧好的彩色储物缸、缸底或小液缸",
           "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
           "Event": "structure",
           "Codes": [
-            "bricklayers:storagevesselcolored*",
-            "bricklayers:vesselcoloredbase*",
+            "bricklayers:storagevesselcolored-burnt-*",
+            "bricklayers:vesselcoloredbase-burnt-*",
             "bricklayers:vatliquidsmall*"
           ],
           "Mods": [
@@ -7708,7 +7849,7 @@
           "GroundStorage": true,
           "TitleEn": "Colored Vessels",
           "FlavorEn": "One of each color",
-          "GoalEn": "Place a colored vessel, vessel base or small liquid vat.",
+          "GoalEn": "Set out a fired coloured vessel, vessel base or small liquid vat.",
           "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress."
         },
         {
@@ -7737,11 +7878,11 @@
           "Parent": "tilework",
           "Title": "纹样铺装",
           "Flavor": "一方一景",
-          "Goal": "铺设装饰纹样、釉砖或菱形石砖",
-          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
+          "Goal": "铺设整块釉面地砖或菱形石砖",
+          "Tip": "用完整地砖铺地。贴在其他方块表面的薄釉片只作装饰，走近时检测到的是下方的方块。",
           "Event": "structure",
           "Codes": [
-            "bricklayers:pattern*",
+            "bricklayers:glazedtiles-*",
             "bricklayers:glazedtile-*",
             "game:diamond-*"
           ],
@@ -7750,8 +7891,9 @@
           ],
           "TitleEn": "Patterned Paving",
           "FlavorEn": "Every square a picture",
-          "GoalEn": "Lay decorative patterns, glazed bricks or diamond stone bricks.",
-          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress."
+          "GoalEn": "Lay a full glazed tile block or diamond stone brick.",
+          "TipEn": "Lay full blocks for the floor. Thin tiles attached as decoration leave the supporting block visible to the territory scan.",
+          "Icon": "bricklayers:glazedtiles-clear-dull-black"
         },
         {
           "Id": "stonefloor",
@@ -8366,7 +8508,7 @@
       "Cards": [
         {
           "Id": "wellwall",
-          "Parent": "well",
+          "Parent": "bucket",
           "Title": "井壁砌筑",
           "Flavor": "一圈一圈向下",
           "Goal": "砌筑水井井壁",
@@ -8528,7 +8670,13 @@
           "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
           "Event": "structure",
           "Codes": [
-            "game:oillamp-*"
+            "game:oillamp-genie-*-fired",
+            "game:oillamp-*-up",
+            "game:oillamp-*-down",
+            "game:oillamp-*-north",
+            "game:oillamp-*-east",
+            "game:oillamp-*-south",
+            "game:oillamp-*-west"
           ],
           "Mods": [
             "oillampsanywhere"
@@ -9956,7 +10104,7 @@
       "Cards": [
         {
           "Id": "bucket",
-          "Parent": "well",
+          "Parent": "foothold",
           "Title": "木桶汲水",
           "Flavor": "把水带回营地",
           "Goal": "放置木水桶",
@@ -10088,23 +10236,39 @@
           "Parent": "figurehead",
           "Title": "烟花布设",
           "Flavor": "夜空的标记",
-          "Goal": "放置烟花装置",
-          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
+          "Goal": "布设原始生存烟花或花火之夜中的地面烟花、火箭或已装填礼花筒",
+          "Tip": "摆好成品即可。空筒、燃尽的烟花、引信和点火器都不计入。",
           "Event": "structure",
           "Codes": [
-            "primitivesurvival:firework*"
+            "primitivesurvival:firework-*",
+            "vintagefireworks:rocket-*",
+            "vintagefireworks:fountain-neu",
+            "vintagefireworks:spinner",
+            "vintagefireworks:wheel-*-neu",
+            "vintagefireworks:chain",
+            "vintagefireworks:salute",
+            "vintagefireworks:battery-*-neu",
+            "vintagefireworks:romancandle-neu",
+            "vintagefireworks:mortar-*-geladen",
+            "vintagefireworks:groundshell-*"
           ],
           "Mods": [
-            "primitivesurvival"
+            "primitivesurvival",
+            "vintagefireworks"
           ],
           "TitleEn": "Fireworks",
           "FlavorEn": "A mark in the night sky",
-          "GoalEn": "Place a firework device.",
-          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress."
+          "GoalEn": "Place a Primitive Survival firework, ground firework, rocket or loaded mortar.",
+          "TipEn": "Display a finished firework. Empty mortars, spent fireworks, fuses and igniters do not count.",
+          "Icon": "primitivesurvival:firework-fountain",
+          "Recipes": [
+            "primitivesurvival:firework-*",
+            "vintagefireworks:fireworkscreator-*"
+          ]
         },
         {
           "Id": "relic",
-          "Parent": "flare",
+          "Parent": "figurehead",
           "Title": "异域烛台",
           "Flavor": "黑夜里的奇物",
           "Goal": "放置亡者之手烛台",
@@ -10119,7 +10283,8 @@
           "TitleEn": "Strange Candles",
           "FlavorEn": "A curiosity in the dark",
           "GoalEn": "Place a Hand of the Dead candleholder.",
-          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress."
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "primitivesurvival:handofthedead-candle-north"
         },
         {
           "Id": "rickety",
@@ -10909,12 +11074,568 @@
       ],
       "NameEn": "Hearth and Home",
       "ThemeEn": "From twig fires to four pots, from loose frames to double beds"
+    },
+    {
+      "Name": "仰望星河",
+      "Theme": "天象盘、观测日志与陨石坑里的线索",
+      "Sound": "effect/deepbell",
+      "SoundVolume": 0.26,
+      "Cards": [
+        {
+          "Id": "skydisc",
+          "Parent": "kiln",
+          "Title": "墙上的天象盘",
+          "Flavor": "留住一轮落日",
+          "Goal": "把天象盘挂在墙面上",
+          "Tip": "领地记录挂在墙上的天象盘。平放的盘和盘缘刻痕由玩家自己保管。",
+          "Event": "structure",
+          "Codes": [
+            "astraterra:sky-disc-wall-*"
+          ],
+          "Mods": [
+            "astraterra"
+          ],
+          "TitleEn": "Sky Disc on the Wall",
+          "FlavorEn": "A sunset to keep",
+          "GoalEn": "Hang a sky disc on a wall.",
+          "TipEn": "Hang the disc for territory credit. Laying it flat or cutting notches alone does not count.",
+          "Icon": "astraterra:sky-disc-clay",
+          "Recipes": [
+            "astraterra:sky-disc-copper",
+            "astraterra:sky-disc-tinbronze"
+          ]
+        },
+        {
+          "Id": "sextant",
+          "Parent": "skydisc",
+          "Title": "六分仪测角",
+          "Flavor": "把月亮移到海面",
+          "Goal": "把天体的高度角和方位角记进书里",
+          "Tip": "在不同夜晚用同一本书复测，输入 .stars sightings 比较记录。",
+          "Event": "read",
+          "Codes": [],
+          "Mods": [
+            "astraterra"
+          ],
+          "TitleEn": "Sextant Readings",
+          "FlavorEn": "Bring the moon down to the sea",
+          "GoalEn": "Record altitude and azimuth in a book.",
+          "TipEn": "Use the same book on different nights. Compare entries with .stars sightings.",
+          "Icon": "astraterra:sextant-wooden",
+          "Recipes": [
+            "astraterra:sextant-wooden",
+            "astraterra:sextant-simple",
+            "astraterra:sextant",
+            "astraterra:sextant-solar"
+          ]
+        },
+        {
+          "Id": "starchart",
+          "Parent": "skydisc",
+          "Title": "手绘星座",
+          "Flavor": "给星星连上线",
+          "Goal": "用手持望远镜在书中画出一个星座",
+          "Tip": "用专门的空白书。画下第一个星座后，这本书会锁定普通文字编辑。",
+          "Event": "read",
+          "Codes": [],
+          "Mods": [
+            "astraterra"
+          ],
+          "TitleEn": "Drawing Constellations",
+          "FlavorEn": "Join the dots",
+          "GoalEn": "Draw a constellation in a journal with a handheld telescope.",
+          "TipEn": "Use a dedicated blank book. The first constellation locks ordinary text editing in that book.",
+          "Icon": "astraterra:brasstelescope",
+          "Recipes": [
+            "astraterra:brasstelescope",
+            "astraterra:precisiontelescope"
+          ]
+        },
+        {
+          "Id": "astrolabe",
+          "Parent": "starchart",
+          "Title": "星盘推算",
+          "Flavor": "明晚还在这里吗",
+          "Goal": "刻制当地盘片并查找星座的观测时刻",
+          "Tip": "远行后留意纬度偏差提示。重刻前，星盘仍按原地点推算。",
+          "Event": "read",
+          "Codes": [],
+          "Mods": [
+            "astraterra"
+          ],
+          "TitleEn": "Reading the Astrolabe",
+          "FlavorEn": "Where will it be tomorrow?",
+          "GoalEn": "Cut a local plate and predict when a constellation will be visible.",
+          "TipEn": "Watch for latitude drift on long journeys. Until you recut the plate, positions refer to the old site.",
+          "Icon": "astraterra:calibrated-astrolabe",
+          "Recipes": [
+            "astraterra:calibrated-astrolabe"
+          ]
+        },
+        {
+          "Id": "skytripod",
+          "Parent": "skydisc",
+          "Title": "望远镜三脚架",
+          "Flavor": "把目光留在原处",
+          "Goal": "在坚实地面安放望远镜三脚架",
+          "Tip": "摆好空架即可记录。装上手持镜后，同伴也能沿着你的视线观测。",
+          "Event": "structure",
+          "Codes": [
+            "astraterra:telescopetripod"
+          ],
+          "Mods": [
+            "astraterra"
+          ],
+          "TitleEn": "Telescope Tripod",
+          "FlavorEn": "Keep that bearing",
+          "GoalEn": "Place a telescope tripod on solid ground.",
+          "TipEn": "An empty tripod counts. Mount a handheld scope to share its aim with another observer.",
+          "Icon": "astraterra:telescopetripod"
+        },
+        {
+          "Id": "deepsky",
+          "Parent": "skytripod",
+          "Title": "深空望远镜",
+          "Flavor": "光斑里藏着星云",
+          "Goal": "安放一台深空望远镜",
+          "Tip": "深空望远镜自带镜架。三脚架上安装精密望远镜仍是普通架设。",
+          "Event": "structure",
+          "Codes": [
+            "astraterra:deepskytelescope"
+          ],
+          "Mods": [
+            "astraterra"
+          ],
+          "TitleEn": "Deep Sky Telescope",
+          "FlavorEn": "A nebula in the haze",
+          "GoalEn": "Set up a deep sky telescope.",
+          "TipEn": "This telescope has its own stand. A precision telescope on a separate tripod counts only as a tripod.",
+          "Icon": "astraterra:deepskytelescope",
+          "Recipes": [
+            "astraterra:precisiontelescope",
+            "astraterra:deepskytelescope"
+          ]
+        },
+        {
+          "Id": "clockdrive",
+          "Parent": "deepsky",
+          "Title": "发条追星",
+          "Flavor": "星移，镜随",
+          "Goal": "给深空望远镜装上发条跟踪器并开启跟踪",
+          "Tip": "初装时跟踪关闭。进入目镜后按鼠标中键切换。",
+          "Event": "read",
+          "Codes": [],
+          "Mods": [
+            "astraterra"
+          ],
+          "TitleEn": "Clock Drive",
+          "FlavorEn": "Follow the stars",
+          "GoalEn": "Fit a clock drive and start tracking with the deep sky telescope.",
+          "TipEn": "Tracking starts off. Toggle it with the middle button while looking through the scope.",
+          "Icon": "astraterra:clockdrive",
+          "Recipes": [
+            "astraterra:clockdrive"
+          ]
+        },
+        {
+          "Id": "observatory",
+          "Parent": "deepsky",
+          "Title": "村落观星台",
+          "Flavor": "这一夜轮到谁值守",
+          "Goal": "挂好天象盘，安放望远镜三脚架和深空望远镜",
+          "Tip": "同一领地须掌握以下全部技术，先后顺序不限。",
+          "Event": "all",
+          "Codes": [
+            "skydisc",
+            "skytripod",
+            "deepsky"
+          ],
+          "Mods": [],
+          "TitleEn": "Village Observatory",
+          "FlavorEn": "Whose turn is it tonight?",
+          "GoalEn": "Hang a sky disc and set up a telescope tripod and a deep sky telescope.",
+          "TipEn": "Learn all the technologies below in one territory, in any order."
+        },
+        {
+          "Id": "starshower",
+          "Parent": "skydisc",
+          "Title": "流星与彗星",
+          "Flavor": "相约下一次回归",
+          "Goal": "找出流星雨的辐射点，查询彗星的回归时间",
+          "Tip": "流星雨的亮迹在高空消散。寻找陨石坑时留意碎裂火球、扬尘和水花。",
+          "Event": "read",
+          "Codes": [],
+          "Mods": [
+            "astraterra",
+            "cataclysm"
+          ],
+          "TitleEn": "Meteor Showers and Comets",
+          "FlavorEn": "Until the next return",
+          "GoalEn": "Locate a meteor shower radiant and check when a comet will return.",
+          "TipEn": "Meteor trails fade high in the sky. For impacts, watch for a breaking fireball, dust or a splash.",
+          "Icon": "astraterra:calibrated-astrolabe"
+        },
+        {
+          "Id": "impactsite",
+          "Parent": "starshower",
+          "Title": "沿迹寻陨",
+          "Flavor": "一颗火球，几处落点",
+          "Goal": "沿火球飞行方向寻找撞击坑和陨石碎片",
+          "Tip": "撞击会避开受保护的领地。野外调查和拾取标本都不要求领地建造权。",
+          "Event": "read",
+          "Codes": [],
+          "Mods": [
+            "cataclysm"
+          ],
+          "TitleEn": "Following a Meteorite Fall",
+          "FlavorEn": "One fireball, several craters",
+          "GoalEn": "Follow the flight path to find impact craters and meteorite fragments.",
+          "TipEn": "Impacts avoid protected claims. You can survey the wilderness and collect specimens outside your territory.",
+          "Icon": "cataclysm:meteorfragment-stone-large"
+        },
+        {
+          "Id": "meteorite",
+          "Parent": "impactsite",
+          "Title": "陨石分拣",
+          "Flavor": "同一片天，不同的石头",
+          "Goal": "按成分和尺寸分批，选择炼陨铁或提取镍",
+          "Tip": "同一炉使用同种、同尺寸的碎片。先看物品说明，再决定攒够一炉还是送去粉碎。",
+          "Event": "read",
+          "Codes": [],
+          "Mods": [
+            "cataclysm"
+          ],
+          "TitleEn": "Sorting Meteorites",
+          "FlavorEn": "One sky, three kinds of stone",
+          "GoalEn": "Sort fragments by composition and size for meteoric iron or nickel.",
+          "TipEn": "Use one composition and size per batch. Check the yield on the fragment before choosing a process.",
+          "Icon": "cataclysm:meteorfragment-iron-large"
+        },
+        {
+          "Id": "waterspout",
+          "Parent": "weather",
+          "Title": "漏斗云与水龙卷",
+          "Flavor": "看云底，也看水面",
+          "Goal": "辨认龙卷风预警，为村民和船只选择避风处",
+          "Tip": "龙卷风与水龙卷默认由管理员触发。服务器可另开自然生成。",
+          "Event": "read",
+          "Codes": [],
+          "Mods": [
+            "cataclysm"
+          ],
+          "TitleEn": "Funnels and Waterspouts",
+          "FlavorEn": "Watch the clouds and the water",
+          "GoalEn": "Recognise a funnel and find shelter for people and boats.",
+          "TipEn": "By default tornadoes and waterspouts are triggered by administrators. Servers can enable natural formation.",
+          "Icon": "game:planks-oak-ud"
+        }
+      ],
+      "NameEn": "Under the Stars",
+      "ThemeEn": "Sky discs, observing journals and clues in impact craters"
+    },
+    {
+      "Name": "花火之夜",
+      "Theme": "从烟花工作台到自编一场村镇烟花秀",
+      "Sound": "effect/fuse",
+      "SoundVolume": 0.32,
+      "Cards": [
+        {
+          "Id": "fireworkbench",
+          "Parent": "workspace",
+          "Title": "烟花工作台",
+          "Flavor": "先看一眼夜空里的颜色",
+          "Goal": "放置烟花工作台",
+          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
+          "Event": "structure",
+          "Codes": [
+            "vintagefireworks:fireworkscreator-*"
+          ],
+          "Mods": [
+            "vintagefireworks"
+          ],
+          "TitleEn": "Fireworks Workbench",
+          "FlavorEn": "A preview of the night sky",
+          "GoalEn": "Place a fireworks workbench.",
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "vintagefireworks:fireworkscreator-north"
+        },
+        {
+          "Id": "skyrocket",
+          "Parent": "fireworkbench",
+          "Title": "火箭升空",
+          "Flavor": "第一束光",
+          "Goal": "在地面布设任一尺寸的火箭烟花",
+          "Tip": "在领地内摆好火箭，确认记入后再点火。工作台里的外壳还要加工。",
+          "Event": "structure",
+          "Codes": [
+            "vintagefireworks:rocket-*"
+          ],
+          "Mods": [
+            "vintagefireworks"
+          ],
+          "TitleEn": "Sky Rockets",
+          "FlavorEn": "A first streak of light",
+          "GoalEn": "Set a rocket of any size on the ground.",
+          "TipEn": "Wait for credit in your territory before lighting the rocket. A casing still needs work at the bench.",
+          "Icon": "vintagefireworks:rocket-klein",
+          "Recipes": [
+            "vintagefireworks:casing-rakete-*"
+          ]
+        },
+        {
+          "Id": "fountain",
+          "Parent": "fireworkbench",
+          "Title": "喷泉与地转花",
+          "Flavor": "脚边开出一朵花",
+          "Goal": "摆放未燃的喷泉烟花或地转花",
+          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
+          "Event": "structure",
+          "Codes": [
+            "vintagefireworks:fountain-neu",
+            "vintagefireworks:spinner"
+          ],
+          "Mods": [
+            "vintagefireworks"
+          ],
+          "TitleEn": "Fountains and Spinners",
+          "FlavorEn": "Flowers at your feet",
+          "GoalEn": "Set out an unspent fountain or a ground spinner.",
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "vintagefireworks:fountain-neu",
+          "Recipes": [
+            "vintagefireworks:casing-fontaene",
+            "vintagefireworks:casing-bodenwirbel"
+          ]
+        },
+        {
+          "Id": "firewheel",
+          "Parent": "fountain",
+          "Title": "风火轮",
+          "Flavor": "一圈流光",
+          "Goal": "安装一只未燃的风火轮",
+          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
+          "Event": "structure",
+          "Codes": [
+            "vintagefireworks:wheel-*-neu"
+          ],
+          "Mods": [
+            "vintagefireworks"
+          ],
+          "TitleEn": "Fire Wheel",
+          "FlavorEn": "A circle of sparks",
+          "GoalEn": "Mount an unspent fire wheel.",
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "vintagefireworks:wheel-north-neu",
+          "Recipes": [
+            "vintagefireworks:casing-feuerrad"
+          ]
+        },
+        {
+          "Id": "firechain",
+          "Parent": "fireworkbench",
+          "Title": "爆竹声声",
+          "Flavor": "开场一串响",
+          "Goal": "放置成串鞭炮或震天雷",
+          "Tip": "选能摆在地上的成品。手掷爆竹和摔炮属于随身物品。",
+          "Event": "structure",
+          "Codes": [
+            "vintagefireworks:chain",
+            "vintagefireworks:salute"
+          ],
+          "Mods": [
+            "vintagefireworks"
+          ],
+          "TitleEn": "Firecracker Strings",
+          "FlavorEn": "A rolling opening salute",
+          "GoalEn": "Place a firecracker string or a salute.",
+          "TipEn": "Use a placeable firework. Thrown crackers and snaps are handheld items.",
+          "Icon": "vintagefireworks:chain",
+          "Recipes": [
+            "vintagefireworks:casing-boellerkette",
+            "vintagefireworks:casing-kanonenschlag"
+          ]
+        },
+        {
+          "Id": "firefuse",
+          "Parent": "firechain",
+          "Title": "引信接力",
+          "Flavor": "让火光跑过街角",
+          "Goal": "铺设一段快速、普通或慢速引信",
+          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
+          "Event": "structure",
+          "Codes": [
+            "vintagefireworks:fuse-*"
+          ],
+          "Mods": [
+            "vintagefireworks"
+          ],
+          "TitleEn": "Fuse Lines",
+          "FlavorEn": "A travelling spark",
+          "GoalEn": "Lay a fast, normal or slow fuse.",
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "vintagefireworks:fuse-normal"
+        },
+        {
+          "Id": "igniter",
+          "Parent": "firefuse",
+          "Title": "压杆式点火器",
+          "Flavor": "倒数开始",
+          "Goal": "安装压杆式点火器",
+          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
+          "Event": "structure",
+          "Codes": [
+            "vintagefireworks:igniter"
+          ],
+          "Mods": [
+            "vintagefireworks"
+          ],
+          "TitleEn": "Plunger Igniter",
+          "FlavorEn": "Start the countdown",
+          "GoalEn": "Install a plunger igniter.",
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "vintagefireworks:igniter"
+        },
+        {
+          "Id": "battery",
+          "Parent": "skyrocket",
+          "Title": "连发花火",
+          "Flavor": "一发接着一发",
+          "Goal": "布设未燃的组合烟花或地面魔术弹",
+          "Tip": "放置地面型成品。手持魔术弹和燃尽的底座不计入。",
+          "Event": "structure",
+          "Codes": [
+            "vintagefireworks:battery-*-neu",
+            "vintagefireworks:romancandle-neu"
+          ],
+          "Mods": [
+            "vintagefireworks"
+          ],
+          "TitleEn": "Firework Batteries",
+          "FlavorEn": "Burst after burst",
+          "GoalEn": "Set out a fresh battery or a ground-based Roman candle.",
+          "TipEn": "Use ground models. Handheld candles and spent bases do not count.",
+          "Icon": "vintagefireworks:battery-9-neu",
+          "Recipes": [
+            "vintagefireworks:casing-batterie-*",
+            "vintagefireworks:casing-roemischelicht"
+          ]
+        },
+        {
+          "Id": "shelltube",
+          "Parent": "skyrocket",
+          "Title": "礼花筒就位",
+          "Flavor": "先核对口径",
+          "Goal": "架设任一口径的礼花筒",
+          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
+          "Event": "structure",
+          "Codes": [
+            "vintagefireworks:mortar-*-leer",
+            "vintagefireworks:mortar-*-geladen"
+          ],
+          "Mods": [
+            "vintagefireworks"
+          ],
+          "TitleEn": "Shell Mortars",
+          "FlavorEn": "Check the calibre",
+          "GoalEn": "Set up a shell mortar of any calibre.",
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "vintagefireworks:mortar-75-leer",
+          "Recipes": [
+            "vintagefireworks:mortar-*-leer"
+          ]
+        },
+        {
+          "Id": "loadshell",
+          "Parent": "shelltube",
+          "Title": "装填礼花弹",
+          "Flavor": "严丝合缝",
+          "Goal": "让领地内的礼花筒处于已装填状态",
+          "Tip": "装填后靠近筒身，等任务亮起再点火。空筒和平放的礼花弹不计入。",
+          "Event": "structure",
+          "Codes": [
+            "vintagefireworks:mortar-*-geladen"
+          ],
+          "Mods": [
+            "vintagefireworks"
+          ],
+          "TitleEn": "Loading the Mortar",
+          "FlavorEn": "A matching pair",
+          "GoalEn": "Leave a loaded shell mortar in the territory.",
+          "TipEn": "Stay near the loaded tube until it registers. Empty tubes and shells lying on the ground do not count.",
+          "Icon": "vintagefireworks:mortar-75-geladen",
+          "Recipes": [
+            "vintagefireworks:casing-kugelbombe-*",
+            "vintagefireworks:casing-zylinderbombe-*"
+          ]
+        },
+        {
+          "Id": "motif",
+          "Parent": "loadshell",
+          "Title": "夜空题字",
+          "Flavor": "写给全村的信",
+          "Goal": "在烟花工作台预览文字或自绘图案",
+          "Tip": "先用支持的字母或数字试排。要写汉字，可以在点阵画布上手绘。",
+          "Event": "read",
+          "Codes": [],
+          "Mods": [
+            "vintagefireworks"
+          ],
+          "TitleEn": "Writing in the Sky",
+          "FlavorEn": "A message for the village",
+          "GoalEn": "Preview text or a custom motif at the fireworks bench.",
+          "TipEn": "Try letters and digits first. Draw other characters by hand on the pixel canvas.",
+          "Icon": "vintagefireworks:shell-100"
+        },
+        {
+          "Id": "showmachine",
+          "Parent": "igniter",
+          "Title": "烟花编排机",
+          "Flavor": "让夜空合着节拍",
+          "Goal": "安装生存模式的烟花编排机",
+          "Tip": "生存型从弹仓取用烟花。创造型不计入此项。",
+          "Event": "structure",
+          "Codes": [
+            "vintagefireworks:showmachine-survival-*"
+          ],
+          "Mods": [
+            "vintagefireworks"
+          ],
+          "TitleEn": "Firework Show Machine",
+          "FlavorEn": "A sky that keeps time",
+          "GoalEn": "Install a survival show machine.",
+          "TipEn": "The survival machine draws from its magazine. The creative model does not count.",
+          "Icon": "vintagefireworks:showmachine-survival-north"
+        },
+        {
+          "Id": "festival",
+          "Parent": "showmachine",
+          "Title": "村镇烟花秀",
+          "Flavor": "灯灭，抬头",
+          "Goal": "备齐烟花工作台、引信、点火器、装填好的礼花筒和烟花编排机",
+          "Tip": "同一领地须掌握以下全部技术，先后顺序不限。",
+          "Event": "all",
+          "Codes": [
+            "fireworkbench",
+            "firefuse",
+            "igniter",
+            "loadshell",
+            "showmachine"
+          ],
+          "Mods": [],
+          "TitleEn": "Village Fireworks Display",
+          "FlavorEn": "Lights out, eyes up",
+          "GoalEn": "Set up a fireworks bench, fuse, igniter, loaded mortar and survival show machine.",
+          "TipEn": "Learn all the technologies below in one territory, in any order."
+        }
+      ],
+      "NameEn": "A Night of Fireworks",
+      "ThemeEn": "From a fireworks bench to a timed village display"
     }
   ],
   "Guide": {
     "Introduction": {
-      "Zh": "欢迎参加复古物语非官方中文社区的文明模拟第一轮测试。食物会腐坏，井水需要处理，木料要一段段加工。一个人能在荒野走多远，一群人又能怎样建起村镇？\n第一天先找淡水和能过夜的高地。按 C 查看水量、胃内容物和伤情，注意饮水提示，过滤不能除盐。捡燧石和木棍做刀斧，割香蒲编篮，留一个空背包槽运树干。剥枝、截取原木、劈柴，来不及劈柴时，在平地铺干草，添四根木棍也能生火。天黑前备好火把和草铺。\n按 N 打开科技树。点「继续引导」从领地尚未掌握的一项开始，点左侧阶段看分支。点任务卡片查看完整教程和配方，点物品图标查手册。野外可以练习，短按 Tab 查看部落和领地。有建造权的成员共享领地进度，金色边框表示已掌握。分支是建议顺序，可以分工并行。「围炉安寝」收录各式炉床和模块化床的搭法。标为纯阅读的操作指南不计入进度。\n安顿后，烧陶装粮、挖井净水、耕种备冬。木炭和铸模帮村子迈入金属时代。风车带动石磨，筒车给犁沟送水，铁路和商铺把矿区、农田与集市连在一起。修路前看看谁缺盐、谁有余粮，试着商量一次交换。\n我们希望百人文明模拟中的分工、贸易、冲突和治理由参与者共同塑造。活动构想见 mods.vintagestory.at/slssmod，开放时间与规则以当期公告为准。\n欢迎到 vintagestory.top 分享聚落故事、参与翻译和新手教学。若发现教程对不上配方或进度，记下模组版本、操作步骤和所在领地，在 github.com/vscn-studio 查找对应项目反馈。",
-      "En": "Welcome to the first civilization playtest by the independent Chinese Vintage Story community. Food spoils, water needs treatment and timber takes work. How far can a lone traveller get? What can a village build together?\nFind fresh water and a safe campsite. Check hydration, stomach contents and injuries with C. Filters cannot remove salt. Make flint tools, cut reeds and weave a basket. Leave a bag slot free to haul trunks. Strip branches, cut logs and split wood. Four sticks on dry grass will do if you have no firewood. Prepare torches and bedding before dark.\nPress N and choose Continue for the first outstanding task in your territory. Select a chapter to explore branches. Open a card for the full guide and recipes. Select an item to open the handbook. Practise anywhere. Tap Tab for tribes and land. Builders share territory progress. Gold borders mark learned tasks. Split the work in any order. See Hearth and Home for bonfires and modular beds. Reading guides do not count towards progress.\nFire pottery, secure a well and plant for winter. Make charcoal and moulds for metalworking. Power a mill with wind, feed furrows with a noria and connect mines to markets by rail. Decide who needs salt and who has grain to spare.\nPlayers will shape trade, conflict and government in the proposed hundred-player simulation. Read mods.vintagestory.at/slssmod for the concept and check current announcements for dates and rules.\nJoin vintagestory.top to translate guides, teach newcomers or share settlement stories. Report mismatches with mod versions, territory and steps to the relevant project at github.com/vscn-studio."
+      "Zh": "欢迎参加复古物语非官方中文社区的文明模拟第一轮测试。食物会腐坏，井水需要处理，木料要一段段加工。一个人能在荒野走多远，一群人又能怎样建起村镇？\n第一天先找淡水和能过夜的高地。按 C 查看水量、胃内容物和伤情，注意饮水提示，过滤不能除盐。捡燧石和木棍做刀斧，割香蒲编篮，留一个空背包槽运树干。剥枝、截取原木、劈柴，来不及劈柴时，在平地铺干草，添四根木棍也能生火。天黑前备好火把和草铺。\n按 N 打开科技树。点「继续引导」从领地尚未掌握的一项开始，点左侧阶段看分支。点任务卡片查看完整教程和配方，点物品图标查手册。野外可以练习，短按 Tab 查看部落和领地。有建造权的成员共享领地进度，金色边框表示已掌握。分支是建议顺序，可以分工并行。「围炉安寝」收录各式炉床和模块化床的搭法。「仰望星河」教你画星座、找陨石、辨认龙卷风。「花火之夜」从工作台讲到村镇烟花秀。标为纯阅读的操作指南不计入进度。\n安顿后，烧陶装粮、挖井净水、耕种备冬。木炭和铸模帮村子迈入金属时代。风车带动石磨，筒车给犁沟送水，铁路和商铺把矿区、农田与集市连在一起。修路前看看谁缺盐、谁有余粮，试着商量一次交换。\n我们希望百人文明模拟中的分工、贸易、冲突和治理由参与者共同塑造。活动构想见 mods.vintagestory.at/slssmod，开放时间与规则以当期公告为准。\n欢迎到 vintagestory.top 分享聚落故事、参与翻译和新手教学。若发现教程对不上配方或进度，记下模组版本、操作步骤和所在领地，在 github.com/vscn-studio 查找对应项目反馈。",
+      "En": "Welcome to the first civilization playtest by the independent Chinese Vintage Story community. Food spoils, water needs treatment and timber takes work. How far can a lone traveller get? What can a village build together?\nFind fresh water and a safe campsite. Check hydration, stomach contents and injuries with C. Filters cannot remove salt. Make flint tools, cut reeds and weave a basket. Leave a bag slot free to haul trunks. Strip branches, cut logs and split wood. Four sticks on dry grass will do if you have no firewood. Prepare torches and bedding before dark.\nPress N and choose Continue for the first outstanding task in your territory. Select a chapter to explore branches. Open a card for the full guide and recipes. Select an item to open the handbook. Practise anywhere. Tap Tab for tribes and land. Builders share territory progress. Gold borders mark learned tasks. Split the work in any order. See Hearth and Home for bonfires and modular beds. Under the Stars covers observing, meteorite hunting and tornadoes. A Night of Fireworks leads from the workbench to a village display. Reading guides do not count towards progress.\nFire pottery, secure a well and plant for winter. Make charcoal and moulds for metalworking. Power a mill with wind, feed furrows with a noria and connect mines to markets by rail. Decide who needs salt and who has grain to spare.\nPlayers will shape trade, conflict and government in the proposed hundred-player simulation. Read mods.vintagestory.at/slssmod for the concept and check current announcements for dates and rules.\nJoin vintagestory.top to translate guides, teach newcomers or share settlement stories. Report mismatches with mod versions, territory and steps to the relevant project at github.com/vscn-studio."
     },
     "MainPath": [
       "knap",
@@ -10927,6 +11648,7 @@
       "foothold",
       "clay",
       "kiln",
+      "claypot",
       "bowl",
       "tripodfire",
       "vessel",
@@ -10992,12 +11714,24 @@
       "waymap",
       "routes",
       "council",
-      "warehouse",
       "shop",
+      "warehouse",
       "art",
       "archive",
       "civilized",
-      "seraph"
+      "seraph",
+      "skydisc",
+      "skytripod",
+      "deepsky",
+      "observatory",
+      "fireworkbench",
+      "skyrocket",
+      "firefuse",
+      "igniter",
+      "shelltube",
+      "loadshell",
+      "showmachine",
+      "festival"
     ],
     "Videos": {},
     "Lessons": [
@@ -11044,8 +11778,8 @@
         "Cards": [
           "storage"
         ],
-        "Zh": "用同一种材料摆固定篮。三行三列，中间留空，外围八格各放三份。空手长按右键完成。\n固定篮放在床边，右键试存物品。领地也认可箱子和储物缸，装在身上的手提篮不计。\n打开控制设置，搜 CarryOn，确认搬运交互已启用。先用空箱练习拿起、换到背上和放下，运回领地后把箱子安放好。",
-        "En": "Use just one reed type. Leave the centre empty and put three in each outer cell of a three by three grid. Hold right-click empty-handed.\nPlace the stationary basket near the bed. Test storage. Chests and storage vessels also count. A worn bag does not.\nSearch controls for CarryOn and check that interaction is enabled. Practise picking up, moving to your back and setting down an empty chest. Place it inside the territory after hauling.",
+        "Zh": "用同一种材料摆固定篮。三行三列，中间留空，外围八格各放三份。空手长按右键完成。\n固定篮放在床边，右键试存物品。草编箱、标记箱和釉面储物缸也能完成本项，装在身上的手提篮不计。\n打开控制设置，搜 CarryOn，确认搬运交互已启用。先用空箱练习拿起、换到背上和放下，运回领地后把箱子安放好。",
+        "En": "Use just one reed type. Leave the centre empty and put three in each outer cell of a three by three grid. Hold right-click empty-handed.\nPlace the stationary basket near the bed. Test storage. Chests and storage vessels also count. A worn bag does not.\nSearch controls for CarryOn and check that interaction is enabled. Practise picking up, moving to your back and setting down an empty chest. Place it inside the territory after hauling.\nGrass chests, labelled chests and glazed storage vessels also count.",
         "Handbook": "storage",
         "PrepareZh": "香蒲 ×24 或纸莎草 ×24",
         "PrepareEn": "24 cattails or 24 papyrus",
@@ -11053,7 +11787,9 @@
         "ResultEn": "Fixed storage at camp",
         "Materials": [
           "game:cattailtops",
-          "game:papyrustops"
+          "game:papyrustops",
+          "grasstoropes:grasschest-north",
+          "game:chest-north"
         ]
       },
       {
@@ -11288,7 +12024,6 @@
           "glaze",
           "porcelain",
           "porcelainlamp",
-          "colourpot",
           "colourvat"
         ],
         "Zh": "先核对釉料与坯体是否相容，留出一件试样。\n按手册对应工序上釉、烧制，确认成品颜色后再批量生产。",
@@ -11298,6 +12033,24 @@
         "PrepareEn": "Fired glazed piece, display surface",
         "ResultZh": "可布置的釉面制品",
         "ResultEn": "Glazed pieces for furnishing"
+      },
+      {
+        "Cards": [
+          "colourpot"
+        ],
+        "Zh": "在手册按花盆或种植盆的成品名称反查所需泥料和釉料。先选素面器，完成烧制后核对名称和颜色。\n将成品放在领地内的窗台或庭院。印上格纹或条纹的器坯要复烧后再摆出。两种模组的釉面花器都能完成。",
+        "En": "Look up the finished flowerpot or planter to find its clay and glaze. Begin with a plain design. After firing, check the name and colour.\nPlace the finished piece on a sill or in a courtyard in your territory. Fire patterned pieces again after stamping. Finished glazed planters from either mod count.",
+        "Handbook": "clay",
+        "PrepareZh": "烧好的釉面花盆或种植盆、稳固的台面",
+        "PrepareEn": "A fired glazed flowerpot or planter and a solid surface",
+        "ResultZh": "可在窗台或庭院布置的釉面花器",
+        "ResultEn": "Finished glazed ware for a sill or courtyard",
+        "Materials": [
+          "bricklayers:glazedflowerpot-burnt-clear-black-plain",
+          "bricklayers:glazedplanter-burnt-clear-black-checker",
+          "glazedpots:flowerpot-black-blueglaze-glaze",
+          "glazedpots:clayplanter-black-blueglaze-glaze"
+        ]
       },
       {
         "Cards": [
@@ -11332,13 +12085,19 @@
         "Cards": [
           "roast"
         ],
-        "Zh": "先备好烧制的烤盘或熏架，把食物与设备放在同一操作区。\n按设备提示加入食材和燃料，留意火候。取出后再检查熟度和保质期。",
-        "En": "Prepare a fired dish or rack near the fire.\nCheck accepted foods and fuel. Check doneness and freshness before storage.",
+        "Zh": "用黏土塑出烤盘，送进坑窑。取出烧好的烤盘先放在厨房台面上。准备烹饪时，副手持夹钳，把烤盘移到点燃的篝火上，按烤盘配方处理食材。\n也可以用两根原木和七根木棍做熏架。把它装在稳固的竖直面上，留出挂取食物的空间。",
+        "En": "Shape a roasting dish in clay and fire it in a pit kiln. Place the fired dish on a kitchen surface first. To cook, hold tongs off hand, move the dish to a lit fire and follow the dish recipe.\nAlternatively, use two logs and seven sticks for a smoking rack. Mount it on a solid vertical face with room to hang and retrieve food.",
         "Handbook": "food",
-        "PrepareZh": "火源、烤架、食材",
-        "PrepareEn": "Fire, roasting equipment, food",
-        "ResultZh": "烤熟可用的食材",
-        "ResultEn": "Roasted food"
+        "PrepareZh": "烧好的乡野烤盘和夹钳，或木料与木棍",
+        "PrepareEn": "A fired roasting dish and tongs, or logs and sticks",
+        "ResultZh": "可用来焖烤的陶盘或挂食物的熏架",
+        "ResultEn": "A dish for roasting or a rack for smoking food",
+        "Materials": [
+          "rusticcookery:roastingdish-blue-raw",
+          "rusticcookery:roastingdish-blue-fired",
+          "game:tongs",
+          "rusticcookery:smokerack-east"
+        ]
       },
       {
         "Cards": [
@@ -11741,9 +12500,7 @@
       },
       {
         "Cards": [
-          "split",
-          "chopblock",
-          "boundlog"
+          "split"
         ],
         "Zh": "背包槽留一格。石斧长按左键砍树根，捡起整段树干，选中对应背包槽，右键放到平地。\n持刀反复长按右键去净树枝。换斧，按工具模式键选“截取原木”，长按右键，备两根原木。\n竖放一根原木，持斧长按右键做劈柴桩。拿第二根右键放上，换斧长按右键劈柴。锯板和收集树脂另设工位。",
         "En": "Leave a bag slot free to carry a felled trunk. Place it on level ground.\nStrip branches with a knife. Select log cutting with the axe. Stand a log upright and hold right-click with the axe for a splitting stump. Add another log and split it.",
@@ -11756,6 +12513,45 @@
           "game:knife-generic-flint",
           "game:axe-flint",
           "game:log-placed-oak-ud",
+          "game:firewood"
+        ]
+      },
+      {
+        "Cards": [
+          "boundlog"
+        ],
+        "Zh": "先把原木竖放在地上，用斧头长按右键做出伐木扩展的劈柴桩。用锤和凿子对桩右键去皮，确认外层树皮已经剥掉。\n手持铁箍右键装上两道箍，桩变成捆扎状态即可记入。要升成高级劈柴桩，副手持锤、主手拿八颗铁钉，长按右键钉牢。",
+        "En": "Stand a log upright and hold right-click with an axe to make a Logging Expanded splitting stump. Use a hammer and chisel on it to strip the bark.\nRight-click with iron hoops to fit both bands. The bound stump counts immediately. For the advanced version hold a hammer off hand and eight iron nails in your main hand, then hold right-click to fasten them.",
+        "Handbook": "logging",
+        "PrepareZh": "伐木扩展劈柴桩、锤、凿子、铁箍 ×2",
+        "PrepareEn": "Logging Expanded splitting stump, hammer, chisel and 2 iron hoops",
+        "ResultZh": "捆扎劈柴桩，可继续用铁钉加固",
+        "ResultEn": "A bound stump ready for reinforcement",
+        "Materials": [
+          "loggingmod:splittinglog-oak",
+          "game:hammer-iron",
+          "game:chisel-iron",
+          "game:hoop-iron",
+          "loggingmod:boundsplittinglog-oak",
+          "loggingmod:advancedsplittinglog-oak"
+        ]
+      },
+      {
+        "Cards": [
+          "chopblock"
+        ],
+        "Zh": "在手册确认物品名为沉浸木工的「劈柴墩」，把它放在留有操作空间的地面。伐木扩展的劈柴桩有单独的加固工序。\n手持原木右键放到墩上，换斧头长按右键劈开。如果掉出半截原木，把半截放回去再劈一次。要取回未加工的木料，按 Ctrl + 右键。",
+        "En": "Find the Immersive Woodworking chopping block in the handbook and set it down with room to work. Logging Expanded stumps have their own reinforcement process.\nRight-click with a log, then hold right-click with an axe to split it. If half logs drop, put one back and split it again. Ctrl + right-click retrieves uncut wood.",
+        "Handbook": "logging",
+        "PrepareZh": "沉浸木工劈柴墩、原木、斧头",
+        "PrepareEn": "Woodworking chopping block, log and axe",
+        "ResultZh": "用木工劈柴墩制备木柴",
+        "ResultEn": "Firewood from a woodworking chopping block",
+        "Materials": [
+          "immersivewoodworking:choppingblock",
+          "game:log-placed-oak-ud",
+          "game:axe-flint",
+          "immersivewoodworking:halflog",
           "game:firewood"
         ]
       },
@@ -12008,16 +12804,41 @@
       },
       {
         "Cards": [
-          "tea",
           "infuse"
         ],
-        "Zh": "把可用草药与水准备好，按浸泡容器提示选择原料。\n等待浸泡完成后分装。查看饮品名称与效果，避免把原料和成品混放。",
-        "En": "Match herbs and water to the steeping vessel.\nWait, portion and label the drink. Check its effects.",
+        "Zh": "从上往下依次摆布、陶锅和蜂蜡，做出浸泡罐并放下。改用烧好的碗可做小罐。\n先用一升清水配一份野菊花。确认预览是茶再密封，六个游戏小时后取出。若用西打酒浸泡同种花，密封时间为十八小时。",
+        "En": "Stack cloth, a fired pot and beeswax from top to bottom to make the vessel. Place it in the workshop. A fired bowl makes the small version.\nTry one litre of water and one wild daisy. Check that the preview shows tea, then seal for six in-game hours. Steeping the same flower in cider takes eighteen hours.",
         "Handbook": "food",
-        "PrepareZh": "茶壶、饮用水、茶叶或草药",
-        "PrepareEn": "Teapot, safe water, leaves or herbs",
-        "ResultZh": "得到冲泡饮品",
-        "ResultEn": "Brewed drink"
+        "PrepareZh": "布、烧好的陶锅、蜂蜡、清水、野菊花",
+        "PrepareEn": "Cloth, a fired cooking pot, beeswax, water and wild daisies",
+        "ResultZh": "能按液体和时间分批浸泡的容器",
+        "ResultEn": "A vessel for timed batches of infusions",
+        "Materials": [
+          "game:cloth-plain",
+          "game:claypot-blue-fired",
+          "game:beeswax",
+          "herbalinfusions:infusionvessel",
+          "game:flower-wilddaisy-free"
+        ]
+      },
+      {
+        "Cards": [
+          "tea"
+        ],
+        "Zh": "把烧好的碗放在陶锅上方，木棍放在锅右侧，做出陶茶壶。先按地面存放提示摆到领地内的台面上，等任务亮起再取回。\n茶壶可装两升水。装水后放到空炉位，每升加一份适配草药，先用野菊花试一壶。水开后再煮几分钟，留意配方和成品提示。\n取下茶壶分装，等到适宜温度再喝。想用密封容器冷泡，见「茶香药韵」的「草木浸泡」。",
+        "En": "Put a fired bowl above a fired cooking pot and a stick to the right of the pot. Set the clay teapot on a surface in your territory using ground storage. Wait for credit before picking it up.\nThe pot holds two litres. Fill it with water, put it on a free hearth station and add one compatible herb per litre. Try wild daisies first. Simmer for a few minutes after boiling and check the recipe and output.\nTake it off the heat, serve and let it cool to a comfortable temperature. See Infusions for steeping in a sealed vessel.",
+        "Handbook": "food",
+        "PrepareZh": "烧好的碗和陶锅、木棍、淡水、草药",
+        "PrepareEn": "A fired bowl and cooking pot, a stick, fresh water and herbs",
+        "ResultZh": "用陶茶壶热煮的草药茶",
+        "ResultEn": "Herbal tea brewed over a fire",
+        "Materials": [
+          "game:bowl-blue-fired",
+          "game:claypot-blue-fired",
+          "game:stick",
+          "herbalinfusions:clayteapot",
+          "game:flower-wilddaisy-free"
+        ]
       },
       {
         "Cards": [
@@ -12945,7 +13766,6 @@
       {
         "Cards": [
           "tilework",
-          "pattern",
           "stonefloor"
         ],
         "Zh": "先选两种相邻纹样，在地面试铺一小片。\n从中心向边缘扩展，转角处调整纹理朝向，最后用半砖或边砖收口。",
@@ -12955,6 +13775,23 @@
         "PrepareEn": "Tiles, level floor",
         "ResultZh": "铺好地面",
         "ResultEn": "Finished flooring"
+      },
+      {
+        "Cards": [
+          "pattern"
+        ],
+        "Zh": "先在手册查看整块地砖的配方。留一块空位放下釉面地砖或菱形石砖，走近核对领地记录。\n从中心向外铺第二种颜色，转角处调整纹理方向。需要在已有墙面上加花纹时，可另用薄釉片装饰。",
+        "En": "Check the full tile block recipes first. Leave a space in the floor for a glazed tile block or diamond stone brick. Walk over to check territory credit.\nWork outwards with a second colour and align the pattern at corners. Use thin decorative tiles to add detail to an existing wall.",
+        "Handbook": "build",
+        "PrepareZh": "整块釉面地砖或菱形石砖、平整地面",
+        "PrepareEn": "Full glazed tile blocks or diamond stone bricks and a level floor",
+        "ResultZh": "一段可继续向外拼接的地面",
+        "ResultEn": "A floor pattern that can be repeated",
+        "Materials": [
+          "bricklayers:glazedtiles-clear-dull-black",
+          "bricklayers:glazedtiles-clear-polished-black",
+          "game:diamond-stone-clean"
+        ]
       },
       {
         "Cards": [
@@ -13101,15 +13938,37 @@
       },
       {
         "Cards": [
-          "flare",
           "relic"
         ],
-        "Zh": "在远离屋檐和作物的空地试放，确认朝向和上方净空。\n根据物件提示查看点亮或使用方式。完成记录只需布置本页物件。",
-        "En": "Choose an open space away from eaves and crops.\nCheck orientation and interaction prompts. Placement is enough for credit.",
-        "PrepareZh": "节庆用品、远离建筑的空地",
-        "PrepareEn": "Festive item, open space away from buildings",
-        "ResultZh": "布置节庆场地",
-        "ResultEn": "Festive display"
+        "Zh": "先取得空的亡者之手，在制作格里配一支蜡烛，确认成品是带烛的亡者之手。\n在领地内选好陈列位置并放下。空的手形底座和装有蜡烛的形态都能记录。",
+        "En": "Combine an empty Hand of the Dead with a candle in the crafting grid and check the preview for the candle-bearing hand.\nSet it down in your territory. Both the empty holder and the candle-bearing versions count.",
+        "PrepareZh": "亡者之手、蜡烛、展示位置",
+        "PrepareEn": "A Hand of the Dead, a candle and a display spot",
+        "ResultZh": "能在室内陈设的亡者之手烛台",
+        "ResultEn": "A Hand of the Dead candleholder for display",
+        "Materials": [
+          "primitivesurvival:handofthedead-empty-north",
+          "game:candle",
+          "primitivesurvival:handofthedead-candle-north"
+        ]
+      },
+      {
+        "Cards": [
+          "flare"
+        ],
+        "Zh": "可以按原始生存的配方做一枚烟花，也可以去「花火之夜」查烟花工作台。把成品放在领地内的空地，确认上方没有屋檐和树枝。\n火箭、地面花火、风火轮和已装填的礼花筒都能记入。礼花弹平放也算布设，想升空则要装进同口径的礼花筒。先看领地记录，再决定何时点火。",
+        "En": "Make a Primitive Survival firework or follow A Night of Fireworks to use the bench. Set out a finished firework on open ground in your territory with clear sky above.\nRockets, ground effects, wheels and loaded mortars count. A shell laid flat also registers here. For an aerial burst load the shell in a matching mortar. Check territory credit before lighting the display.",
+        "PrepareZh": "原始生存的烟花或工作台做出的成品、露天空地",
+        "PrepareEn": "A Primitive Survival firework or a finished bench firework and open ground",
+        "ResultZh": "一处可继续扩建的烟花场地",
+        "ResultEn": "A starting point for a larger display",
+        "Materials": [
+          "primitivesurvival:firework-fountain",
+          "vintagefireworks:fireworkscreator-north",
+          "vintagefireworks:rocket-klein",
+          "vintagefireworks:fountain-neu",
+          "vintagefireworks:mortar-75-geladen"
+        ]
       },
       {
         "Cards": [
@@ -13431,36 +14290,38 @@
         "Cards": [
           "twigfire"
         ],
-        "Zh": "在平整的实心地面用干草按 Shift + 右键。保持自动选款，用木棍右键四次，或按 Ctrl + 右键一次放齐。\n点火后手持生红肉按 Shift + 右键放一块。空手右键打开炉床，从右边取熟肉。想煮汤，另搭三足架锅。",
-        "En": "Shift + right-click dry, solid ground with grass. Leave selection on automatic. Right-click four times with sticks or Ctrl + right-click to add all four.\nLight the fire and Shift + right-click with raw red meat to roast one piece. Open it empty-handed and take cooked meat from the right. Use a tripod for soup.",
+        "Zh": "在平整的实心地面用干草按 Shift + 右键。保持自动选款，用木棍右键四次，或按 Ctrl + 右键一次放齐。\n点火后手持生红肉按 Shift + 右键放一块。空手右键打开炉床，从右边取熟肉。想炖汤时先清空炉位，拿空陶锅右键直接放上，省下搭架的木棍。",
+        "En": "Shift + right-click dry, solid ground with grass. Leave selection on automatic. Right-click four times with sticks or Ctrl + right-click to add all four.\nLight the fire and Shift + right-click with raw red meat to roast one piece. Open it empty-handed and take cooked meat from the right. For stew, clear the slot and right-click with an empty cooking pot to set it directly on the fire.",
         "Handbook": "fire",
         "PrepareZh": "干草 ×1、木棍 ×4、火种",
         "PrepareEn": "1 dry grass, 4 sticks, ignition source",
-        "ResultZh": "一格直烤位，赶路时可现搭现用",
-        "ResultEn": "One direct roasting slot on a single block",
+        "ResultZh": "一格可直烤或放锅的枝火",
+        "ResultEn": "One campfire station for direct roasting or a pot",
         "Materials": [
           "game:drygrass",
           "game:stick",
           "game:firestarter",
-          "game:redmeat-raw"
+          "game:redmeat-raw",
+          "game:claypot-blue-fired"
         ]
       },
       {
         "Cards": [
           "coalfire"
         ],
-        "Zh": "铺好引火草，直接放四份木炭。用点燃的火把对准炉床按住右键约三秒。\n先烤一块肉确认有进度，再按 Ctrl + 右键补入同类生食。左格逐件加工，右格满了就会暂停，记得取走成品。",
-        "En": "Lay tinder and add four charcoal without changing the design. Hold right-click on the hearth with a lit torch for about three seconds.\nTest one piece of meat. Once progress starts, Ctrl + right-click to add more of the same food. Items cook one at a time. Empty the right slot when full to resume roasting.",
+        "Zh": "铺好引火草，直接放四份木炭。用点燃的火把对准炉床按住右键约三秒。\n先烤一块肉确认有进度，再按 Ctrl + 右键补入同类生食。左格逐件加工，右格满了就会暂停，记得取走成品。\n也可腾空炉位，拿陶锅右键直接放上。对准锅按 Shift + 右键投料。树脂、碳粉和蜂蜡会优先进入适用的配方，要作燃料时直接拖到燃料格。",
+        "En": "Lay tinder and add four charcoal without changing the design. Hold right-click on the hearth with a lit torch for about three seconds.\nTest one piece of meat. Once progress starts, Ctrl + right-click to add more of the same food. Items cook one at a time. Empty the right slot when full to resume roasting.\nClear the station and right-click with a pot to cook directly on the coals. Shift + right-click the pot to add ingredients. Resin, charcoal powder and beeswax go into compatible recipes first. Drag them to the fuel slot to burn them instead.",
         "Handbook": "fire",
         "PrepareZh": "干草 ×1、木炭 ×4、火种、生食",
         "PrepareEn": "1 dry grass, 4 charcoal, ignition source, raw food",
-        "ResultZh": "可成批直烤食物的炭床",
-        "ResultEn": "A charcoal bed for roasting a stack of food",
+        "ResultZh": "能成批直烤或直接放锅的炭床",
+        "ResultEn": "A charcoal bed for batch roasting or pot cooking",
         "Materials": [
           "game:drygrass",
           "game:charcoal",
           "game:torch-basic-lit-up",
-          "game:redmeat-raw"
+          "game:redmeat-raw",
+          "game:claypot-blue-fired"
         ]
       },
       {
@@ -13581,18 +14442,19 @@
         "Cards": [
           "beaconfire"
         ],
-        "Zh": "在开阔平地正中铺草，空手右键选「斜搭大火堆」。手持十二根劈柴按 Ctrl + 右键放齐，用点燃的火把长按右键引火。\n站在外围取暖，四个炉位都可以直接烤食物。这里没有锅架。手持同种散石右键可加围石，在窗口里能取回。",
-        "En": "Lay grass in an open area. Right-click empty-handed and choose the lean-to bonfire. Ctrl + right-click with twelve firewood, then hold right-click with a lit torch.\nKeep to the edge for warmth. All four slots roast food directly and have no pot hooks. Right-click with matching stones to add edging. Retrieve them in the panel.",
+        "Zh": "在开阔平地正中铺草，空手右键选「斜搭大火堆」。手持十二根劈柴按 Ctrl + 右键放齐，用点燃的火把长按右键引火。\n站在外围取暖，四个炉位都能直烤，也能拿陶锅右键直接放到空位。每锅单独看食材和进度。手持同种散石右键可加围石，在窗口里能取回。",
+        "En": "Lay grass in an open area. Right-click empty-handed and choose the lean-to bonfire. Ctrl + right-click with twelve firewood, then hold right-click with a lit torch.\nKeep to the edge for warmth. Each of the four stations can roast food or take a pot directly. Right-click a free station with a pot and follow its own row of ingredients. Right-click with matching stones to add edging. Retrieve them in the panel.",
         "Handbook": "fire",
         "PrepareZh": "3 × 3 平地、干草 ×1、劈柴 ×12、火种",
         "PrepareEn": "3 × 3 level ground, 1 dry grass, 12 firewood, ignition source",
-        "ResultZh": "大型取暖火堆，四个炉位可直烤",
-        "ResultEn": "A large warming fire with four roasting slots",
+        "ResultZh": "四个可直烤或放锅的炉位，兼顾取暖",
+        "ResultEn": "A warming fire with four stations for pots or direct roasting",
         "Materials": [
           "game:drygrass",
           "game:firewood",
           "game:torch-basic-lit-up",
-          "game:stone-granite"
+          "game:stone-granite",
+          "game:claypot-blue-fired"
         ]
       },
       {
@@ -13921,6 +14783,502 @@
           "gunsofhistory:castmold-blue-raw-gunspring",
           "gunsofhistory:castmold-blue-fired-gunspring"
         ]
+      },
+      {
+        "Cards": [
+          "skydisc"
+        ],
+        "Zh": "用黏土塑出天象盘陶坯，放进坑窑烧制。想在盘上压印星座，要趁陶坯未烧时连线。也可以用两块金碎粒夹一张铜板或锡青铜板制作金属盘。\n把燧石或刀留在快捷栏。日出或日落时走到露天，手持盘对准地平线，按住潜行和右键约一秒，刻下太阳的方位。以后回到同一地点添刻痕。\n在领地内对准实心墙的侧面，潜行右键挂盘。看到盘面朝外后，空手右键可取回。",
+        "En": "Shape a clay sky disc and fire it in a pit kiln. Impress a constellation while the clay is still raw. For a metal disc, put a copper or tin bronze plate between two gold bits.\nKeep flint or a knife on your hotbar. At sunrise or sunset, face the horizon outdoors with the disc in hand. Hold sneak and right-click for about a second to notch the rim. Return to the same site for later readings.\nSneak and right-click the side of a solid wall in your territory. The disc faces out. Right-click empty-handed to retrieve it.",
+        "PrepareZh": "黏土、坑窑、燧石或刀、实心墙面",
+        "PrepareEn": "Clay, pit kiln, flint or knife and a solid wall",
+        "ResultZh": "墙上陈列着天象盘，取下后还能继续记录日出日落",
+        "ResultEn": "A wall display you can take down for the next sunrise or sunset",
+        "Materials": [
+          "game:clay-blue",
+          "astraterra:sky-disc-clay-blue-raw",
+          "astraterra:sky-disc-clay",
+          "game:flint",
+          "astraterra:sky-disc-copper",
+          "astraterra:sky-disc-tinbronze"
+        ]
+      },
+      {
+        "Cards": [
+          "sextant"
+        ],
+        "Zh": "先用四根木棍、普通玻璃和木炭做木制六分仪。副手拿书，物品栏备好墨水和羽毛笔，找一轮能看见亮面的月亮练习。\n按住右键，让月亮落在视野中央偏右处。按住左键把视角向下拖到地平线，右半边仍对着月亮。松开左键，用滚轮微调到月亮贴住琥珀色横线。\n按潜行键把读数写进书。换个夜晚复测同一个亮点，比较它是否在群星间移动。观测太阳需要太阳六分仪和太阳滤镜。",
+        "En": "Craft the wooden sextant from four sticks, plain glass and charcoal. Hold a writable book off hand with ink and quill in your inventory. Start with a visible crescent or full moon.\nHold right-click and place the moon just right of centre. Hold the left button and drag down to the horizon. The right half keeps the moon in view. Release the left button and use the wheel to bring the moon to the amber line.\nPress sneak to record the reading. Repeat on another night to check whether a bright point moves among the stars. Solar readings require a solar sextant with its solar filter.",
+        "PrepareZh": "六分仪、可书写的书、墨水和羽毛笔",
+        "PrepareEn": "A sextant, writable book, ink and quill",
+        "ResultZh": "书中留下带日期、方位角和高度角的观测记录",
+        "ResultEn": "A dated journal entry with altitude and azimuth",
+        "Materials": [
+          "astraterra:sextant-wooden",
+          "astraterra:sextant-simple",
+          "astraterra:sextant",
+          "astraterra:sextant-solar",
+          "game:book-normal-teal",
+          "game:inkandquill"
+        ]
+      },
+      {
+        "Cards": [
+          "starchart"
+        ],
+        "Zh": "在晴朗的暗夜走到露天。副手持空白书，物品栏备好墨水和羽毛笔。主手持黄铜望远镜，长按右键举镜，滚轮调低倍率。\n按鼠标中键切到「绘制星座」，按住左键从一颗可见星拖到另一颗。接着从线的端点再连一颗星。切到「查看星座」，点图形给它起名。\n拿着书按星图键（默认 B），滚轮翻页。把这本书交给同伴，他们也能看见你画的星座。",
+        "En": "Go outdoors on a clear, dark night. Hold a blank book off hand, with ink and quill in your inventory. Hold right-click with a brass telescope and zoom out with the wheel.\nUse the middle button to select constellation drawing. Drag with the left button from one visible star to another. Extend the line from one endpoint, then switch to viewing mode and click the figure to name it.\nHold the book and press the star plate key (B by default). Scroll through the pages. A friend holding the same book can see your constellation.",
+        "PrepareZh": "黄铜或精密望远镜、空白书、墨水和羽毛笔",
+        "PrepareEn": "Brass or precision telescope, blank book, ink and quill",
+        "ResultZh": "一本可以传阅的星图日志",
+        "ResultEn": "A star journal you can share",
+        "Materials": [
+          "astraterra:brasstelescope",
+          "astraterra:precisiontelescope",
+          "game:glass-plain",
+          "game:metalplate-brass",
+          "game:book-normal-teal",
+          "game:inkandquill"
+        ]
+      },
+      {
+        "Cards": [
+          "astrolabe"
+        ],
+        "Zh": "把从古建筑中找到的星盘放在黄铜板左侧，修成校准星盘。天黑后站在露天，拿星盘按住潜行和右键，等刻盘进度走完。\n副手拿星图日志，主手持星盘按住右键。按中键轮换目标，查看方位、高度角和距上中天的时间。\n滚轮每格推算一小时，潜行滚动每格七天。先找目标高过地平线的时段，再到室外用望远镜核对。",
+        "En": "Place an astrolabe salvaged from ruins to the left of a brass plate. Take the calibrated astrolabe outside after dark. Hold sneak and right-click until the plate is cut for your latitude.\nWith your journal off hand, hold right-click on the astrolabe. Cycle targets with the middle button. Read the bearing, altitude and time to culmination.\nScroll by the hour, or sneak and scroll by seven days. Pick a time when the target is above the horizon and check with a telescope.",
+        "PrepareZh": "废墟中的星盘、黄铜板、画有星座的书",
+        "PrepareEn": "A ruined astrolabe, a brass plate and a constellation journal",
+        "ResultZh": "得到下一次观测的方向和时段",
+        "ResultEn": "A bearing and an observing window",
+        "Materials": [
+          "game:metalplate-brass",
+          "astraterra:calibrated-astrolabe",
+          "astraterra:brasstelescope"
+        ]
+      },
+      {
+        "Cards": [
+          "skytripod"
+        ],
+        "Zh": "把黄铜锭放在上排中央，中间放一根木棍，底排两角各放一根。选一处能望见地平线的坚实地面放下三脚架。\n手持黄铜或精密望远镜右键装上。空手右键观测，按住左键拖动瞄准，滚轮调焦。再次右键退出，镜头会保留朝向。\n想画星座时，空手潜行右键取下望远镜，换回手持观测。",
+        "En": "Put a brass ingot in the top centre, a stick in the middle and sticks in both bottom corners. Set the tripod on solid ground with a view of the horizon.\nRight-click with a brass or precision telescope to mount it. Right-click empty-handed to observe. Drag with the left button to aim and scroll to zoom. Right-click again to leave the scope pointing at the target.\nSneak and right-click empty-handed to take the telescope back for drawing constellations.",
+        "PrepareZh": "黄铜锭 ×1、木棍 ×3、手持望远镜",
+        "PrepareEn": "1 brass ingot, 3 sticks and a handheld telescope",
+        "ResultZh": "可交给下一位观测者的固定镜位",
+        "ResultEn": "A fixed sight line for the next observer",
+        "Materials": [
+          "game:ingot-brass",
+          "game:stick",
+          "astraterra:telescopetripod",
+          "astraterra:brasstelescope",
+          "astraterra:precisiontelescope"
+        ]
+      },
+      {
+        "Cards": [
+          "deepsky"
+        ],
+        "Zh": "用玻璃、黄铜锭和木棍把黄铜望远镜改成精密望远镜。再按配方将精密镜装进深空望远镜，放在头顶开阔的坚实地面。\n空手右键进入目镜，按住左键拖动。先用低倍找到暗淡的光斑，松开左键固定朝向，再滚动放大。天色太亮或云厚时，等到晴夜再试。\n高倍下天体很快就会移出视野。再次右键退出，镜头朝向和倍率会保留。",
+        "En": "Upgrade a brass telescope with glass, brass ingots and a stick. Use the resulting precision scope in the deep sky recipe and set the instrument on solid ground under open sky.\nRight-click empty-handed to observe. Drag with the left button at low power to find a faint patch, release to hold the aim and scroll to zoom in. Return on a clear night if daylight or cloud hides the image.\nAt high power the target drifts out of frame quickly. Right-click again to exit. The instrument keeps its aim and magnification.",
+        "PrepareZh": "精密望远镜、普通玻璃、黄铜板、黄铜锭、木棍 ×2",
+        "PrepareEn": "Precision telescope, plain glass, brass plate, brass ingot and 2 sticks",
+        "ResultZh": "一台适合观测星云、星团和行星的固定望远镜",
+        "ResultEn": "A fixed instrument for nebulae, star clusters and planets",
+        "Materials": [
+          "astraterra:precisiontelescope",
+          "game:glass-plain",
+          "game:metalplate-brass",
+          "game:ingot-brass",
+          "game:stick",
+          "astraterra:deepskytelescope"
+        ]
+      },
+      {
+        "Cards": [
+          "clockdrive"
+        ],
+        "Zh": "黄铜板居中，左右各放一枚生锈的齿轮，上方放玻璃，下方放黄铜锭。拿做好的发条跟踪器右键深空望远镜。\n空手右键观测，将目标移到视野中央，再按鼠标中键启动跟踪。放大倍率，对比开关前后目标的移动。退出后空手潜行右键可拆下跟踪器。",
+        "En": "Centre the brass plate between two rusty gears, with glass above and a brass ingot below. Right-click the deep sky telescope with the drive.\nRight-click empty-handed to observe. Centre a target and press the middle button to start tracking. Zoom in and compare the drift with tracking on and off. Exit, then sneak and right-click empty-handed to remove the drive.",
+        "PrepareZh": "生锈的齿轮 ×2、普通玻璃、黄铜板、黄铜锭、深空望远镜",
+        "PrepareEn": "2 rusty gears, plain glass, brass plate, brass ingot and a deep sky telescope",
+        "ResultZh": "高倍率下可持续跟踪目标",
+        "ResultEn": "Sustained tracking at high magnification",
+        "Materials": [
+          "game:gear-rusty",
+          "game:glass-plain",
+          "game:metalplate-brass",
+          "game:ingot-brass",
+          "astraterra:clockdrive",
+          "astraterra:deepskytelescope"
+        ]
+      },
+      {
+        "Cards": [
+          "starshower"
+        ],
+        "Zh": "选月光较弱的晴夜，等当季流星群的辐射点升过地平线。看几条亮迹，沿来向倒推，它们汇聚的方向就是辐射点。离它稍远的流痕通常更长。\n输入 .stars comets 查看彗星。用校准星盘切换到一颗彗星，记下距回归的天数，向前推算到那一天，找出它高过地平线的时段。",
+        "En": "Choose a clear night with little moonlight. Wait for the seasonal radiant to rise. Trace several streaks backwards to their common direction. Trails farther from it tend to look longer.\nUse .stars comets to check the comets. Select one on a calibrated astrolabe. Note the days to its return, advance the forecast to that date and find a time when it will be above the horizon.",
+        "PrepareZh": "暗夜、开阔视野，可选校准星盘",
+        "PrepareEn": "Dark skies, a clear view and an optional calibrated astrolabe",
+        "ResultZh": "找到流星的来向，给彗星观测留出时间",
+        "ResultEn": "A direction for the shower and a date for comet watching",
+        "Materials": [
+          "astraterra:calibrated-astrolabe",
+          "astraterra:sextant"
+        ]
+      },
+      {
+        "Cards": [
+          "impactsite"
+        ],
+        "Zh": "看见火球碎裂时，先记下飞行方向，退到远处。等冲击波过后，根据地面的扬尘或水花标记落点。沿原来的方向继续找，浅水里也可能有坑。\n沿坑缘找表面带深色熔壳的标本，空手右键拾取。大坑中心和坑底下方一两格常有陨铁，也可能伴生镍矿、橄榄石和磁铁矿。\n在纸图上标好已搜索的坑，把碎片带回村里分拣。",
+        "En": "Note the direction of a fragmenting fireball and stand clear. After the shock wave passes, mark dust plumes or splashes on the map. Continue along the flight path and check shallow water too.\nWalk the rim looking for dark crusts. Right-click empty-handed to collect specimens. Check the centre and one or two blocks below a large crater floor for meteoric iron, nickel ore, olivine or magnetite.\nMark the craters you searched and bring the fragments back to sort.",
+        "PrepareZh": "纸图、照明、空背包格",
+        "PrepareEn": "A paper map, light and free inventory slots",
+        "ResultZh": "一条可重访的落点路线和待鉴别的标本",
+        "ResultEn": "Mapped impact sites and specimens ready to identify",
+        "Materials": [
+          "immersivemaps:map-papyrus",
+          "cataclysm:meteorfragment-stone-large",
+          "cataclysm:meteorfragment-iron-medium",
+          "cataclysm:meteorfragment-stonyiron-small",
+          "game:meteorite-iron"
+        ]
+      },
+      {
+        "Cards": [
+          "meteorite"
+        ],
+        "Zh": "先按石陨石、石铁陨石、铁陨石分开，每种再按大小分堆。在块炼炉里，每炉只放同类同尺寸的碎片。\n炼一锭陨铁，石陨石可选小型 16 块、中型 8 块或大型 3 块。石铁陨石分别需要 4、2 或 1 块。\n铁陨石用小型 2 块或中型 1 块出一锭，大型 1 块出两锭。缺镍时，改用三级锤头粉碎铁陨石或石铁陨石。小型石铁陨石只有一半几率出镍矿粒。",
+        "En": "Separate stone, stony iron and iron fragments. Sort each by size. Charge a bloomery with just one composition and size at a time.\nFor one meteoric iron ingot use 16 small, 8 medium or 3 large stone fragments. Stony iron takes 4 small, 2 medium or 1 large.\nTwo small or one medium iron fragment yield one ingot. A single large iron fragment yields two. For nickel, pulverize iron or stony iron with tier 3 caps. A small stony iron fragment has a one-in-two chance of yielding a nugget.",
+        "PrepareZh": "分类后的陨石碎片、块炼炉或装有三级锤头的粉碎机",
+        "PrepareEn": "Sorted fragments, a bloomery or a pulverizer with tier 3 pounder caps",
+        "ResultZh": "按现有碎片数量选择陨铁锭或镍矿粒",
+        "ResultEn": "A batch sized for meteoric iron ingots or nickel nuggets",
+        "Materials": [
+          "cataclysm:meteorfragment-stone-medium",
+          "cataclysm:meteorfragment-stonyiron-medium",
+          "cataclysm:meteorfragment-iron-large",
+          "game:bloomerybase-north",
+          "game:ingot-meteoriciron",
+          "game:nugget-pentlandite"
+        ]
+      },
+      {
+        "Cards": [
+          "waterspout"
+        ],
+        "Zh": "雷暴时观察云底。旋转区域逐渐下垂成漏斗，说明可能接地。趁早进入坚固房屋的内侧，避开树木、玻璃、外墙和屋顶。\n水面上若出现旋转水柱，注意船只的侧漂和摇晃，避开水柱的移动方向，尽早靠岸。雷暴型水龙卷可以登陆。\n等漏斗收细抬升、风势减弱后，再查看露天农田和倒木，确认道路能通行。",
+        "En": "Watch the base of a thundercloud. A rotating funnel descending towards the ground may touch down. Move inside a sturdy building, away from trees, glass, outer walls and roofs.\nA waterspout can push a boat sideways and make it roll. Steer clear of its path and get ashore early. A thunderstorm waterspout can cross onto land.\nWait for the funnel to thin and lift and for winds to ease. Check exposed fields and clear routes blocked by fallen trees.",
+        "PrepareZh": "坚固的室内避风处、岸边撤离路线",
+        "PrepareEn": "A sturdy shelter and a route off the water",
+        "ResultZh": "确定避风地点和风后巡查路线",
+        "ResultEn": "A shelter and a route to inspect after the storm",
+        "Materials": [
+          "immersivemaps:map-papyrus",
+          "game:torch-basic-lit-up"
+        ]
+      },
+      {
+        "Cards": [
+          "fireworkbench"
+        ],
+        "Zh": "把木板、木棍和燧石分成三叠，按配方做出烟花工作台。放在领地内，右键打开。先选小型火箭外壳试做。\n在工作台放入外壳、游戏里的炸药和一两种亮珠粉。需要时再选至多两种特效粉。选择花型与发射方式，查看预览，满意后点「制作」。\n合成栏里查外壳与粉料，成品的花型和颜色在烟花工作台里选。",
+        "En": "Use separate stacks of planks, sticks and flint for the bench recipe. Place it in your territory and right-click to open it. Start with a small rocket casing.\nIn the bench interface add the casing, blasting powder and one or two colour powders. Pick up to two optional effects. Choose a shape and firing pattern, check the preview and press Craft.\nLook up casings and powders in the crafting grid. Choose the finished firework’s appearance at the bench.",
+        "PrepareZh": "同种木板 ×4、木棍 ×4、燧石 ×1",
+        "PrepareEn": "4 matching planks, 4 sticks and 1 flint",
+        "ResultZh": "可预览花型、制作各类烟花的工位",
+        "ResultEn": "A station for previewing and crafting fireworks",
+        "Materials": [
+          "game:plank-oak",
+          "game:stick",
+          "game:flint",
+          "vintagefireworks:casing-rakete-klein",
+          "vintagefireworks:colorpowder-rot",
+          "vintagefireworks:effectpowder-glitzer"
+        ]
+      },
+      {
+        "Cards": [
+          "skyrocket"
+        ],
+        "Zh": "羊皮纸放在木棍上方可做小型火箭外壳。把外壳送到烟花工作台，选好颜色和特效，取出火箭烟花。\n在露天的坚实地面摆好火箭，上方避开挑檐和树枝。先确认领地已记录，再用火把长按右键，或接入引信。",
+        "En": "Place parchment above a stick in the crafting grid for small rocket casings. Finish one at the workbench with your choice of colours and effects.\nSet the rocket on solid ground with a clear view of the sky, away from eaves and branches. Check territory credit before holding right-click with a torch or using a fuse.",
+        "PrepareZh": "羊皮纸、木棍、烟花工作台和粉料",
+        "PrepareEn": "Parchment, a stick, fireworks bench and powders",
+        "ResultZh": "布设一枚可燃放的火箭烟花",
+        "ResultEn": "A rocket ready for the display",
+        "Materials": [
+          "game:paper-parchment",
+          "game:stick",
+          "vintagefireworks:casing-rakete-klein",
+          "vintagefireworks:rocket-klein",
+          "vintagefireworks:rocket-mittel",
+          "vintagefireworks:rocket-gross"
+        ]
+      },
+      {
+        "Cards": [
+          "fountain"
+        ],
+        "Zh": "想在原地持续喷出火花，选喷泉烟花外壳。想让火花在地面打旋，选地转花外壳。用烟花工作台完成制作。\n将成品放在平整空地，留出观众走道。喷泉持续约二十秒，燃尽的底座要换成新的烟花才能再次布展。",
+        "En": "Choose a fountain casing for a steady spray or a spinner casing for a whirling ground effect. Finish it at the fireworks bench.\nPlace the finished piece on level ground and leave a path for spectators. A fountain lasts about twenty seconds. Replace spent bases before the next display.",
+        "PrepareZh": "喷泉烟花或地转花外壳、烟花工作台、空地",
+        "PrepareEn": "A fountain or spinner casing, workbench and open ground",
+        "ResultZh": "适合作为开场的地面花火",
+        "ResultEn": "A ground effect for the opening scene",
+        "Materials": [
+          "vintagefireworks:casing-fontaene",
+          "vintagefireworks:fountain-neu",
+          "vintagefireworks:casing-bodenwirbel",
+          "vintagefireworks:spinner"
+        ]
+      },
+      {
+        "Cards": [
+          "firewheel"
+        ],
+        "Zh": "用风火轮外壳在工作台制作成品，找一面朝向观众的实心墙。对准墙的侧面把风火轮挂好。\n从观众位置检查正面是否被遮挡。先确认任务亮起，再按场地布置接入引信或用火把点燃。",
+        "En": "Finish a wheel casing at the bench. Pick a solid wall facing the audience and mount the wheel on its side.\nCheck the view from the audience area. Once the wheel is recorded, use a fuse or torch to light it.",
+        "PrepareZh": "风火轮外壳、烟花工作台、实心墙",
+        "PrepareEn": "A wheel casing, workbench and solid wall",
+        "ResultZh": "墙面上可旋转的花火装饰",
+        "ResultEn": "A spinning wall display",
+        "Materials": [
+          "vintagefireworks:casing-feuerrad",
+          "vintagefireworks:wheel-north-neu",
+          "vintagefireworks:fuse-normal"
+        ]
+      },
+      {
+        "Cards": [
+          "firechain"
+        ],
+        "Zh": "在手册按名称找「成串鞭炮」或「震天雷」外壳，做成后放进工作台。取出成品，找一块空地放下。\n想让它作为开场信号，把引信的一端铺到它旁边。把观众席留在点火区外。",
+        "En": "Look up the casing for a firecracker string or a salute. Finish it at the workbench and put the finished piece on open ground.\nFor an opening cue, run one end of a fuse alongside it. Keep spectator seating outside the display area.",
+        "PrepareZh": "成串鞭炮或震天雷外壳、烟花工作台",
+        "PrepareEn": "A firecracker string or salute casing and the workbench",
+        "ResultZh": "能接入引信的开场花火",
+        "ResultEn": "A placeable opening effect for a fuse line",
+        "Materials": [
+          "vintagefireworks:casing-boellerkette",
+          "vintagefireworks:chain",
+          "vintagefireworks:casing-kanonenschlag",
+          "vintagefireworks:salute"
+        ]
+      },
+      {
+        "Cards": [
+          "firefuse"
+        ],
+        "Zh": "按配方先做普通引信。需要改变先后次序时，分别查看快速与慢速引信的配方。\n沿地面铺到烟花旁边，检查相邻段是否接续。先铺一小段观察传递速度，再为不同组安排长度和快慢。",
+        "En": "Craft ordinary fuses first. Check the fast and slow variants when planning the order of the display.\nLay a line along the ground up to a firework. Check adjacent segments for gaps. Try a short run before choosing the length and speed for each group.",
+        "PrepareZh": "普通、快速或慢速引信，已摆好的烟花",
+        "PrepareEn": "Normal, fast or slow fuses and placed fireworks",
+        "ResultZh": "可以分批点亮场地的引信线路",
+        "ResultEn": "Fuse lines for staggered effects",
+        "Materials": [
+          "vintagefireworks:fuse-normal",
+          "vintagefireworks:fuse-schnell",
+          "vintagefireworks:fuse-langsam"
+        ]
+      },
+      {
+        "Cards": [
+          "igniter"
+        ],
+        "Zh": "用木板、木棍和燧石做压杆式点火器。放在引信起点旁，要一同启动的线路各留一端与点火器相邻。\n按 Shift + 右键调整延时。检查相邻烟花和引信，准备好后右键启动倒计时。归零时相邻的线路会一起点燃。",
+        "En": "Use planks, a stick and flint for the plunger. Place it next to the start of the fuse. Bring the ends of any other lines that should start together next to it.\nShift + right-click to set the delay. Check adjacent fireworks and lines, then right-click to start the countdown. Adjacent runs light together at zero.",
+        "PrepareZh": "木板 ×3、木棍、燧石、引信",
+        "PrepareEn": "3 planks, a stick, flint and a fuse",
+        "ResultZh": "可调延时的统一开场信号",
+        "ResultEn": "One timed start for several lines",
+        "Materials": [
+          "game:plank-oak",
+          "game:stick",
+          "game:flint",
+          "vintagefireworks:igniter",
+          "vintagefireworks:fuse-normal"
+        ]
+      },
+      {
+        "Cards": [
+          "battery"
+        ],
+        "Zh": "先用九发组合烟花外壳试做。在工作台选发射方式，查看预览中各发的先后次序，再取出成品。也可选地面型魔术弹。\n摆在上方开阔的位置，核对底座名称和发数。等所有人站到观赏位置后再启动。",
+        "En": "Start with a nine-shot battery casing. Choose the firing pattern at the bench and preview the sequence before crafting. A ground Roman candle is another option.\nPlace it with a clear sky overhead. Check the base label and shot count and let everyone reach the viewing area before starting.",
+        "PrepareZh": "组合烟花或地面魔术弹外壳、烟花工作台",
+        "PrepareEn": "A battery or ground Roman candle casing and the workbench",
+        "ResultZh": "能按选定方式连发的地面烟花",
+        "ResultEn": "A ground firework that fires a sequence",
+        "Materials": [
+          "vintagefireworks:casing-batterie-9",
+          "vintagefireworks:battery-9-neu",
+          "vintagefireworks:casing-roemischelicht",
+          "vintagefireworks:romancandle-neu"
+        ]
+      },
+      {
+        "Cards": [
+          "shelltube"
+        ],
+        "Zh": "在手册选定一种口径。初次可查看 75 毫米礼花筒的配方，做出空筒后摆在露天。\n对准筒身读出口径与装填状态。备弹时照这个数字选外壳，已装填的礼花筒也能完成本项。",
+        "En": "Choose a calibre in the handbook. Start with the 75 mm mortar recipe and set the empty tube outdoors.\nAim at the tube to read the calibre and load state. Match that number when selecting a casing. An already loaded mortar also counts here.",
+        "PrepareZh": "礼花筒、上方开阔的地面",
+        "PrepareEn": "A shell mortar and open ground with clear sky",
+        "ResultZh": "带有明确口径的礼花筒位",
+        "ResultEn": "A mortar position with a known calibre",
+        "Materials": [
+          "vintagefireworks:mortar-75-leer",
+          "vintagefireworks:mortar-100-leer",
+          "vintagefireworks:mortar-150-leer"
+        ]
+      },
+      {
+        "Cards": [
+          "loadshell"
+        ],
+        "Zh": "在烟花工作台用对应外壳制作礼花弹。比如 75 毫米球形礼花弹应配 75 毫米礼花筒。\n手持成品对准筒身右键，确认名称变为「已装填」。若礼花弹平放在地上，先收回，再对准筒身操作。任务记录后再决定何时燃放。",
+        "En": "Use the matching casing at the bench to make a shell. For example, pair a 75 mm spherical shell with a 75 mm mortar.\nRight-click the tube with the finished shell and check for the loaded label. If the shell is lying on the ground, pick it back up and aim at the tube. Wait for credit before firing.",
+        "PrepareZh": "同口径的礼花筒和礼花弹",
+        "PrepareEn": "A mortar and shell of matching calibre",
+        "ResultZh": "一只处于已装填状态的礼花筒",
+        "ResultEn": "A mortar displaying its loaded state",
+        "Materials": [
+          "vintagefireworks:casing-kugelbombe-75",
+          "vintagefireworks:shell-75",
+          "vintagefireworks:mortar-75-leer",
+          "vintagefireworks:mortar-75-geladen"
+        ]
+      },
+      {
+        "Cards": [
+          "motif"
+        ],
+        "Zh": "在工作台把花型改成「文字」，先输入短词预览。一枚礼花弹最多写八个字符，长句会分行，每次制作下一行。\n要画图就选「自绘图案」，点「绘制」。画布是 32 × 32 格，最多用 320 个点，左键画、右键擦。画对称图时可打开镜像。\n先预览，再按行备齐礼花弹。把同组各行安排在同一时刻绽放。",
+        "En": "Select the text shape and preview a short word. Each shell holds up to eight characters. Longer messages wrap, and each craft makes the next line.\nFor a motif choose the custom shape and open the drawing panel. Use up to 320 dots on the 32 × 32 grid. Left-click to draw, right-click to erase and mirror for symmetry.\nPreview the result, prepare one shell per line and time all lines to bloom together.",
+        "PrepareZh": "烟花工作台、礼花弹外壳",
+        "PrepareEn": "Fireworks workbench and shell casing",
+        "ResultZh": "可在烟花秀中使用的题字或点阵图案",
+        "ResultEn": "Lettering or a pixel motif for a show",
+        "Materials": [
+          "vintagefireworks:fireworkscreator-north",
+          "vintagefireworks:casing-kugelbombe-100",
+          "vintagefireworks:shell-100"
+        ]
+      },
+      {
+        "Cards": [
+          "showmachine"
+        ],
+        "Zh": "按配方组合约纳斯组件和其余材料，放下生存型编排机。先把礼花弹和火箭烟花装进弹仓，选一个短预设，查看发射阵线和观众的位置。\n选择「自编节目」并打开编辑器。在时间轴上添加一发，圆点代表绽放时刻，前面的线段代表飞行时间。拖动调整后保存节目。\n可从菜单启动，也可用引信或点火器开场。定时开场前先读菜单里的时钟。生存型实际燃放的烟花取自弹仓。",
+        "En": "Follow the recipe for the survival machine and place it. Stock the magazine with finished shells and rockets. Choose a short preset and check the launch line against the viewing area.\nSelect a custom show and open the editor. Add a shot on the timeline. The dot marks the burst and the preceding line shows flight time. Drag to adjust and save the programme.\nStart from the menu, a fuse or a plunger. For a scheduled show, check the clock shown in the menu first. The survival machine fires what you stock in the magazine.",
+        "PrepareZh": "约纳斯组件、时间齿轮、黄铜板、普通引信、成品烟花",
+        "PrepareEn": "Jonas components, temporal gear, brass plates, normal fuses and finished fireworks",
+        "ResultZh": "有弹仓和时间轴的生存型编排机",
+        "ResultEn": "A survival show machine with a magazine and timeline",
+        "Materials": [
+          "game:jonasframes-gearbox01",
+          "game:jonasframes-oscillator01",
+          "game:gear-temporal",
+          "game:metalplate-brass",
+          "vintagefireworks:fuse-normal",
+          "vintagefireworks:showmachine-survival-north"
+        ]
+      },
+      {
+        "Cards": [
+          "claypot"
+        ],
+        "Zh": "拿黏土潜行右键，在塑形菜单选烹饪锅，按层补齐锅底和锅壁。把陶坯送进坑窑，取出烧好的陶锅，在领地内按地面存放提示摆下。\n取回空锅。荒径枝火、炭床直烤和斜搭大火堆可以直接放锅。选三足架锅、双锅营火、长灶或泥炭合灶时，先清空炉位，再拿木棍按 Ctrl + Shift + 右键搭架。\n拿空锅右键放进空炉位。点火，把两块生红肉分放在同一行的两个食材格。看到炖肉后，拿碗右键盛饭。",
+        "En": "Sneak and right-click with clay, select a cooking pot and build the base and sides layer by layer. Fire it in a pit kiln. Set it down using ground storage in your territory.\nPick up the empty pot. Twig fires, charcoal grills and lean-to bonfires take pots directly. For a tripod, twin hearth, mess fire or peat hearth, clear the slots and build the rack with sticks using Ctrl + Shift + right-click.\nRight-click with the pot to fill a free station. Light the fire. Place two pieces of raw red meat in separate ingredient slots on the same row. When the stew appears, right-click with a bowl to serve.",
+        "Handbook": "fire",
+        "PrepareZh": "黏土、坑窑、两块生红肉、烧好的碗",
+        "PrepareEn": "Clay, pit kiln, two pieces of raw red meat and a fired bowl",
+        "ResultZh": "一口可带到不同炉床上使用的陶锅",
+        "ResultEn": "A cooking pot ready for different hearths",
+        "Materials": [
+          "game:clay-blue",
+          "game:claypot-blue-raw",
+          "game:claypot-blue-fired",
+          "betterbonfires:bonfire-twigs-cold",
+          "game:redmeat-raw",
+          "game:bowl-blue-fired"
+        ]
+      },
+      {
+        "Cards": [
+          "hydration"
+        ],
+        "Zh": "对准水源，先读水质、盐度和温度。海水要蒸馏。煮过的水放凉再喝，超过 60°C 会烫伤胃部。低于世界耐寒温度的水也可能伤胃，空腹时风险更高。\n收起手持容器，在水源约三格内站稳。确认提示为「饮水」，按住 Shift + 右键约三秒。默认一次喝 250 毫升，松开后再按才能继续。\n按 C 查看胃内容物和可用水。水先入胃，吸收后才补充可用水。炎热时先到阴凉处休息，观察核心体温和出汗情况。",
+        "En": "Read quality, salinity and temperature at the source. Distil seawater. Let boiled water cool before drinking. Above 60°C it scalds the stomach. Water below the world’s cold tolerance may also injure the stomach, especially when empty.\nPut away liquid containers and stand still within about three blocks. Check for the Drink prompt and hold Shift + right-click for about three seconds. The default serving is 250 mL. Release before drinking again.\nPress C to check stomach contents and available water. Water reaches the stomach before absorption replenishes your reserves. In hot weather rest in shade and check core temperature and sweating.",
+        "Handbook": "water",
+        "PrepareZh": "处理好的淡水、可直接饮用的敞口容器",
+        "PrepareEn": "Treated fresh water in an open container that allows drinking",
+        "ResultZh": "从面板确认水已经吸收，按体温安排下一段劳动",
+        "ResultEn": "Confirm absorption and use core temperature to pace your work",
+        "Materials": [
+          "game:woodbucket",
+          "vsslssmod:filterpot",
+          "game:barrel"
+        ]
+      },
+      {
+        "Cards": [
+          "pushbeam"
+        ],
+        "Zh": "在木传动轴上方留一格给立柱，周围腾出一圈走动空间。在制作格同一行用两根劈柴夹住一份铁钉子和垫片，做出人力推杆。\n手持推杆对准竖轴安装。沿横杆转动的方向推行，观察下方的轴和连接的机器是否转动。推不动时先断开负载，单独试转。",
+        "En": "Leave one block clear above the upright axle for the post and room to walk around it. In one crafting row place iron nails and strips between two pieces of firewood.\nFit the beam to the upright axle. Push the arm around the post and watch the axle and connected machine turn. If it stalls, disconnect the load and test the beam on its own.",
+        "Handbook": "industry",
+        "PrepareZh": "竖直木传动轴、劈柴 ×2、铁钉子和垫片",
+        "PrepareEn": "An upright wooden axle, 2 firewood and iron nails and strips",
+        "ResultZh": "可以用人力带动的传动轴",
+        "ResultEn": "An axle that can be driven by hand",
+        "Materials": [
+          "game:woodenaxle-ud",
+          "game:firewood",
+          "game:metalnailsandstrips-iron",
+          "cottageindustry:pushbeam"
+        ]
+      },
+      {
+        "Cards": [
+          "glazestamp"
+        ],
+        "Zh": "先烧出一枚纹样模具。把蜂蜡放在模具上方，做出上蜡模具。把它摆在工坊的实心台面上。\n取回模具。按配方将装有两升透明棕釉的木桶放在上蜡模具上方，确认产物为着色模具，再取出备用。",
+        "En": "Fire a pattern stamp. Put beeswax above it in the grid to wax it. Place the stamp on a solid workshop surface.\nRetrieve it and put a wooden bucket with two litres of clear brown glaze above the waxed stamp. Check the preview for a coloured stamp and take it for printing.",
+        "Handbook": "clay",
+        "PrepareZh": "烧好的格纹或条纹模具、蜂蜡、装有透明棕釉的木桶",
+        "PrepareEn": "Fired check or line stamp, beeswax and a bucket of clear brown glaze",
+        "ResultZh": "可在素面釉器上印出纹样的模具",
+        "ResultEn": "A prepared stamp for patterned glazed ware",
+        "Materials": [
+          "bricklayers:pattern-burnt-checker",
+          "game:beeswax",
+          "bricklayers:pattern-waxed-checker",
+          "game:woodbucket",
+          "bricklayers:glazing-clear-brown",
+          "bricklayers:pattern-colored-checker"
+        ]
+      },
+      {
+        "Cards": [
+          "patternware"
+        ],
+        "Zh": "先拿素面釉杯试格纹。把烧好的杯子放在左边，着色格纹模具放在右边，取出带格纹的待烧杯坯，收回用过的模具。\n用地面存放把新杯坯摆在领地内。花盆和种植盆还能选择条纹。确认记录后，按手册复烧，再把成品放到餐桌或窗边。",
+        "En": "Try a checked mug first. Place a fired plain glazed mug on the left and a coloured check stamp on the right. Take the patterned unfired mug and recover the used stamp.\nUse ground storage to display the piece in your territory. Flowerpots and planters also accept stripes. Once recorded, fire the piece again as shown in the handbook and display it at the table or window.",
+        "Handbook": "clay",
+        "PrepareZh": "烧好的素面釉杯、花盆或种植盆，着色纹样模具",
+        "PrepareEn": "A fired plain glazed mug, flowerpot or planter and a coloured stamp",
+        "ResultZh": "印好纹样、准备复烧的器坯",
+        "ResultEn": "A patterned piece ready for a second firing",
+        "Materials": [
+          "bricklayers:glazedmug-burnt-clear-black-plain",
+          "bricklayers:pattern-colored-checker",
+          "bricklayers:glazedmug-raw-clear-black-checker",
+          "bricklayers:glazedmug-burnt-clear-black-checker"
+        ]
       }
     ]
   },
@@ -13954,6 +15312,23 @@
       "Role": "content",
       "Note": "低端靠水，高端留出水口。启动后先看旋向。",
       "NoteEn": "Keep the low end by water and leave the upper outlet clear. Check rotation."
+    },
+    {
+      "ModId": "astraterra",
+      "Archive": "AstraTerra-0.16.1.zip",
+      "Cards": [
+        "skydisc",
+        "sextant",
+        "starchart",
+        "astrolabe",
+        "skytripod",
+        "deepsky",
+        "clockdrive",
+        "starshower"
+      ],
+      "Role": "content",
+      "Note": "按 H 搜「天文学」。挑晴朗的夜晚，离开屋檐，在操控设置中查「仰卧」和「星图」的按键。",
+      "NoteEn": "Look up astronomy with H. Find clear skies away from roofs and check the Lie Down and Star Plate bindings."
     },
     {
       "ModId": "attributerenderinglibrary",
@@ -14008,10 +15383,13 @@
     },
     {
       "ModId": "betterbonfires",
-      "Archive": "betterbonfires-1.0.1.zip",
+      "Archive": "betterbonfires-1.0.2.zip",
       "Cards": [
         "fire",
+        "claypot",
+        "roast",
         "ashsoap",
+        "tea",
         "firequarry",
         "twigfire",
         "coalfire",
@@ -14056,6 +15434,8 @@
         "roof",
         "porcelain",
         "porcelainlamp",
+        "glazestamp",
+        "patternware",
         "colourpot",
         "colourvat",
         "tilework",
@@ -14163,6 +15543,19 @@
       "Role": "content",
       "Note": "空车先试坡道与转弯，停稳后下坐骑再离线。",
       "NoteEn": "Test slopes and turns unloaded. Stop and dismount before logout."
+    },
+    {
+      "ModId": "cataclysm",
+      "Archive": "cataclysm_26.12.1.zip",
+      "Cards": [
+        "starshower",
+        "impactsite",
+        "meteorite",
+        "waterspout"
+      ],
+      "Role": "content",
+      "Note": "按 H 搜 Cataclysm 查看「陨石撞击与流星雨」和龙卷风手册。自然事件受服务器设置影响。",
+      "NoteEn": "Search for Cataclysm with H for meteor and tornado field guides. Natural events depend on server settings."
     },
     {
       "ModId": "catchlivestock",
@@ -14306,6 +15699,7 @@
       "ModId": "cookui",
       "Archive": "cookui_0.0.9.zip",
       "Cards": [
+        "claypot",
         "hearthfire",
         "cookcheck",
         "kilnfire"
@@ -14319,10 +15713,12 @@
       "Archive": "cottageindustry_1.4.4.zip",
       "Cards": [
         "silo",
+        "waterwheel",
         "millstones",
         "highbloomery",
         "vertical",
         "pinion",
+        "pushbeam",
         "spout",
         "barrelrun",
         "switchrun",
@@ -14614,6 +16010,7 @@
       "ModId": "glazedpots",
       "Archive": "Glazed Fancy Pots-1.2.2.zip",
       "Cards": [
+        "storage",
         "vessel",
         "colourpot"
       ],
@@ -14625,7 +16022,8 @@
       "ModId": "grasstoropes",
       "Archive": "Grass to Ropes-1.2.4.zip",
       "Cards": [
-        "grassbox"
+        "grassbox",
+        "storage"
       ],
       "Role": "content",
       "Note": "分出一份干草留作点火，再查绳索和草箱用量。",
@@ -14783,6 +16181,7 @@
       "Archive": "immersivewoodworking_1.4.0.zip",
       "Cards": [
         "sawhorse",
+        "split",
         "sawmill",
         "debarker",
         "chopper",
@@ -15363,7 +16762,8 @@
       "Archive": "Toolsmith-1.2.19.zip",
       "Cards": [
         "knap",
-        "workbench"
+        "workbench",
+        "grind"
       ],
       "Role": "content",
       "Note": "主手拿工具头，副手拿柄材。装好后清空副手再完成组装。",
@@ -15447,6 +16847,28 @@
       "NoteEn": "Test a small canvas. Agree on filming, set replay cameras and preview before export."
     },
     {
+      "ModId": "vintagefireworks",
+      "Archive": "vintagefireworks_0.26.3.zip",
+      "Cards": [
+        "flare",
+        "fireworkbench",
+        "skyrocket",
+        "fountain",
+        "firewheel",
+        "firechain",
+        "firefuse",
+        "igniter",
+        "battery",
+        "shelltube",
+        "loadshell",
+        "motif",
+        "showmachine"
+      ],
+      "Role": "content",
+      "Note": "按 H 搜「烟花」查外壳与设备配方。原始生存的烟花也能当作工作台的外壳，或接在引信旁。",
+      "NoteEn": "Search for fireworks with H for casings and equipment. Primitive Survival fireworks can serve as casings at the bench or be lit by a fuse."
+    },
+    {
       "ModId": "visibleoresandminerals",
       "Archive": "Visible Ores and Minerals-1.4.3.zip",
       "Cards": [
@@ -15495,7 +16917,17 @@
     },
     {
       "ModId": "vscnlangpack",
-      "Archive": "vscnlangpack-26.12.29.zip",
+      "Archive": "vscnlangpack-26.12.31.zip",
+      "Cards": [
+        "archive"
+      ],
+      "Role": "system",
+      "Note": "看不清手册时检查中文语言包版本、字体和换行设置。",
+      "NoteEn": "Check language pack, font and wrapping if text is hard to read."
+    },
+    {
+      "ModId": "vscnlangpackupdater",
+      "Archive": "vscnlangpackupdater-26.12.31.zip",
       "Cards": [
         "archive"
       ],
@@ -15563,13 +16995,14 @@
     },
     {
       "ModId": "vsslssmod",
-      "Archive": "vsslssmod-1.0.44.zip",
+      "Archive": "vsslssmod-1.0.45.zip",
       "Cards": [
         "fire",
         "bed",
         "well",
         "pump",
         "filter",
+        "hydration",
         "latrine",
         "bath",
         "ashsoap",
@@ -15692,16 +17125,6 @@
     {
       "ModId": "chineselinebreak",
       "Archive": "中文换行修复-1.0.4.zip",
-      "Cards": [
-        "archive"
-      ],
-      "Role": "system",
-      "Note": "看不清手册时检查中文语言包版本、字体和换行设置。",
-      "NoteEn": "Check language pack, font and wrapping if text is hard to read."
-    },
-    {
-      "ModId": "vscnlangpackupdater",
-      "Archive": "中文社区汉化包更新器-26.12.29.zip",
       "Cards": [
         "archive"
       ],

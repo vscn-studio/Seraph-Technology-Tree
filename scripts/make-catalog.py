@@ -56,7 +56,9 @@ card('knap','','石器打制','石器时代','在领地内摆出石器打制面'
 card('fire','knap','篝火取暖','别让火灭了','在领地内建成火堆、围石篝火或营火炉床',
      ['game:firepit-cold','game:firepit-lit','game:firepit-extinct',*hearths.values()],'betterbonfires',tip='搭好炉床即可。只铺引火草或只放一部分燃料还不算建成。')
 card('grassbox','fire','草编储物','家当就这么点','安置一只草编箱','grasstoropes:grasschest*','grasstoropes')
-card('storage','fire','物资储藏','别再扔地上了','建起箱子、篮子或储物容器','game:chest-* game:stationarybasket* game:storagevessel-*','carryon carryonlib storagetweaks cartcarryonpatch')
+card('storage','fire','物资储藏','别再扔地上了','安放箱子、固定篮或储物缸',
+     'game:chest-* game:labeledchest-* game:stationarybasket* game:storagevessel-* grasstoropes:grasschest-* glazedpots:storagevessel-*',
+     'carryon carryonlib storagetweaks cartcarryonpatch grasstoropes glazedpots')
 card('bed','storage','床铺搭设','今晚有床睡','放下床铺、床垫或铺好模块化床',
      'game:bed-* game:strawbedding* comfybeds:bed-* kevinsfurniture:furroll* '
      'modularbeds:featherroll-* modularbeds:springroll-* modularbeds:doublemattress-* '
@@ -67,11 +69,13 @@ card('torch','fire','火把照明','黑夜退散','在墙上或地上立起火�
 card('trap','fire','设笼捕鱼','愿者上钩','布设渔篓或堰式鱼笼','primitivesurvival:fishbasket-* primitivesurvival:fishbasketinwater* primitivesurvival:weirtrap*','primitivesurvival')
 card('hunt','fire','营地防狼','狼来了，真的','在领地内猎杀一头狼','game:wolf-*','bloodtrail creaturefootsteps',event='kill')
 card('stone','knap','岩石开采','石头也有脾气','在领地中开采一块岩石','game:rock-*','stonepickaxe visibleoresandminerals',event='break')
-card('workspace','rack','手工制作台','有个地方下手','放置实体制作台面','rkncrafting:craftingsurface*','rkncrafting')
+card('workspace','knap','手工制作台','有个地方下手','放置实体制作台面','rkncrafting:craftingsurface*','rkncrafting')
 card('foothold','bed','定居营地','此心安处','备齐篝火、储物容器和床铺',['fire','storage','bed'],event='all')
 chapter('泥与火之歌','陶器、砖瓦与一口热饭','block/ceramicplace',0.35)
 card('clay','fire','陶坯成型','初试陶艺','在领地中开始一件陶坯','game:clayform*',tip='在领地内用黏土开始塑形。摆出陶坯即可，无需等到烧制完成。')
 card('kiln','clay','坑窑烧陶','土坑里的魔法','建成一座坑窑','game:pitkiln*')
+card('claypot','kiln','第一口陶锅','围着火堆分一锅汤','在地上摆出烧好的陶锅','game:claypot-*-fired game:claypot-*-cooked','betterbonfires cookui',ground=True,
+     tip='把空陶锅或装有熟食的陶锅摆在地面上，等任务亮起再移到炉床。生坯和炉内物品不计入。')
 card('vessel','kiln','陶缸储藏','能装就是好东西','安置烧制后的储物缸','game:storagevessel-* glazedpots:storagevessel*','glazedpots')
 card('quern','vessel','石磨制粉','磨洋工也是技术','在领地中安置石磨','game:quern-*')
 card('oven','quern','黏土烤炉','火候的学问','建起黏土烤炉','game:clayoven-*','stickroast')
@@ -80,17 +84,17 @@ card('brick','kiln','砖石砌筑','砖心不改','以烧制砖块砌起建筑',
 card('glaze','brick','釉面砖铺设','给日子上点釉','建造釉面砖或釉面地砖','bricklayers:glazedbricks-* bricklayers:glazedtiles-*','bricklayers')
 card('clayroof','brick','陶瓦铺顶','头顶一片瓦','铺设陶瓦屋顶','game:clayshingleblock-* bricklayers:clayshingleblock-*','bricklayers vsroofing')
 card('stoneoven','oven','石砌炉灶','大厨的野心','建成石砌炉灶控制块','stonebakeoven:ovencontroller*','stonebakeoven ovensmoking')
-card('roast','oven','炉边烘烤','慢火有回甘','安置乡野烤盘或烤架','rusticcookery:roastingdish-* rusticcookery:smokerack-*','rusticcookery')
+card('roast','claypot','炉边烘烤','慢火有回甘','安置烧好的乡野烤盘或熏架','rusticcookery:roastingdish-*-fired rusticcookery:smokerack-*','rusticcookery betterbonfires')
 card('clayage','oven','陶器与炊事','烟火人家','建好坑窑，安置储物缸、石磨和烤炉',['kiln','vessel','quern','oven'],event='all')
 chapter('金石相鸣','铜、青铜与真正的工匠','effect/anvilhit1',0.36)
-card('mold','kiln','工具铸模','铸就开端','在领地中安放工具铸模','game:toolmold-*',ground=True)
+card('mold','kiln','工具铸模','铸就开端','在领地中安放烧好的工具铸模','game:toolmold-*-fired-*',ground=True)
 card('copper','mold','铜砧锻造','铜器时代','安放一座铜砧','game:anvil-copper')
 card('forge','copper','锻炉','炉火纯青之前','建起锻炉','game:forge*')
 card('bronze','forge','青铜锻造','合金这回事','安放锡青铜、铋青铜或黑青铜砧','game:anvil-tinbronze* game:anvil-bismuthbronze* game:anvil-blackbronze*')
 card('lantern','copper','提灯照明','一灯初明','在领地中安放提灯','game:lantern-*','oillampsanywhere candela')
-card('key','bronze','钥匙铸模','家门钥匙','安置钥匙铸模','vsmechanicallocks:keymold*','vsmechanicallocks',ground=True)
+card('key','bronze','钥匙铸模','家门钥匙','安置烧好的钥匙铸模','vsmechanicallocks:keymold-burned-*','vsmechanicallocks',ground=True)
 card('workbench','bronze','工具匠工作台','工欲善其事','建立工具匠工作台','toolsmith:workbench*','toolsmith toolsmithweapons')
-card('grind','workbench','刃具研磨','磨刀不误砍柴工','安置磨刀石设施','toolsmith:grindstone* game:grindingwheel*')
+card('grind','workbench','刃具研磨','磨刀不误砍柴工','安置磨刀石设施','toolsmith:grindstone* game:grindingwheel*','toolsmith')
 card('hide','forge','皮革晾制','有皮有面','建成一座制革架','hideracks:rack-*','hideracks')
 card('barrel','hide','木桶加工','木桶里的化学','在领地中安置木桶','game:barrel','soapandlyecontinued')
 card('quicklime','barrel','石灰烧制','石灰的火候','安放生石灰堆或石灰窑炉床','immersivequicklime:quicklimepile* immersivequicklime:flintbed*','immersivequicklimefork')
@@ -117,13 +121,15 @@ chapter('铁与风的回响','块炼铁、传动与第一座机械工坊','effec
 card('bloomery','bronzeage','块炼炉炼铁','火中取铁','在领地中建起块炼炉底座','game:bloomerybase-*')
 card('iron','bloomery','铁砧锻造','打铁还需自身硬','安放铁砧或陨铁砧','game:anvil-iron* game:anvil-meteoriciron*')
 card('wind','iron','风力驱动','借东风','架起风车转子','game:windmillrotor-*')
-card('waterwheel','iron','水力驱动','水磨功夫','建起水车轮','game:waterwheel-* cottageindustry:largewaterwheel-*','tandemwaterwheelfix')
+card('waterwheel','iron','水力驱动','水磨功夫','建起水车轮','game:waterwheel-* cottageindustry:largewaterwheel-*','tandemwaterwheelfix cottageindustry')
 card('axle','wind','轴传动','传动有方','铺设木传动轴','game:woodenaxle-*')
 card('gear','axle','齿轮传动','齿齿相扣','建造大型齿轮','game:largegear3')
 card('helve','gear','机械锻锤','锤子自己动了','建起杵锤底座','game:helvehammerbase-*')
 card('pulverizer','helve','机械粉碎','磨成粉再说','建造粉碎机框架','game:pulverizerframe-*','em')
 card('sawhorse','iron','锯架加工','木头有了着落','安放沉浸木工锯架','immersivewoodworking:sawhorse','immersivewoodworking')
-card('split','sawhorse','木料劈分','劈开一条新路','安放劈木墩或伐木工台','loggingmod:splittinglog* loggingmod:buckingstation*','loggingmod')
+card('split','workspace','木料劈分','劈开一条新路','安放劈木墩或伐木工台',
+     'loggingmod:splittinglog* loggingmod:debarkedsplittinglog* loggingmod:boundsplittinglog* loggingmod:advancedsplittinglog* loggingmod:buckingstation* immersivewoodworking:choppingblock*',
+     'loggingmod immersivewoodworking')
 card('quarry','iron','楔裂采石','开山有术','在领地中布设楔与羽','stonequarry:plugandfeather-*','stonequarryrepckfipil')
 card('mechanicalage','pulverizer','机械工坊','机械之心','架设传动轴、大齿轮、杵锤底座和粉碎机框架',['axle','gear','helve','pulverizer'],event='all')
 chapter('炉火照长夜','钢铁、加工与规模化生产','block/cokeovendoor-close',0.42)
@@ -142,14 +148,16 @@ card('loom','spinning','飞梭织布','经纬之间','安置飞梭织机','spinn
 card('gunsmith','steel','枪匠工作台','火药时代的工位','建造枪匠工作台','gunsofhistory:gunsmithbench*','gunsofhistory')
 card('industryage','steel','规模化生产','百工兴作','做好炼钢准备，架设锯木机机架和大石磨',['steel','sawmill','millstones'],event='all')
 chapter('人间烟火','饮水、草药、舒适与公共卫生','effect/water-fill2',0.62)
-card('well','foothold','水井汲水','吃水不忘挖井人','建造井口或汲水滑轮','vsslssmod:wellhead watersheds:wellpulley*','vsslssmod watersheds')
+card('well','wellwall','水井汲水','吃水不忘挖井人','建造井口或汲水滑轮','vsslssmod:wellhead watersheds:wellpulley*','vsslssmod watersheds')
 card('pump','well','手压水泵','一压一口甘泉','建造手压水泵底座','vsslssmod:pumpbase','vsslssmod')
-card('filter','pump','饮水净化','清清白白一杯水','安置过滤锅或水处理设施','vsslssmod:filterpot vsslssmod:watertreatment','vsslssmod')
+card('filter','well','饮水净化','清清白白一杯水','安置过滤锅或水处理设施','vsslssmod:filterpot vsslssmod:watertreatment','vsslssmod')
+card('hydration','filter','饮水与体温','等一等再喝','检查水质和温度，确认饮水已被吸收',[],'vsslssmod',event='read',
+     tip='看准交互提示。空手对已摆放的水桶按 Shift + 右键会清洗身体。')
 card('latrine','well','厕所建造','文明从这里开始','建造厕所','vsslssmod:latrine','vsslssmod')
 card('bath','filter','沐浴设施','把风尘洗一洗','建造木浴桶或铜浴缸','vsslssmod:bathtub vsslssmod:copperbathtub','vsslssmod')
 card('ashsoap','bath','火灰制皂','灶灰也有用','用火堆灰烬制碱液，再用木桶制皂',[],'vsslssmod betterbonfires',event='read',tip='看清桶内产物再密封。制皂是操作指南，不计入公共卫生的建设条件。')
 card('chimney','fire','烟囱排烟','让烟往高处走','建造生活模拟烟囱','vsslssmod:chimney vsslssmod:chimney-*','realsmoke realsmokeqppatch vsslssmod')
-card('tea','oven','陶壶煮茶','先喝口茶再说','安置陶茶壶','herbalinfusions:clayteapot','herbalinfusions slowtox yangcoifix',ground=True)
+card('tea','claypot','陶壶煮茶','先喝口茶再说','安置陶茶壶','herbalinfusions:clayteapot','herbalinfusions slowtox yangcoifix betterbonfires',ground=True)
 card('dryherbs','tea','草药晾晒','留住一缕草木香','建造草药晾架','herbalinfusions:dryingframe-* herbalinfusions:dryingframewall-*','herbalinfusions')
 card('mortar','dryherbs','药臼研磨','草木有方','安置药臼','herbalmedicinals:mortar','herbalmedicinals',ground=True)
 card('apothecary','mortar','药剂调制','药师的小天地','建造药剂工作台','herbalmedicinals:apothecarybench-*','herbalmedicinals progressivebleeding downed carried tranqarrows')
@@ -228,6 +236,8 @@ card('transmission','angle','传动箱','动力有了去处','安装传动箱','
 card('clutch','transmission','离合控制','合时转，离时停','安装离合器','game:clutch-*')
 card('brake','transmission','机械制动','该停就停','安装制动器','game:brake-*')
 card('toggle','clutch','曲柄传动','一推一拉','安装木制传动连杆','game:woodentoggle-*')
+card('pushbeam','axle','人力推杆','今天轮到我推磨','在传动轴上装好人力推杆','cottageindustry:pushbeam cottageindustry:pushbeamshaft-*','cottageindustry',
+     tip='装到轴上后走近立柱即可。只做出手中的推杆还需安装。')
 card('hopper','angle','漏斗进料','一口吞下','安装漏斗','game:hopper')
 card('chute','hopper','滑槽输送','顺势而下','铺设输送滑槽','game:chute-*')
 card('spout','chute','磨坊出料','面粉落袋','安装磨坊出料口','cottageindustry:mealspout-*','cottageindustry')
@@ -255,12 +265,12 @@ card('foundry','blastair','铸造车间','风助火势','备齐炭窑、金属�
 
 chapter('林深石远','伐木、木料堆存与矿石开采','block/chop1',0.44)
 card('chopblock','split','劈柴墩','落斧有处','安置沉浸木工劈柴墩','immersivewoodworking:choppingblock*','immersivewoodworking')
-card('boundlog','chopblock','加固劈木墩','扎牢再劈','放置捆扎或高级劈木墩','loggingmod:boundsplittinglog* loggingmod:advancedsplittinglog*','loggingmod')
+card('boundlog','split','加固劈木墩','扎牢再劈','放置捆扎或高级劈木墩','loggingmod:boundsplittinglog* loggingmod:advancedsplittinglog*','loggingmod')
 card('logsaw','boundlog','伐木锯台','顺着纹理锯','放置伐木扩展的标准或高级锯架','loggingmod:sawhorsestandard* loggingmod:sawhorseadvanced*','loggingmod')
 card('trunks','logsaw','原木堆场','圆木别乱滚','建造原木储架或吊架','loggingmod:trunkstorage-* loggingmod:trunksling-*','loggingmod')
 card('sticks','trunks','枝条收纳','积枝成捆','放置树枝储架','loggingmod:stickstorage','loggingmod')
 card('resin','logsaw','树脂收集','林中的琥珀','安放树脂架','loggingmod:resinrack-*','loggingmod')
-card('tar','resin','木焦油收集','松香留在罐中','放置带孔陶罐或焦油罐','immersivewoodworking:perforatedpot* immersivewoodworking:tarpot*','immersivewoodworking',ground=True)
+card('tar','resin','木焦油收集','松香留在罐中','放置烧好的带孔陶罐或焦油罐','immersivewoodworking:perforatedpot-*-fired immersivewoodworking:tarpot','immersivewoodworking',ground=True)
 card('slab','trunks','半木铺板','一木两用','铺设半圆木板','immersivewoodworking:halflogslab*','immersivewoodworking')
 card('rubble','stone','碎石收集','碎石也有用','安置碎石储仓','stonequarry:rubblestorage*','stonequarryrepckfipil')
 card('cutrock','rubble','整石存放','留一块好石料','放置采石场石板','stonequarry:stoneslab-*','stonequarryrepckfipil vsscpmod')
@@ -310,7 +320,8 @@ chapter('灶边食事','烤炉、制粉、果汁与盐池配套','block/quern',0
 card('cooktop','stoneoven','炉台烹煮','炖上一锅','安装石炉烹饪台面','stonebakeoven:ovencookingtop*','stonebakeoven')
 card('baketop','cooktop','炉台烘焙','面包出炉','安装石炉烘焙台面','stonebakeoven:ovenbakingtop*','stonebakeoven')
 card('grill','cooktop','石炉烧烤','滋滋作响','安装石炉烤架','stonebakeoven:ovengrill*','stonebakeoven')
-card('pie','baketop','馅饼上桌','切开才知馅','在领地摆放一份馅饼','game:pie-*',ground=True)
+card('pie','baketop','馅饼上桌','切开才知馅','在领地内摆放一份进过烤炉的馅饼','game:pie-partbaked game:pie-perfect game:pie-charred',ground=True,
+     tip='半熟、烤好和烤焦的馅饼均可记录。分餐前先检查熟度。')
 card('sieve','quern','细筛过粉','留下细腻','架设亚麻筛','game:sieve-*')
 card('meal','sieve','磨盘装配','石上碾谷','安放乡村工业磨盘','cottageindustry:millstones-*','cottageindustry')
 card('press','cooktop','水果压榨','一滴也不浪费','搭建水果压榨机','game:fruitpress-*')
@@ -379,13 +390,21 @@ chapter('窑火流彩','砖窑、瓷器、彩玻璃与拼花地面','block/glass
 card('kilndoor','kiln','窑门封火','留住窑温','安装窑门','game:doorkiln-*')
 card('kilngrate','kilndoor','耐火炉箅','热气向上','砌入耐火砖炉箅','game:refractorybrickgrating*')
 card('brickflue','kilngrate','砖砌烟道','一缕炊烟','建造黏土砖烟囱','game:claybrickchimney-*')
-card('bowl','kilndoor','陶碗上桌','盛一碗热汤','摆放烧制的陶碗','game:bowl-*-fired*',ground=True)
-card('porcelain','bowl','瓷釉餐具','一抹光泽','摆放瓷碗、釉碗或釉面杯','bricklayers:porcelainbowl* bricklayers:glazedbowl* bricklayers:glazedmug*','bricklayers',ground=True)
-card('porcelainlamp','porcelain','瓷灯映夜','碗中一豆光','安置瓷制油灯','bricklayers:porcelainoillamp*','bricklayers',ground=True)
-card('colourpot','porcelain','彩釉花器','花与釉相衬','放置上釉花盆或种植盆','bricklayers:glazedflowerpot* bricklayers:glazedplanter* glazedpots:flowerpot* glazedpots:clayplanter*','bricklayers glazedpots',ground=True)
-card('colourvat','porcelain','彩陶储液','各色各一缸','放置彩色储物缸、缸底或小液缸','bricklayers:storagevesselcolored* bricklayers:vesselcoloredbase* bricklayers:vatliquidsmall*','bricklayers',ground=True)
+card('bowl','kiln','陶碗上桌','盛一碗热汤','摆放烧制的陶碗','game:bowl-*-fired*',ground=True)
+card('porcelain','bowl','瓷釉餐具','一抹光泽','摆放烧好的瓷碗、釉碗或釉面杯',
+     'bricklayers:porcelainbowl-burnt-* bricklayers:porcelainbowl-meal-* bricklayers:glazedbowl-burnt-* bricklayers:glazedbowl-meal-* bricklayers:glazedmug-burnt-*',
+     'bricklayers',ground=True)
+card('porcelainlamp','porcelain','瓷灯映夜','碗中一豆光','安置烧好的瓷制油灯','bricklayers:porcelainoillamp-* bricklayers:porcelainoillampempty-genie-fired-*','bricklayers',ground=True)
+card('glazestamp','porcelain','纹样上蜡','留一枚方格印','摆出上蜡或着色的纹样模具','bricklayers:pattern-waxed-* bricklayers:pattern-colored-*','bricklayers',ground=True)
+card('patternware','glazestamp','印花复烧','再进一次窑','在地上摆出待复烧的格纹杯、格纹或条纹花盆、种植盆',
+     'bricklayers:glazedmug-raw-*-checker bricklayers:glazedflowerpot-raw-*-checker bricklayers:glazedflowerpot-raw-*-lines '
+     'bricklayers:glazedplanter-raw-*-checker bricklayers:glazedplanter-raw-*-lines','bricklayers',ground=True,
+     tip='先摆出带纹样的生坯，再送去烧制。复烧后的杯子和花盆分别计入瓷釉餐具和彩釉花器。')
+card('colourpot','porcelain','彩釉花器','花与釉相衬','放置烧好的上釉花盆或种植盆','bricklayers:glazedflowerpot-burnt-* bricklayers:glazedplanter-burnt-* glazedpots:flowerpot* glazedpots:clayplanter*','bricklayers glazedpots',ground=True)
+card('colourvat','porcelain','彩陶储液','各色各一缸','放置烧好的彩色储物缸、缸底或小液缸','bricklayers:storagevesselcolored-burnt-* bricklayers:vesselcoloredbase-burnt-* bricklayers:vatliquidsmall*','bricklayers',ground=True)
 card('tilework','kilndoor','陶砖铺地','脚下有花纹','铺设陶地砖或陶砖半砖','game:tile-* game:tileslab-* bricklayers:claytile*','bricklayers')
-card('pattern','tilework','纹样铺装','一方一景','铺设装饰纹样、釉砖或菱形石砖','bricklayers:pattern* bricklayers:glazedtile-* game:diamond-*','bricklayers')
+card('pattern','tilework','纹样铺装','一方一景','铺设整块釉面地砖或菱形石砖','bricklayers:glazedtiles-* bricklayers:glazedtile-* game:diamond-*','bricklayers',
+     tip='用完整地砖铺地。贴在其他方块表面的薄釉片只作装饰，走近时检测到的是下方的方块。')
 card('stonefloor','pattern','石砖地坪','石纹相接','铺设石地砖或小块石砖','bricklayers:stonetile* bricklayers:smallstonebrick*','bricklayers')
 card('glasswork','kilndoor','玻璃采光','满室通明','安装玻璃块、玻璃板或玻璃半砖','game:glass-* game:glasspane-* game:glassslab-*')
 card('stained','glasswork','彩色玻璃','彩光落在地上','安装彩色玻璃或半砖','bricklayers:glasscolored* bricklayers:glassslabcolored*','bricklayers')
@@ -422,9 +441,11 @@ card('carvedsign','carvedgarden','雕纹标牌','一凿一字','立起雕刻标�
 card('carver','carvedroom','雕工之家','处处见手艺','完成雕纹锻炉、容器、桌床和庭院','carvedforge carvedbarrel carvedroom carvedgarden',event='all')
 
 chapter('灯暖家常','取水、照明、家具与窗饰','block/door',0.45)
-card('wellwall','well','井壁砌筑','一圈一圈向下','砌筑水井井壁','vsslssmod:wellwall','vsslssmod')
+card('wellwall','bucket','井壁砌筑','一圈一圈向下','砌筑水井井壁','vsslssmod:wellwall','vsslssmod')
 card('drain','wellwall','导流接水','一滴也别漏','安置导流锅','vsslssmod:drainpot','vsslssmod')
-card('lamp','torch','油灯照明','火光落进碗里','放置油灯','game:oillamp-*','oillampsanywhere',ground=True)
+card('lamp','torch','油灯照明','火光落进碗里','放置油灯',
+     ['game:oillamp-genie-*-fired', *[f'game:oillamp-*-{side}' for side in ('up','down','north','east','south','west')]],
+     'oillampsanywhere',ground=True)
 card('holder','lamp','火把托架','墙上留一束光','安装火把托架','game:torchholder-*')
 card('candle','lamp','脂烛照明','一点烛火','摆放油脂蜡烛','candela:tallowcandle*','candela',ground=True)
 card('table','lamp','桌椅摆设','围桌而坐','摆放桌、椅、茶几或矮凳','game:table-* game:chair-* kevinsfurniture:coffeetable* kevinsfurniture:primitivestool*','kevinsfurniture')
@@ -504,15 +525,19 @@ card('resonator','theremin','共鸣留声','岁月有声','安置共鸣器','gam
 card('hall','bells','演奏大厅','等候第一声','备齐大型乐器、弦乐、鼓乐、管钟与琴凳','piano strings drums bells bench',event='all')
 
 chapter('远行拾遗','野外补给、航海与古代装置','block/teleporter',0.27)
-card('bucket','well','木桶汲水','把水带回营地','放置木水桶','game:woodbucket',ground=True)
+card('bucket','foothold','木桶汲水','把水带回营地','放置木水桶','game:woodbucket',ground=True)
 card('pan','bucket','淘洗砂砾','盘底有惊喜','摆放木制淘洗盘','game:pan-wooden',ground=True)
 card('iceharvest','bucket','冰块储备','把寒冬带回家','在领地亲手放置湖冰、冰川冰或压实冰','game:ice-* game:glacierice game:lakeice game:packedglacierice','icecycle',event='place')
 card('soilwork','bucket','肥土改良','沃土留给下一季','亲手铺设高肥力土壤','game:soil-high-*',event='place')
 card('packed','soilwork','干土路基','晴天铺路','亲手铺设干燥夯土','game:drypackeddirt',event='place')
 card('metalstock','pan','金属储备','把锭堆成块','放置金属块','game:metalblock-*')
 card('figurehead','packed','船首雕像','航程的守护者','摆放原版船首像','game:figurehead-*','shipwright',ground=True)
-card('flare','figurehead','烟花布设','夜空的标记','放置烟花装置','primitivesurvival:firework*','primitivesurvival')
-card('relic','flare','异域烛台','黑夜里的奇物','放置亡者之手烛台','primitivesurvival:handofthedead-*','primitivesurvival')
+card('flare','figurehead','烟花布设','夜空的标记','布设原始生存烟花或花火之夜中的地面烟花、火箭或已装填礼花筒',
+     'primitivesurvival:firework-* vintagefireworks:rocket-* vintagefireworks:fountain-neu vintagefireworks:spinner '
+     'vintagefireworks:wheel-*-neu vintagefireworks:chain vintagefireworks:salute vintagefireworks:battery-*-neu '
+     'vintagefireworks:romancandle-neu vintagefireworks:mortar-*-geladen vintagefireworks:groundshell-*',
+     'primitivesurvival vintagefireworks',tip='摆好成品即可。空筒、燃尽的烟花、引信和点火器都不计入。')
+card('relic','figurehead','异域烛台','黑夜里的奇物','放置亡者之手烛台','primitivesurvival:handofthedead-*','primitivesurvival')
 card('rickety','metalstock','简易传送器','摇摇晃晃也能走','安放简易传送器','game:tobtlocator-*')
 card('returnbase','rickety','归途装置','总有一条路回家','安放基地返回传送器','game:basereturnteleporter')
 card('terminus','returnbase','终点传送器','寻回足迹','安放终点传送器','game:corpsereturnteleporter-*')
@@ -539,6 +564,53 @@ card('doublepad','bedroll','双人床垫','两张拼成一张','在地上单独�
 card('doubleframe','bedframe','双人床架','并肩看星星','放下任一款双人床架','modularbeds:doublebed-* modularbeds:doubleslattedbed-* modularbeds:doublesturdybed-*','modularbeds attributerenderinglibrary')
 card('madebed','bedjoin','添枕加毯','枕边留一盏灯','给模块化床加装枕头或毯子','modularbeds:*bed-*pillow* modularbeds:*bed-*cover*','modularbeds',tip='单人床、双人床都可以。只装床垫或绗缝床褥还需添枕头或毯子。')
 card('bunkhouse','madebed','客舍留宿','给过路人留个铺','备齐铺垫的单人床、双人床架、双人床垫，并添枕或毯','bedjoin doubleframe doublepad madebed',event='all')
+
+chapter('仰望星河','天象盘、观测日志与陨石坑里的线索','effect/deepbell',0.26)
+card('skydisc','kiln','墙上的天象盘','留住一轮落日','把天象盘挂在墙面上','astraterra:sky-disc-wall-*','astraterra',
+     tip='领地记录挂在墙上的天象盘。平放的盘和盘缘刻痕由玩家自己保管。')
+card('sextant','skydisc','六分仪测角','把月亮移到海面','把天体的高度角和方位角记进书里',[],'astraterra',event='read',
+     tip='在不同夜晚用同一本书复测，输入 .stars sightings 比较记录。')
+card('starchart','skydisc','手绘星座','给星星连上线','用手持望远镜在书中画出一个星座',[],'astraterra',event='read',
+     tip='用专门的空白书。画下第一个星座后，这本书会锁定普通文字编辑。')
+card('astrolabe','starchart','星盘推算','明晚还在这里吗','刻制当地盘片并查找星座的观测时刻',[],'astraterra',event='read',
+     tip='远行后留意纬度偏差提示。重刻前，星盘仍按原地点推算。')
+card('skytripod','skydisc','望远镜三脚架','把目光留在原处','在坚实地面安放望远镜三脚架','astraterra:telescopetripod','astraterra',
+     tip='摆好空架即可记录。装上手持镜后，同伴也能沿着你的视线观测。')
+card('deepsky','skytripod','深空望远镜','光斑里藏着星云','安放一台深空望远镜','astraterra:deepskytelescope','astraterra',
+     tip='深空望远镜自带镜架。三脚架上安装精密望远镜仍是普通架设。')
+card('clockdrive','deepsky','发条追星','星移，镜随','给深空望远镜装上发条跟踪器并开启跟踪',[],'astraterra',event='read',
+     tip='初装时跟踪关闭。进入目镜后按鼠标中键切换。')
+card('observatory','deepsky','村落观星台','这一夜轮到谁值守','挂好天象盘，安放望远镜三脚架和深空望远镜','skydisc skytripod deepsky',event='all')
+card('starshower','skydisc','流星与彗星','相约下一次回归','找出流星雨的辐射点，查询彗星的回归时间',[],'astraterra cataclysm',event='read',
+     tip='流星雨的亮迹在高空消散。寻找陨石坑时留意碎裂火球、扬尘和水花。')
+card('impactsite','starshower','沿迹寻陨','一颗火球，几处落点','沿火球飞行方向寻找撞击坑和陨石碎片',[],'cataclysm',event='read',
+     tip='撞击会避开受保护的领地。野外调查和拾取标本都不要求领地建造权。')
+card('meteorite','impactsite','陨石分拣','同一片天，不同的石头','按成分和尺寸分批，选择炼陨铁或提取镍',[],'cataclysm',event='read',
+     tip='同一炉使用同种、同尺寸的碎片。先看物品说明，再决定攒够一炉还是送去粉碎。')
+card('waterspout','weather','漏斗云与水龙卷','看云底，也看水面','辨认龙卷风预警，为村民和船只选择避风处',[],'cataclysm',event='read',
+     tip='龙卷风与水龙卷默认由管理员触发。服务器可另开自然生成。')
+
+chapter('花火之夜','从烟花工作台到自编一场村镇烟花秀','effect/fuse',0.32)
+card('fireworkbench','workspace','烟花工作台','先看一眼夜空里的颜色','放置烟花工作台','vintagefireworks:fireworkscreator-*','vintagefireworks')
+card('skyrocket','fireworkbench','火箭升空','第一束光','在地面布设任一尺寸的火箭烟花','vintagefireworks:rocket-*','vintagefireworks',
+     tip='在领地内摆好火箭，确认记入后再点火。工作台里的外壳还要加工。')
+card('fountain','fireworkbench','喷泉与地转花','脚边开出一朵花','摆放未燃的喷泉烟花或地转花','vintagefireworks:fountain-neu vintagefireworks:spinner','vintagefireworks')
+card('firewheel','fountain','风火轮','一圈流光','安装一只未燃的风火轮','vintagefireworks:wheel-*-neu','vintagefireworks')
+card('firechain','fireworkbench','爆竹声声','开场一串响','放置成串鞭炮或震天雷','vintagefireworks:chain vintagefireworks:salute','vintagefireworks',
+     tip='选能摆在地上的成品。手掷爆竹和摔炮属于随身物品。')
+card('firefuse','firechain','引信接力','让火光跑过街角','铺设一段快速、普通或慢速引信','vintagefireworks:fuse-*','vintagefireworks')
+card('igniter','firefuse','压杆式点火器','倒数开始','安装压杆式点火器','vintagefireworks:igniter','vintagefireworks')
+card('battery','skyrocket','连发花火','一发接着一发','布设未燃的组合烟花或地面魔术弹','vintagefireworks:battery-*-neu vintagefireworks:romancandle-neu','vintagefireworks',
+     tip='放置地面型成品。手持魔术弹和燃尽的底座不计入。')
+card('shelltube','skyrocket','礼花筒就位','先核对口径','架设任一口径的礼花筒','vintagefireworks:mortar-*-leer vintagefireworks:mortar-*-geladen','vintagefireworks')
+card('loadshell','shelltube','装填礼花弹','严丝合缝','让领地内的礼花筒处于已装填状态','vintagefireworks:mortar-*-geladen','vintagefireworks',
+     tip='装填后靠近筒身，等任务亮起再点火。空筒和平放的礼花弹不计入。')
+card('motif','loadshell','夜空题字','写给全村的信','在烟花工作台预览文字或自绘图案',[],'vintagefireworks',event='read',
+     tip='先用支持的字母或数字试排。要写汉字，可以在点阵画布上手绘。')
+card('showmachine','igniter','烟花编排机','让夜空合着节拍','安装生存模式的烟花编排机','vintagefireworks:showmachine-survival-*','vintagefireworks',
+     tip='生存型从弹仓取用烟花。创造型不计入此项。')
+card('festival','showmachine','村镇烟花秀','灯灭，抬头','备齐烟花工作台、引信、点火器、装填好的礼花筒和烟花编排机',
+     'fireworkbench firefuse igniter loadshell showmachine',event='all')
 
 dest=ROOT/'books/seraph/questbook.json'
 # Every installed mod has a named connection. Infrastructure stays informational.

@@ -55,7 +55,7 @@ Check(Territory.Outside.LabelFor("en") == "Wilderness · View only" && Territory
 var registry = File.ReadAllLines(Path.Combine(root, "tests/fixtures/registry.txt"))
     .Select(s => s.StartsWith('!') ? (s[1..], "entity") : s.StartsWith('@') ? (s[1..], "item") : (s, "block")).ToArray();
 var targets = new Targets(catalog, registry);
-Check(catalog.Cards.Count == 430 && catalog.Chapters.Length == 30, "catalog size");
+Check(catalog.Cards.Count == 460 && catalog.Chapters.Length == 32 && targets.Active.Count == 442, "catalog size");
 Check(catalog.Chapters.All(c => !string.IsNullOrWhiteSpace(c.Sound) && c.SoundVolume is > 0 and <= 1)
     && catalog.Chapters.Select(c => c.Sound).Distinct().Count() == catalog.Chapters.Length,
     "each stage has a distinct sound and valid volume");
@@ -85,6 +85,31 @@ Check(targets.Observe(bedding, "structure", "modularbeds:bed-haypillowhay-head-n
 var noBonfires = new Targets(catalog, registry.Where(r => !r.Item1.StartsWith("betterbonfires:")));
 Check(noBonfires.Active.Contains("foothold") && !noBonfires.Active.Contains("campkitchen"),
     "the main campsite remains available without bonfires");
+var pottery = new HashSet<string>();
+Check(!targets.Observe(pottery, "ground", "game:claypot-blue-raw") &&
+    !targets.Observe(pottery, "ground", "game:toolmold-blue-raw-axe") &&
+    !targets.Observe(pottery, "ground", "vsmechanicallocks:keymold-rawblue-normal-north") &&
+    targets.Observe(pottery, "ground", "game:claypot-blue-fired") &&
+    targets.Observe(pottery, "ground", "bricklayers:glazedmug-raw-clear-black-checker") &&
+    pottery.SetEquals(["claypot", "patternware"]) &&
+    targets.Observe(pottery, "ground", "bricklayers:glazedmug-burnt-clear-black-checker") && pottery.Contains("porcelain"),
+    "unfired pieces count only for the patterned blank, fired ware counts separately");
+var sky = new HashSet<string>();
+Check(targets.Observe(sky, "structure", "astraterra:sky-disc-wall-north") &&
+    targets.Observe(sky, "structure", "astraterra:telescopetripod") && !sky.Contains("observatory") &&
+    targets.Observe(sky, "structure", "astraterra:deepskytelescope") && sky.Contains("observatory"),
+    "the observatory needs all three instruments");
+var display = new HashSet<string>();
+foreach (string code in new[] { "battery-9-abgebrannt", "fountain-abgebrannt", "wheel-north-abgebrannt",
+    "romancandle-abgebrannt", "showmachine-kreativ-north" })
+    Check(!targets.Observe(display, "structure", "vintagefireworks:" + code), "ignore spent or creative display " + code);
+Check(targets.Observe(display, "structure", "vintagefireworks:mortar-100-leer") && display.SetEquals(["shelltube"]) &&
+    targets.Observe(display, "structure", "vintagefireworks:mortar-100-geladen") && display.IsSupersetOf(["loadshell", "flare"]),
+    "only a loaded mortar earns shell and firework credit");
+foreach (string code in new[] { "fireworkscreator-north", "fuse-normal", "igniter" })
+    targets.Observe(display, "structure", "vintagefireworks:" + code);
+Check(!display.Contains("festival") && targets.Observe(display, "structure", "vintagefireworks:showmachine-survival-north") &&
+    display.Contains("festival"), "survival show machine completes the village display");
 Check(catalog.Cards.Values.All(c => c.Event != "get"), "no inventory conditions");
 var maps = new HashSet<string>();
 Check(!targets.Observe(maps, "structure", "immersivemapsapi:mountedmap-papyrus") &&
@@ -182,7 +207,7 @@ Check(catalog.Cards.Values.Select(c => c.Title).Distinct().Count() == catalog.Ca
 var coverage = JsonSerializer.SerializeToDocument(pack.Coverage);
 Check(coverage.RootElement.EnumerateArray().All(m => m.GetProperty("Note").GetString()!.Length > 8 &&
     m.GetProperty("NoteEn").GetString()!.Length > 8) && book.Notes(catalog.Cards["knap"]).Any(), "bilingual pack notes");
-Check(coverage.RootElement.GetArrayLength() == 155, "155 integration entries");
+Check(coverage.RootElement.GetArrayLength() == 158, "158 integration entries");
 Check(coverage.RootElement.EnumerateArray().All(m => m.GetProperty("Cards").EnumerateArray().All(c => catalog.Cards.ContainsKey(c.GetString()!))), "coverage references exist");
 var indexedMods = coverage.RootElement.EnumerateArray().ToDictionary(
     m => m.GetProperty("ModId").GetString()!,

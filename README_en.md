@@ -15,15 +15,15 @@ Seraph Technology Tree is an in-game quest book that tracks progress across a sh
 | Book | How to enable it | First chapter |
 | --- | --- | --- |
 | [Starter guide](assets/vssttmod/config/starter.json) with 5 authoring lessons and 4 camp tasks | The server creates this book on startup if no book exists | Write your first book |
-| [Original Seraph book](books/seraph/questbook.json) with 30 chapters, 422 progress objectives and 8 reading guides | Install the separate book using the steps below | First Sparks |
+| [Original Seraph book](books/seraph/questbook.json) with 32 chapters, 442 progress objectives and 18 reading guides | Install the separate book using the steps below | First Sparks |
 
 ### Install the original Seraph book
 
 1. Stop the server. If `ModConfig/vssttmod/questbook.json` exists in the server’s data directory, back it up elsewhere. Replacing it overwrites any custom content you published.
 2. Open [books/seraph/questbook.json](books/seraph/questbook.json) on GitHub and choose **Download raw file**. Copy `questbook.json` into the server’s `ModConfig/vssttmod/` directory, creating the directory if needed.
-3. Start the server, join and press **N**. Open **Flint Knapping** under **First Sparks**. You can also check the server log for `[vssttmod] 430 cards`.
+3. Start the server, join and press **N**. Open **Flint Knapping** under **First Sparks**. You can also check the server log for `[vssttmod] 460 cards`.
 
-All 405 original task IDs are unchanged, so territory progress carries over from the world save. The new **Hearth and Home** chapter covers bonfires and modular beds.
+All 430 previous card IDs carry over, preserving territory progress in the world save. **Under the Stars** covers astronomy, meteorite hunting and tornado shelter. **A Night of Fireworks** takes you from crafting the bench to programming a village display.
 
 ## Playing together
 

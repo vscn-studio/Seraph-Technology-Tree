@@ -1,4 +1,5 @@
 algernonsterrainsampler terraprety watersheds|先沿河找平坦高地，标记支流汇入口，井址还要另查地下水。|Scout high level ground and mark tributaries. Check groundwater separately.
+astraterra|按 H 搜「天文学」。挑晴朗的夜晚，离开屋檐，在操控设置中查「仰卧」和「星图」的按键。|Look up astronomy with H. Find clear skies away from roofs and check the Lie Down and Star Plate bindings.
 thetruearchimedesscrew|低端靠水，高端留出水口。启动后先看旋向。|Keep the low end by water and leave the upper outlet clear. Check rotation.
 autosaveindicator|等自动存档提示结束再退出。|Let autosave finish before leaving.
 attributerenderinglibrary|床架的木纹和金属颜色随材料变化，显示组件由整合包自动加载。|Wood grain and metal colours follow the frame materials. The pack loads the rendering library automatically.
@@ -14,6 +15,7 @@ candela oillampsanywhere|空灯拿在主手，快捷栏备适配燃料，对空�
 carried downed progressivebleeding|先报地标和伤情。队友靠近看救援提示，搬运伤员前确认对方同意。|Call out a landmark and injury. Approach for rescue prompts and agree before carrying someone.
 carryon carryonlib cartcarryonpatch storagetweaks|在控制设置中搜 CarryOn，核对拿起、换到背上和快速放下的按键。先拿空箱试装车。|Search controls for CarryOn. Check Pick Up, Swap to Back and Quick Drop. Test loading an empty chest first.
 cartwrightscaravan mountlogoutguard|空车先试坡道与转弯，停稳后下坐骑再离线。|Test slopes and turns unloaded. Stop and dismount before logout.
+cataclysm|按 H 搜 Cataclysm 查看「陨石撞击与流星雨」和龙卷风手册。自然事件受服务器设置影响。|Search for Cataclysm with H for meteor and tornado field guides. Natural events depend on server settings.
 catchlivestock betterentityinteraction|对准已驯化的小动物看抱取提示，先在空栏里试放。|Aim at a small tame animal for carry prompts. Try releasing it in an empty pen.
 chinesecompass|用罗盘核对朝向，记住营地相对地标的方向。|Take a compass bearing from a landmark back to camp.
 immersivemaps|拿已绘好的纸图按 P 打开标记列表，固定营地航点。|Hold a drawn map and press P to pin a waypoint for camp.
@@ -79,6 +81,7 @@ toolsmith toolsmithweapons|主手拿工具头，副手拿柄材。装好后清�
 tranqarrows|麻醉箭对玩家、首领和锈蚀生物无效。先清出围栏内的落脚处。|Tranquilliser arrows have no effect on players, bosses or rust creatures. Clear a landing spot inside the pen first.
 unbindhotkeys|在控制设置检查冲突，解绑后给常用动作补上新键。|Check conflicts in controls and rebind essential actions.
 vintagecanvas vsdirector|先试小画布。经参与者同意后用导演回放设置机位，预览短片再导出。|Test a small canvas. Agree on filming, set replay cameras and preview before export.
+vintagefireworks|按 H 搜「烟花」查外壳与设备配方。原始生存的烟花也能当作工作台的外壳，或接在引信旁。|Search for fireworks with H for casings and equipment. Primitive Survival fireworks can serve as casings at the bench or be lit by a fuse.
 vsinstrumentsreduxexpansionc vsinstrumentsredux|先用短曲测试音量与同步，再试 ABC 或 MIDI。|Check volume and synchronization before trying ABC or MIDI.
 vsroofing|先做相邻两个坡面，检查屋脊和转角拼合。|Test adjoining slopes, ridge and corners.
 vscngroundworks|先在营地出口试铺一段路基，核对工具提示与坡度。|Test a short road base by the gate and check slope and tool prompts.
