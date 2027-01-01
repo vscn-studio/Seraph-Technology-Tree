@@ -324,6 +324,43 @@
           ]
         },
         {
+          "Id": "stamina",
+          "Parent": "bed",
+          "Title": "劳作与歇脚",
+          "Flavor": "留点力气回家",
+          "Goal": "查看耐力恢复，区分坐下休息和躺下入睡",
+          "Tip": "长按工具和持续疾跑都会拖延恢复。按 C 查看耐力、疲劳和睡压。",
+          "Event": "read",
+          "Codes": [],
+          "Mods": [
+            "vsslssmod",
+            "seraphstatushud"
+          ],
+          "TitleEn": "Rest Between Jobs",
+          "FlavorEn": "Save strength for the walk back",
+          "GoalEn": "Check stamina recovery and try a seated rest before sleeping.",
+          "TipEn": "Sprinting and using tools delay recovery. Press C to check stamina, fatigue and sleep pressure.",
+          "Icon": "game:bed-hay-head-north"
+        },
+        {
+          "Id": "practice",
+          "Parent": "stone",
+          "Title": "熟能生巧",
+          "Flavor": "看看今天的收获",
+          "Goal": "比较一次采矿前后的个人特质进度",
+          "Tip": "个人特质随角色积累。领地里的「岩石开采」只记录一次符合条件的开采。",
+          "Event": "read",
+          "Codes": [],
+          "Mods": [
+            "seraphleveling"
+          ],
+          "TitleEn": "Learning by Doing",
+          "FlavorEn": "Check the day’s progress",
+          "GoalEn": "Compare personal mining progress before and after a mining trip.",
+          "TipEn": "Personal traits accumulate per character. A single qualifying block earns territory credit for mining.",
+          "Icon": "game:pickaxe-copper"
+        },
+        {
           "Id": "foothold",
           "Parent": "bed",
           "Title": "定居营地",
@@ -339,7 +376,6 @@
           "Mods": [
             "classesremoved",
             "dead",
-            "seraphleveling",
             "survivalcomplements"
           ],
           "TitleEn": "Base Camp",
@@ -2572,9 +2608,7 @@
           ],
           "Mods": [
             "vsslssmod",
-            "watersheds",
-            "realisticwater",
-            "realisticrapids"
+            "watersheds"
           ],
           "TitleEn": "Wells",
           "FlavorEn": "Remember who dug the well",
@@ -2957,6 +2991,44 @@
           "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress."
         },
         {
+          "Id": "firstaid",
+          "Parent": "apothecary",
+          "Title": "伤口止血",
+          "Flavor": "先稳住伤势",
+          "Goal": "在人体窗确认出血，练习按压和包扎",
+          "Tip": "按住 P 只在持续按压时减轻最大伤口的出血。包扎后再核对所有伤口。",
+          "Event": "read",
+          "Codes": [],
+          "Mods": [
+            "vsslssmod",
+            "progressivebleeding"
+          ],
+          "TitleEn": "Stopping Bleeding",
+          "FlavorEn": "Steady the wound",
+          "GoalEn": "Find bleeding in the body window and practise pressure and bandaging.",
+          "TipEn": "Holding P slows bleeding from the worst wound while held. Recheck every wound after bandaging.",
+          "Icon": "game:bandage-clean"
+        },
+        {
+          "Id": "rescue",
+          "Parent": "firstaid",
+          "Title": "同伴救援",
+          "Flavor": "报出最近的路标",
+          "Goal": "倒地后报告位置，队友按提示拖离险处并救援",
+          "Tip": "本包倒地时会隐藏地图。出发前先约定沿途集合点。",
+          "Event": "read",
+          "Codes": [],
+          "Mods": [
+            "downed",
+            "carried"
+          ],
+          "TitleEn": "Helping a Downed Companion",
+          "FlavorEn": "Name the nearest landmark",
+          "GoalEn": "Report a fall and follow the prompts to drag a companion to shelter and revive them.",
+          "TipEn": "The map is hidden while downed in this pack. Agree on meeting points before setting out.",
+          "Icon": "game:bandage-alcoholed"
+        },
+        {
           "Id": "distill",
           "Parent": "tea",
           "Title": "蒸馏设备",
@@ -3106,7 +3178,8 @@
           "Mods": [
             "desirepaths",
             "fastpackeddirtpaths",
-            "footprints"
+            "footprints",
+            "vscngroundworks"
           ],
           "TitleEn": "Roads",
           "FlavorEn": "A path made by walking",
@@ -3274,8 +3347,7 @@
             "cartwrightscaravan:cartcarcass*"
           ],
           "Mods": [
-            "cartwrightscaravan",
-            "mountlogoutguard"
+            "cartwrightscaravan"
           ],
           "TitleEn": "Cart Assembly",
           "FlavorEn": "Before the caravan leaves",
@@ -3422,19 +3494,15 @@
           ],
           "Mods": [
             "vsscsmod",
-            "vsscpmod",
-            "vscngroundworks",
             "immersivemapsapi",
             "immersivemaps",
             "autosaveindicator",
             "hudclockpatch",
-            "seraphstatushud",
             "vsimgui",
             "unbindhotkeys",
             "algernonsterrainsampler",
             "jsonpatcheslib",
             "launchergoauth",
-            "serverbridge",
             "vsdirector",
             "simplevoicechat"
           ],
@@ -5210,6 +5278,26 @@
           "Icon": "loggingmod:boundsplittinglog-oak"
         },
         {
+          "Id": "bucking",
+          "Parent": "split",
+          "Title": "架上截木",
+          "Flavor": "把长料架稳",
+          "Goal": "搭好普通或大型截木台",
+          "Tip": "绑绳完工后再走近核对。散放的树干、未绑的框架和锯架各有别的用途。",
+          "Event": "structure",
+          "Codes": [
+            "loggingmod:buckingstation-*"
+          ],
+          "Mods": [
+            "loggingmod"
+          ],
+          "TitleEn": "Bucking Station",
+          "FlavorEn": "Support the whole trunk",
+          "GoalEn": "Build a normal or large bucking station.",
+          "TipEn": "Approach after binding the frame. Loose trunks, unfinished frames and sawhorses serve other purposes.",
+          "Icon": "loggingmod:buckingstation-normal-north"
+        },
+        {
           "Id": "logsaw",
           "Parent": "boundlog",
           "Title": "伐木锯台",
@@ -6151,6 +6239,27 @@
           "FlavorEn": "Wait for footsteps",
           "GoalEn": "Set a snare trap.",
           "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress."
+        },
+        {
+          "Id": "trail",
+          "Parent": "snare",
+          "Title": "循迹寻兽",
+          "Flavor": "泥地会留下线索",
+          "Goal": "沿脚印和血迹判断猎物去向，认清回营路线",
+          "Tip": "玩家也会留下脚印。先在营地边缘走一小圈，认清自己的足迹。",
+          "Event": "read",
+          "Codes": [],
+          "Mods": [
+            "footprints",
+            "bloodtrail",
+            "creaturefootsteps",
+            "vsslssmod"
+          ],
+          "TitleEn": "Following Tracks",
+          "FlavorEn": "Clues in the mud",
+          "GoalEn": "Follow footprints and blood trails while keeping a route back to camp.",
+          "TipEn": "Players leave prints too. Walk a short loop near camp to learn your own tracks.",
+          "Icon": "game:spear-generic-flint"
         },
         {
           "Id": "deadfall",
@@ -7908,7 +8017,8 @@
             "bricklayers:smallstonebrick*"
           ],
           "Mods": [
-            "bricklayers"
+            "bricklayers",
+            "vscngroundworks"
           ],
           "TitleEn": "Stone Flooring",
           "FlavorEn": "Matching veins",
@@ -8223,7 +8333,9 @@
             "game:stonepathslab-*",
             "game:stonepathstairs-*"
           ],
-          "Mods": [],
+          "Mods": [
+            "vscngroundworks"
+          ],
           "TitleEn": "Walkways",
           "FlavorEn": "Dry feet in the marsh",
           "GoalEn": "Lay a boardwalk, stone path slabs or stone path stairs.",
@@ -10236,34 +10348,22 @@
           "Parent": "figurehead",
           "Title": "烟花布设",
           "Flavor": "夜空的标记",
-          "Goal": "布设原始生存烟花或花火之夜中的地面烟花、火箭或已装填礼花筒",
-          "Tip": "摆好成品即可。空筒、燃尽的烟花、引信和点火器都不计入。",
+          "Goal": "在领地内布设一枚原始生存烟花",
+          "Tip": "放好任一款成品后走近确认，点火前就能记入领地进度。",
           "Event": "structure",
           "Codes": [
-            "primitivesurvival:firework-*",
-            "vintagefireworks:rocket-*",
-            "vintagefireworks:fountain-neu",
-            "vintagefireworks:spinner",
-            "vintagefireworks:wheel-*-neu",
-            "vintagefireworks:chain",
-            "vintagefireworks:salute",
-            "vintagefireworks:battery-*-neu",
-            "vintagefireworks:romancandle-neu",
-            "vintagefireworks:mortar-*-geladen",
-            "vintagefireworks:groundshell-*"
+            "primitivesurvival:firework-*"
           ],
           "Mods": [
-            "primitivesurvival",
-            "vintagefireworks"
+            "primitivesurvival"
           ],
           "TitleEn": "Fireworks",
           "FlavorEn": "A mark in the night sky",
-          "GoalEn": "Place a Primitive Survival firework, ground firework, rocket or loaded mortar.",
-          "TipEn": "Display a finished firework. Empty mortars, spent fireworks, fuses and igniters do not count.",
+          "GoalEn": "Set out a Primitive Survival firework in your territory.",
+          "TipEn": "Approach any finished firework for credit before lighting it.",
           "Icon": "primitivesurvival:firework-fountain",
           "Recipes": [
-            "primitivesurvival:firework-*",
-            "vintagefireworks:fireworkscreator-*"
+            "primitivesurvival:firework-*"
           ]
         },
         {
@@ -11334,308 +11434,1010 @@
       "ThemeEn": "Sky discs, observing journals and clues in impact craters"
     },
     {
-      "Name": "花火之夜",
-      "Theme": "从烟花工作台到自编一场村镇烟花秀",
-      "Sound": "effect/fuse",
-      "SoundVolume": 0.32,
+      "Name": "铺路成街",
+      "Theme": "从铲下的泥土到街心的光面地砖",
+      "Sound": "block/gravel",
+      "SoundVolume": 0.45,
       "Cards": [
         {
-          "Id": "fireworkbench",
-          "Parent": "workspace",
-          "Title": "烟花工作台",
-          "Flavor": "先看一眼夜空里的颜色",
-          "Goal": "放置烟花工作台",
-          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
+          "Id": "roadbed",
+          "Parent": "foothold",
+          "Title": "压实路基",
+          "Flavor": "踩稳第一步",
+          "Goal": "在领地内铺出压实泥土",
+          "Tip": "第一遍压实后先走近确认。再压一遍会变成夯土，可用于「夯土筑墙」。",
           "Event": "structure",
           "Codes": [
-            "vintagefireworks:fireworkscreator-*"
+            "game:packeddirt"
           ],
           "Mods": [
-            "vintagefireworks"
+            "vscngroundworks"
           ],
-          "TitleEn": "Fireworks Workbench",
-          "FlavorEn": "A preview of the night sky",
-          "GoalEn": "Place a fireworks workbench.",
-          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
-          "Icon": "vintagefireworks:fireworkscreator-north"
+          "TitleEn": "Packing the Roadbed",
+          "FlavorEn": "A firm first step",
+          "GoalEn": "Lay packed dirt in your territory.",
+          "TipEn": "Approach after the first pass. A second pass makes rammed earth for Earth Walls.",
+          "Icon": "game:packeddirt"
         },
         {
-          "Id": "skyrocket",
-          "Parent": "fireworkbench",
-          "Title": "火箭升空",
-          "Flavor": "第一束光",
-          "Goal": "在地面布设任一尺寸的火箭烟花",
-          "Tip": "在领地内摆好火箭，确认记入后再点火。工作台里的外壳还要加工。",
-          "Event": "structure",
-          "Codes": [
-            "vintagefireworks:rocket-*"
-          ],
-          "Mods": [
-            "vintagefireworks"
-          ],
-          "TitleEn": "Sky Rockets",
-          "FlavorEn": "A first streak of light",
-          "GoalEn": "Set a rocket of any size on the ground.",
-          "TipEn": "Wait for credit in your territory before lighting the rocket. A casing still needs work at the bench.",
-          "Icon": "vintagefireworks:rocket-klein",
-          "Recipes": [
-            "vintagefireworks:casing-rakete-*"
-          ]
-        },
-        {
-          "Id": "fountain",
-          "Parent": "fireworkbench",
-          "Title": "喷泉与地转花",
-          "Flavor": "脚边开出一朵花",
-          "Goal": "摆放未燃的喷泉烟花或地转花",
-          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
-          "Event": "structure",
-          "Codes": [
-            "vintagefireworks:fountain-neu",
-            "vintagefireworks:spinner"
-          ],
-          "Mods": [
-            "vintagefireworks"
-          ],
-          "TitleEn": "Fountains and Spinners",
-          "FlavorEn": "Flowers at your feet",
-          "GoalEn": "Set out an unspent fountain or a ground spinner.",
-          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
-          "Icon": "vintagefireworks:fountain-neu",
-          "Recipes": [
-            "vintagefireworks:casing-fontaene",
-            "vintagefireworks:casing-bodenwirbel"
-          ]
-        },
-        {
-          "Id": "firewheel",
-          "Parent": "fountain",
-          "Title": "风火轮",
-          "Flavor": "一圈流光",
-          "Goal": "安装一只未燃的风火轮",
-          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
-          "Event": "structure",
-          "Codes": [
-            "vintagefireworks:wheel-*-neu"
-          ],
-          "Mods": [
-            "vintagefireworks"
-          ],
-          "TitleEn": "Fire Wheel",
-          "FlavorEn": "A circle of sparks",
-          "GoalEn": "Mount an unspent fire wheel.",
-          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
-          "Icon": "vintagefireworks:wheel-north-neu",
-          "Recipes": [
-            "vintagefireworks:casing-feuerrad"
-          ]
-        },
-        {
-          "Id": "firechain",
-          "Parent": "fireworkbench",
-          "Title": "爆竹声声",
-          "Flavor": "开场一串响",
-          "Goal": "放置成串鞭炮或震天雷",
-          "Tip": "选能摆在地上的成品。手掷爆竹和摔炮属于随身物品。",
-          "Event": "structure",
-          "Codes": [
-            "vintagefireworks:chain",
-            "vintagefireworks:salute"
-          ],
-          "Mods": [
-            "vintagefireworks"
-          ],
-          "TitleEn": "Firecracker Strings",
-          "FlavorEn": "A rolling opening salute",
-          "GoalEn": "Place a firecracker string or a salute.",
-          "TipEn": "Use a placeable firework. Thrown crackers and snaps are handheld items.",
-          "Icon": "vintagefireworks:chain",
-          "Recipes": [
-            "vintagefireworks:casing-boellerkette",
-            "vintagefireworks:casing-kanonenschlag"
-          ]
-        },
-        {
-          "Id": "firefuse",
-          "Parent": "firechain",
-          "Title": "引信接力",
-          "Flavor": "让火光跑过街角",
-          "Goal": "铺设一段快速、普通或慢速引信",
-          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
-          "Event": "structure",
-          "Codes": [
-            "vintagefireworks:fuse-*"
-          ],
-          "Mods": [
-            "vintagefireworks"
-          ],
-          "TitleEn": "Fuse Lines",
-          "FlavorEn": "A travelling spark",
-          "GoalEn": "Lay a fast, normal or slow fuse.",
-          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
-          "Icon": "vintagefireworks:fuse-normal"
-        },
-        {
-          "Id": "igniter",
-          "Parent": "firefuse",
-          "Title": "压杆式点火器",
-          "Flavor": "倒数开始",
-          "Goal": "安装压杆式点火器",
-          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
-          "Event": "structure",
-          "Codes": [
-            "vintagefireworks:igniter"
-          ],
-          "Mods": [
-            "vintagefireworks"
-          ],
-          "TitleEn": "Plunger Igniter",
-          "FlavorEn": "Start the countdown",
-          "GoalEn": "Install a plunger igniter.",
-          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
-          "Icon": "vintagefireworks:igniter"
-        },
-        {
-          "Id": "battery",
-          "Parent": "skyrocket",
-          "Title": "连发花火",
-          "Flavor": "一发接着一发",
-          "Goal": "布设未燃的组合烟花或地面魔术弹",
-          "Tip": "放置地面型成品。手持魔术弹和燃尽的底座不计入。",
-          "Event": "structure",
-          "Codes": [
-            "vintagefireworks:battery-*-neu",
-            "vintagefireworks:romancandle-neu"
-          ],
-          "Mods": [
-            "vintagefireworks"
-          ],
-          "TitleEn": "Firework Batteries",
-          "FlavorEn": "Burst after burst",
-          "GoalEn": "Set out a fresh battery or a ground-based Roman candle.",
-          "TipEn": "Use ground models. Handheld candles and spent bases do not count.",
-          "Icon": "vintagefireworks:battery-9-neu",
-          "Recipes": [
-            "vintagefireworks:casing-batterie-*",
-            "vintagefireworks:casing-roemischelicht"
-          ]
-        },
-        {
-          "Id": "shelltube",
-          "Parent": "skyrocket",
-          "Title": "礼花筒就位",
-          "Flavor": "先核对口径",
-          "Goal": "架设任一口径的礼花筒",
-          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
-          "Event": "structure",
-          "Codes": [
-            "vintagefireworks:mortar-*-leer",
-            "vintagefireworks:mortar-*-geladen"
-          ],
-          "Mods": [
-            "vintagefireworks"
-          ],
-          "TitleEn": "Shell Mortars",
-          "FlavorEn": "Check the calibre",
-          "GoalEn": "Set up a shell mortar of any calibre.",
-          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
-          "Icon": "vintagefireworks:mortar-75-leer",
-          "Recipes": [
-            "vintagefireworks:mortar-*-leer"
-          ]
-        },
-        {
-          "Id": "loadshell",
-          "Parent": "shelltube",
-          "Title": "装填礼花弹",
-          "Flavor": "严丝合缝",
-          "Goal": "让领地内的礼花筒处于已装填状态",
-          "Tip": "装填后靠近筒身，等任务亮起再点火。空筒和平放的礼花弹不计入。",
-          "Event": "structure",
-          "Codes": [
-            "vintagefireworks:mortar-*-geladen"
-          ],
-          "Mods": [
-            "vintagefireworks"
-          ],
-          "TitleEn": "Loading the Mortar",
-          "FlavorEn": "A matching pair",
-          "GoalEn": "Leave a loaded shell mortar in the territory.",
-          "TipEn": "Stay near the loaded tube until it registers. Empty tubes and shells lying on the ground do not count.",
-          "Icon": "vintagefireworks:mortar-75-geladen",
-          "Recipes": [
-            "vintagefireworks:casing-kugelbombe-*",
-            "vintagefireworks:casing-zylinderbombe-*"
-          ]
-        },
-        {
-          "Id": "motif",
-          "Parent": "loadshell",
-          "Title": "夜空题字",
-          "Flavor": "写给全村的信",
-          "Goal": "在烟花工作台预览文字或自绘图案",
-          "Tip": "先用支持的字母或数字试排。要写汉字，可以在点阵画布上手绘。",
+          "Id": "loosen",
+          "Parent": "roadbed",
+          "Title": "旧路还田",
+          "Flavor": "把路让给麦穗",
+          "Goal": "用锄头分层松土，再切回耕地模式",
+          "Tip": "低肥力泥土也会自然生成。复垦可接着做「开垦耕地」。",
           "Event": "read",
           "Codes": [],
           "Mods": [
-            "vintagefireworks"
+            "vscngroundworks"
           ],
-          "TitleEn": "Writing in the Sky",
-          "FlavorEn": "A message for the village",
-          "GoalEn": "Preview text or a custom motif at the fireworks bench.",
-          "TipEn": "Try letters and digits first. Draw other characters by hand on the pixel canvas.",
-          "Icon": "vintagefireworks:shell-100"
+          "TitleEn": "Reclaiming a Field",
+          "FlavorEn": "Make room for grain",
+          "GoalEn": "Loosen the roadbed in stages, then switch the hoe back to tilling.",
+          "TipEn": "Low fertility soil occurs naturally. Continue with Tillage to farm the site.",
+          "Icon": "game:hoe-flint"
         },
         {
-          "Id": "showmachine",
-          "Parent": "igniter",
-          "Title": "烟花编排机",
-          "Flavor": "让夜空合着节拍",
-          "Goal": "安装生存模式的烟花编排机",
-          "Tip": "生存型从弹仓取用烟花。创造型不计入此项。",
+          "Id": "stonepath",
+          "Parent": "roadbed",
+          "Title": "散石铺路",
+          "Flavor": "一石一脚印",
+          "Goal": "铺一格完整的石子小径",
+          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
           "Event": "structure",
           "Codes": [
-            "vintagefireworks:showmachine-survival-*"
+            "game:stonepath-*"
           ],
           "Mods": [
-            "vintagefireworks"
+            "vscngroundworks"
           ],
-          "TitleEn": "Firework Show Machine",
-          "FlavorEn": "A sky that keeps time",
-          "GoalEn": "Install a survival show machine.",
-          "TipEn": "The survival machine draws from its magazine. The creative model does not count.",
-          "Icon": "vintagefireworks:showmachine-survival-north"
+          "TitleEn": "Loose Stone Paths",
+          "FlavorEn": "One stone per step",
+          "GoalEn": "Lay a full stone path block.",
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "game:stonepath-free"
         },
         {
-          "Id": "festival",
-          "Parent": "showmachine",
-          "Title": "村镇烟花秀",
-          "Flavor": "灯灭，抬头",
-          "Goal": "备齐烟花工作台、引信、点火器、装填好的礼花筒和烟花编排机",
+          "Id": "pathslab",
+          "Parent": "stonepath",
+          "Title": "半阶缓坡",
+          "Flavor": "抬脚半格",
+          "Goal": "修出石子小径台阶",
+          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
+          "Event": "structure",
+          "Codes": [
+            "game:stonepathslab-*"
+          ],
+          "Mods": [
+            "vscngroundworks"
+          ],
+          "TitleEn": "A Half-Step Slope",
+          "FlavorEn": "Half a block at a time",
+          "GoalEn": "Shape a stone path slab.",
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "game:stonepathslab-free"
+        },
+        {
+          "Id": "pathstairs",
+          "Parent": "stonepath",
+          "Title": "石径登高",
+          "Flavor": "顺坡而上",
+          "Goal": "修出石子小径楼梯",
+          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
+          "Event": "structure",
+          "Codes": [
+            "game:stonepathstairs-*"
+          ],
+          "Mods": [
+            "vscngroundworks"
+          ],
+          "TitleEn": "Stone Path Stairs",
+          "FlavorEn": "Climb the hillside",
+          "GoalEn": "Shape a stone path stair.",
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "game:stonepathstairs-up-north-free"
+        },
+        {
+          "Id": "woodpath",
+          "Parent": "roadbed",
+          "Title": "锯板铺木路",
+          "Flavor": "沿岸听脚步",
+          "Goal": "铺一格任意木种的木路",
+          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
+          "Event": "structure",
+          "Codes": [
+            "game:woodenpath-*"
+          ],
+          "Mods": [
+            "vscngroundworks"
+          ],
+          "TitleEn": "Sawing a Boardwalk",
+          "FlavorEn": "Footsteps along the bank",
+          "GoalEn": "Lay a wooden path of any wood species.",
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "game:woodenpath-acacia-ns"
+        },
+        {
+          "Id": "rockfinish",
+          "Parent": "roadbed",
+          "Title": "原石磨光",
+          "Flavor": "留下石头的纹理",
+          "Goal": "把一整块磨光石用在工地上",
+          "Tip": "整块磨光石计入进度。加工半砖前先走近确认。",
+          "Event": "structure",
+          "Codes": [
+            "game:rockpolished-*"
+          ],
+          "Mods": [
+            "vscngroundworks"
+          ],
+          "TitleEn": "Polishing Rock in Place",
+          "FlavorEn": "Keep the grain",
+          "GoalEn": "Use a full polished rock block on site.",
+          "TipEn": "Approach the full block for credit before cutting it into slabs.",
+          "Icon": "game:rockpolished-andesite"
+        },
+        {
+          "Id": "laytiles",
+          "Parent": "rockfinish",
+          "Title": "满铺石地砖",
+          "Flavor": "六片拼一格",
+          "Goal": "铺设整块暗面或光面石地砖",
+          "Tip": "只认占满一格的石地砖。薄贴片也能装饰地面，可用于「石砖地坪」。",
+          "Event": "structure",
+          "Codes": [
+            "bricklayers:stonetiles-dull-*",
+            "bricklayers:stonetiles-polished-*"
+          ],
+          "Mods": [
+            "vscngroundworks",
+            "bricklayers"
+          ],
+          "TitleEn": "Full Stone Tiles",
+          "FlavorEn": "Six pieces to a square",
+          "GoalEn": "Lay a full dull or polished stone tile block.",
+          "TipEn": "Only full blocks count here. Thin tiles still count for Stone Flooring.",
+          "Icon": "bricklayers:stonetiles-dull-granite"
+        },
+        {
+          "Id": "polishtiles",
+          "Parent": "laytiles",
+          "Title": "地砖抛光",
+          "Flavor": "石面映天光",
+          "Goal": "在领地内铺出整块光面石地砖",
+          "Tip": "原位抛光和直接铺光面砖都算。走近成品可同时掌握「满铺石地砖」。",
+          "Event": "structure",
+          "Codes": [
+            "bricklayers:stonetiles-polished-*"
+          ],
+          "Mods": [
+            "vscngroundworks",
+            "bricklayers"
+          ],
+          "TitleEn": "Polishing the Square",
+          "FlavorEn": "A little sky underfoot",
+          "GoalEn": "Finish a full polished stone tile block in your territory.",
+          "TipEn": "Polish in place or lay polished tiles directly. Approach the finished block for both tile objectives.",
+          "Icon": "bricklayers:stonetiles-polished-granite",
+          "Plan": {
+            "Stages": [
+              {
+                "Zh": "先挖一格深的路床",
+                "En": "Dig a one-block recess",
+                "Parts": [
+                  {
+                    "Code": "game:packeddirt",
+                    "X": 0,
+                    "Y": -1,
+                    "Z": 0
+                  },
+                  {
+                    "Code": "game:stonepath-free",
+                    "X": -1,
+                    "Y": 0,
+                    "Z": 0
+                  }
+                ]
+              },
+              {
+                "Zh": "暗面整砖与道路齐平",
+                "En": "Lay a dull tile flush with the path",
+                "Parts": [
+                  {
+                    "Code": "game:packeddirt",
+                    "X": 0,
+                    "Y": -1,
+                    "Z": 0
+                  },
+                  {
+                    "Code": "game:stonepath-free",
+                    "X": -1,
+                    "Y": 0,
+                    "Z": 0
+                  },
+                  {
+                    "Code": "bricklayers:stonetiles-dull-granite",
+                    "X": 0,
+                    "Y": 0,
+                    "Z": 0
+                  }
+                ]
+              },
+              {
+                "Zh": "在原位抛光",
+                "En": "Polish the tile in place",
+                "Parts": [
+                  {
+                    "Code": "game:packeddirt",
+                    "X": 0,
+                    "Y": -1,
+                    "Z": 0
+                  },
+                  {
+                    "Code": "game:stonepath-free",
+                    "X": -1,
+                    "Y": 0,
+                    "Z": 0
+                  },
+                  {
+                    "Code": "bricklayers:stonetiles-polished-granite",
+                    "X": 0,
+                    "Y": 0,
+                    "Z": 0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "Id": "lifttiles",
+          "Parent": "laytiles",
+          "Title": "拆砖复用",
+          "Flavor": "换个地方再铺",
+          "Goal": "用锤子或镐回收整块地砖的六片砖料",
+          "Tip": "拆前先看岩性和光泽。下次铺设另备胶结料。",
+          "Event": "read",
+          "Codes": [],
+          "Mods": [
+            "vscngroundworks",
+            "bricklayers"
+          ],
+          "TitleEn": "Reclaiming Tiles",
+          "FlavorEn": "Pave another day",
+          "GoalEn": "Recover six pieces from a full tile block with a hammer or pick.",
+          "TipEn": "Check the rock and finish before lifting. Bring fresh tile cement to lay the pieces again.",
+          "Icon": "bricklayers:stonerawtile-granite"
+        },
+        {
+          "Id": "streets",
+          "Parent": "polishtiles",
+          "Title": "街巷相通",
+          "Flavor": "从河岸走到广场",
+          "Goal": "铺出石子小径、半阶、楼梯、木路和光面石地砖",
           "Tip": "同一领地须掌握以下全部技术，先后顺序不限。",
           "Event": "all",
           "Codes": [
-            "fireworkbench",
-            "firefuse",
-            "igniter",
-            "loadshell",
-            "showmachine"
+            "stonepath",
+            "pathslab",
+            "pathstairs",
+            "woodpath",
+            "polishtiles"
           ],
           "Mods": [],
-          "TitleEn": "Village Fireworks Display",
-          "FlavorEn": "Lights out, eyes up",
-          "GoalEn": "Set up a fireworks bench, fuse, igniter, loaded mortar and survival show machine.",
+          "TitleEn": "Connected Streets",
+          "FlavorEn": "From riverside to square",
+          "GoalEn": "Lay a full stone path, a path slab, stairs, a wooden path and polished stone tiles.",
           "TipEn": "Learn all the technologies below in one territory, in any order."
         }
       ],
-      "NameEn": "A Night of Fireworks",
-      "ThemeEn": "From a fireworks bench to a timed village display"
+      "NameEn": "From Paths to Streets",
+      "ThemeEn": "Compact soil, lay paths and polish a town square"
+    },
+    {
+      "Name": "木工流水线",
+      "Theme": "截木、去枝、分流与水力试车",
+      "Sound": "block/wood-tool",
+      "SoundVolume": 0.55,
+      "Cards": [
+        {
+          "Id": "crosscut",
+          "Parent": "axle",
+          "Title": "动力截木锯",
+          "Flavor": "先截出一根原木",
+          "Goal": "安放动力截木锯架",
+          "Tip": "本章按机架落地记进度。装配、钉牢与试车请对照机架提示和箱中产物检查。",
+          "Event": "structure",
+          "Codes": [
+            "vsslssmod:timberline-crosscut-*"
+          ],
+          "Mods": [
+            "vsslssmod",
+            "rkncrafting"
+          ],
+          "TitleEn": "Powered Crosscut Saw",
+          "FlavorEn": "One log to start",
+          "GoalEn": "Place a powered crosscut saw frame.",
+          "TipEn": "This chapter records placed frames. Check the machine prompts for assembly and fastening, then check the output chests during testing.",
+          "Icon": "vsslssmod:timberframe-crosscut",
+          "Recipes": [
+            "vsslssmod:timberframe-crosscut",
+            "vsslssmod:timberpart-angle",
+            "vsslssmod:timberpart-griprollers",
+            "vsslssmod:timberpart-crank",
+            "vsslssmod:timberpart-hoist",
+            "vsslssmod:timberpart-sash",
+            "vsslssmod:timberpart-blade"
+          ],
+          "Plan": {
+            "Stages": [
+              {
+                "Zh": "底座中心下方留竖轴",
+                "En": "Axle under the centre",
+                "Parts": [
+                  {
+                    "Code": "game:woodenaxle-ud",
+                    "X": 0,
+                    "Y": -1,
+                    "Z": 0
+                  }
+                ]
+              },
+              {
+                "Zh": "机架箭头向北，宽、长、高各三格",
+                "En": "Face north in a 3 × 3 × 3 space",
+                "Parts": [
+                  {
+                    "Code": "game:woodenaxle-ud",
+                    "X": 0,
+                    "Y": -1,
+                    "Z": 0
+                  },
+                  {
+                    "Code": "vsslssmod:timberframe-crosscut",
+                    "X": 0,
+                    "Y": 0,
+                    "Z": 0
+                  }
+                ]
+              },
+              {
+                "Zh": "装齐钉牢，箱子在机心前两格",
+                "En": "Fasten the saw and set a chest two ahead",
+                "Parts": [
+                  {
+                    "Code": "game:woodenaxle-ud",
+                    "X": 0,
+                    "Y": -1,
+                    "Z": 0
+                  },
+                  {
+                    "Code": "vsslssmod:timberline-crosscut-north",
+                    "X": 0,
+                    "Y": 0,
+                    "Z": 0
+                  },
+                  {
+                    "Code": "game:chest-east",
+                    "X": 0,
+                    "Y": 0,
+                    "Z": -2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "Id": "timberdrive",
+          "Parent": "crosscut",
+          "Title": "机架下的传动",
+          "Flavor": "箭头管木料，轴管动力",
+          "Goal": "从横轴引出竖轴，逐台检查空载转动",
+          "Tip": "每格辊道也需要独立的底部竖轴。收料斗靠重力卸料。",
+          "Event": "read",
+          "Codes": [],
+          "Mods": [
+            "vsslssmod"
+          ],
+          "TitleEn": "Drive Beneath the Floor",
+          "FlavorEn": "Power below, timber above",
+          "GoalEn": "Turn a horizontal drive upwards and check each machine unloaded.",
+          "TipEn": "Each roller section also needs a vertical axle. Collectors empty by gravity.",
+          "Icon": "game:angledgears-nu"
+        },
+        {
+          "Id": "firstlog",
+          "Parent": "timberdrive",
+          "Title": "第一根原木",
+          "Flavor": "听锯弓来回响",
+          "Goal": "给截木锯送一段净枝树干，在前方箱中收取原木",
+          "Tip": "先用一台锯和一个箱子试车。截木锯要吃存有木料的净枝树干。",
+          "Event": "read",
+          "Codes": [],
+          "Mods": [
+            "vsslssmod",
+            "loggingmod"
+          ],
+          "TitleEn": "The First Log",
+          "FlavorEn": "Watch the sash descend",
+          "GoalEn": "Feed a branchless trunk into the saw and collect a log in front.",
+          "TipEn": "Test with one saw and one chest. The saw accepts a branchless trunk with logs still in it.",
+          "Icon": "game:log-placed-oak-ud"
+        },
+        {
+          "Id": "delimber",
+          "Parent": "crosscut",
+          "Title": "动力去枝机",
+          "Flavor": "木棍走侧门",
+          "Goal": "在截木锯上游安放去枝机架",
+          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
+          "Event": "structure",
+          "Codes": [
+            "vsslssmod:timberline-delimber-*"
+          ],
+          "Mods": [
+            "vsslssmod"
+          ],
+          "TitleEn": "Powered Delimber",
+          "FlavorEn": "Sticks out the side",
+          "GoalEn": "Place a delimber frame upstream of the saw.",
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "vsslssmod:timberframe-delimber",
+          "Recipes": [
+            "vsslssmod:timberframe-delimber",
+            "vsslssmod:timberpart-angle",
+            "vsslssmod:timberpart-griprollers",
+            "vsslssmod:timberpart-geartrain",
+            "vsslssmod:timberpart-ring",
+            "vsslssmod:timberpart-knives"
+          ]
+        },
+        {
+          "Id": "woodcollector",
+          "Parent": "delimber",
+          "Title": "木工收料斗",
+          "Flavor": "给木棍留个出口",
+          "Goal": "安放木工收料斗架",
+          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
+          "Event": "structure",
+          "Codes": [
+            "vsslssmod:timberline-collector-*"
+          ],
+          "Mods": [
+            "vsslssmod"
+          ],
+          "TitleEn": "Timber Collector",
+          "FlavorEn": "A way out for sticks",
+          "GoalEn": "Place a timber collector frame.",
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "vsslssmod:timberframe-collector",
+          "Recipes": [
+            "vsslssmod:timberframe-collector",
+            "vsslssmod:timberpart-funnel",
+            "vsslssmod:timberpart-gate"
+          ]
+        },
+        {
+          "Id": "feedrack",
+          "Parent": "delimber",
+          "Title": "树干进料架",
+          "Flavor": "长木排队进场",
+          "Goal": "安放树干进料架底架",
+          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
+          "Event": "structure",
+          "Codes": [
+            "vsslssmod:timberline-feedrack-*"
+          ],
+          "Mods": [
+            "vsslssmod",
+            "loggingmod"
+          ],
+          "TitleEn": "Trunk Feed Rack",
+          "FlavorEn": "Queue the trunks",
+          "GoalEn": "Place the base of a trunk feed rack.",
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "vsslssmod:timberframe-feedrack",
+          "Recipes": [
+            "vsslssmod:timberframe-feedrack",
+            "vsslssmod:timberpart-angle",
+            "vsslssmod:timberpart-feedrollers",
+            "vsslssmod:timberpart-cradle"
+          ],
+          "Plan": {
+            "Stages": [
+              {
+                "Zh": "去枝机和锯床中心相距三格",
+                "En": "Space centres three apart",
+                "Parts": [
+                  {
+                    "Code": "vsslssmod:timberline-crosscut-north",
+                    "X": 0,
+                    "Y": 0,
+                    "Z": 0
+                  },
+                  {
+                    "Code": "game:woodenaxle-ud",
+                    "X": 0,
+                    "Y": -1,
+                    "Z": 0
+                  },
+                  {
+                    "Code": "vsslssmod:timberline-delimber-north",
+                    "X": 0,
+                    "Y": 0,
+                    "Z": 3
+                  },
+                  {
+                    "Code": "game:woodenaxle-ud",
+                    "X": 0,
+                    "Y": -1,
+                    "Z": 3
+                  }
+                ]
+              },
+              {
+                "Zh": "去枝机右侧两格接木棍",
+                "En": "Catch sticks two to the right",
+                "Parts": [
+                  {
+                    "Code": "vsslssmod:timberline-crosscut-north",
+                    "X": 0,
+                    "Y": 0,
+                    "Z": 0
+                  },
+                  {
+                    "Code": "game:woodenaxle-ud",
+                    "X": 0,
+                    "Y": -1,
+                    "Z": 0
+                  },
+                  {
+                    "Code": "vsslssmod:timberline-delimber-north",
+                    "X": 0,
+                    "Y": 0,
+                    "Z": 3
+                  },
+                  {
+                    "Code": "game:woodenaxle-ud",
+                    "X": 0,
+                    "Y": -1,
+                    "Z": 3
+                  },
+                  {
+                    "Code": "vsslssmod:timberline-collector-east",
+                    "X": 2,
+                    "Y": 0,
+                    "Z": 3
+                  },
+                  {
+                    "Code": "game:chest-south",
+                    "X": 3,
+                    "Y": 0,
+                    "Z": 3
+                  }
+                ]
+              },
+              {
+                "Zh": "进料架与去枝机中心相距三格",
+                "En": "Add the rack three behind the delimber",
+                "Parts": [
+                  {
+                    "Code": "vsslssmod:timberline-crosscut-north",
+                    "X": 0,
+                    "Y": 0,
+                    "Z": 0
+                  },
+                  {
+                    "Code": "game:woodenaxle-ud",
+                    "X": 0,
+                    "Y": -1,
+                    "Z": 0
+                  },
+                  {
+                    "Code": "vsslssmod:timberline-delimber-north",
+                    "X": 0,
+                    "Y": 0,
+                    "Z": 3
+                  },
+                  {
+                    "Code": "game:woodenaxle-ud",
+                    "X": 0,
+                    "Y": -1,
+                    "Z": 3
+                  },
+                  {
+                    "Code": "vsslssmod:timberline-collector-east",
+                    "X": 2,
+                    "Y": 0,
+                    "Z": 3
+                  },
+                  {
+                    "Code": "game:chest-south",
+                    "X": 3,
+                    "Y": 0,
+                    "Z": 3
+                  },
+                  {
+                    "Code": "vsslssmod:timberline-feedrack-north",
+                    "X": 0,
+                    "Y": 0,
+                    "Z": 6
+                  },
+                  {
+                    "Code": "game:woodenaxle-ud",
+                    "X": 0,
+                    "Y": -1,
+                    "Z": 6
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "Id": "logrollers",
+          "Parent": "crosscut",
+          "Title": "原木输送辊道",
+          "Flavor": "顺着铁箭头",
+          "Goal": "架设一段原木输送辊道",
+          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
+          "Event": "structure",
+          "Codes": [
+            "vsslssmod:timberline-rollers-*"
+          ],
+          "Mods": [
+            "vsslssmod"
+          ],
+          "TitleEn": "Log Rollers",
+          "FlavorEn": "Follow the iron arrows",
+          "GoalEn": "Place a section of log rollers.",
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "vsslssmod:timberframe-rollers",
+          "Recipes": [
+            "vsslssmod:timberframe-rollers",
+            "vsslssmod:timberpart-angle",
+            "vsslssmod:timberpart-rollers"
+          ]
+        },
+        {
+          "Id": "logdiverter",
+          "Parent": "logrollers",
+          "Title": "原木分流器",
+          "Flavor": "一根原木走一路",
+          "Goal": "安放原木分流器架",
+          "Tip": "建成设施或走近已有设施即可掌握。拆除后仍保留科技进度。",
+          "Event": "structure",
+          "Codes": [
+            "vsslssmod:timberline-diverter-*"
+          ],
+          "Mods": [
+            "vsslssmod"
+          ],
+          "TitleEn": "Log Diverter",
+          "FlavorEn": "One exit per log",
+          "GoalEn": "Place a log diverter frame.",
+          "TipEn": "Build it or approach an existing one. Removing it later will not undo your progress.",
+          "Icon": "vsslssmod:timberframe-diverter",
+          "Recipes": [
+            "vsslssmod:timberframe-diverter",
+            "vsslssmod:timberpart-index",
+            "vsslssmod:timberpart-table"
+          ],
+          "Plan": {
+            "Stages": [
+              {
+                "Zh": "由南向北送进分流器",
+                "En": "Feed from south to north",
+                "Parts": [
+                  {
+                    "Code": "vsslssmod:timberline-rollers-north",
+                    "X": 0,
+                    "Y": 0,
+                    "Z": 1
+                  },
+                  {
+                    "Code": "game:woodenaxle-ud",
+                    "X": 0,
+                    "Y": -1,
+                    "Z": 1
+                  },
+                  {
+                    "Code": "vsslssmod:timberline-diverter-north",
+                    "X": 0,
+                    "Y": 0,
+                    "Z": 0
+                  },
+                  {
+                    "Code": "game:woodenaxle-ud",
+                    "X": 0,
+                    "Y": -1,
+                    "Z": 0
+                  }
+                ]
+              },
+              {
+                "Zh": "三端辊道朝外，分别接轴",
+                "En": "Point outwards and drive each exit",
+                "Parts": [
+                  {
+                    "Code": "vsslssmod:timberline-rollers-north",
+                    "X": 0,
+                    "Y": 0,
+                    "Z": 1
+                  },
+                  {
+                    "Code": "game:woodenaxle-ud",
+                    "X": 0,
+                    "Y": -1,
+                    "Z": 1
+                  },
+                  {
+                    "Code": "vsslssmod:timberline-diverter-north",
+                    "X": 0,
+                    "Y": 0,
+                    "Z": 0
+                  },
+                  {
+                    "Code": "game:woodenaxle-ud",
+                    "X": 0,
+                    "Y": -1,
+                    "Z": 0
+                  },
+                  {
+                    "Code": "vsslssmod:timberline-rollers-north",
+                    "X": 0,
+                    "Y": 0,
+                    "Z": -1
+                  },
+                  {
+                    "Code": "game:woodenaxle-ud",
+                    "X": 0,
+                    "Y": -1,
+                    "Z": -1
+                  },
+                  {
+                    "Code": "vsslssmod:timberline-rollers-west",
+                    "X": -1,
+                    "Y": 0,
+                    "Z": 0
+                  },
+                  {
+                    "Code": "game:woodenaxle-ud",
+                    "X": -1,
+                    "Y": -1,
+                    "Z": 0
+                  },
+                  {
+                    "Code": "vsslssmod:timberline-rollers-east",
+                    "X": 1,
+                    "Y": 0,
+                    "Z": 0
+                  },
+                  {
+                    "Code": "game:woodenaxle-ud",
+                    "X": 1,
+                    "Y": -1,
+                    "Z": 0
+                  }
+                ]
+              },
+              {
+                "Zh": "先用三个空箱试轮送",
+                "En": "Test rotation with three empty chests",
+                "Parts": [
+                  {
+                    "Code": "vsslssmod:timberline-rollers-north",
+                    "X": 0,
+                    "Y": 0,
+                    "Z": 1
+                  },
+                  {
+                    "Code": "game:woodenaxle-ud",
+                    "X": 0,
+                    "Y": -1,
+                    "Z": 1
+                  },
+                  {
+                    "Code": "vsslssmod:timberline-diverter-north",
+                    "X": 0,
+                    "Y": 0,
+                    "Z": 0
+                  },
+                  {
+                    "Code": "game:woodenaxle-ud",
+                    "X": 0,
+                    "Y": -1,
+                    "Z": 0
+                  },
+                  {
+                    "Code": "vsslssmod:timberline-rollers-north",
+                    "X": 0,
+                    "Y": 0,
+                    "Z": -1
+                  },
+                  {
+                    "Code": "game:woodenaxle-ud",
+                    "X": 0,
+                    "Y": -1,
+                    "Z": -1
+                  },
+                  {
+                    "Code": "vsslssmod:timberline-rollers-west",
+                    "X": -1,
+                    "Y": 0,
+                    "Z": 0
+                  },
+                  {
+                    "Code": "game:woodenaxle-ud",
+                    "X": -1,
+                    "Y": -1,
+                    "Z": 0
+                  },
+                  {
+                    "Code": "vsslssmod:timberline-rollers-east",
+                    "X": 1,
+                    "Y": 0,
+                    "Z": 0
+                  },
+                  {
+                    "Code": "game:woodenaxle-ud",
+                    "X": 1,
+                    "Y": -1,
+                    "Z": 0
+                  },
+                  {
+                    "Code": "game:chest-east",
+                    "X": -2,
+                    "Y": 0,
+                    "Z": 0
+                  },
+                  {
+                    "Code": "game:chest-south",
+                    "X": 0,
+                    "Y": 0,
+                    "Z": -2
+                  },
+                  {
+                    "Code": "game:chest-north",
+                    "X": 2,
+                    "Y": 0,
+                    "Z": 0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "Id": "timberline",
+          "Parent": "logdiverter",
+          "Title": "木料分拣场",
+          "Flavor": "树干进场，原木分道",
+          "Goal": "备齐进料架、去枝机、截木锯、辊道、分流器和收料斗的机架",
+          "Tip": "同一领地须掌握以下全部技术，先后顺序不限。",
+          "Event": "all",
+          "Codes": [
+            "feedrack",
+            "delimber",
+            "crosscut",
+            "logrollers",
+            "logdiverter",
+            "woodcollector"
+          ],
+          "Mods": [],
+          "TitleEn": "Log Sorting Yard",
+          "FlavorEn": "Trunks in, logs out",
+          "GoalEn": "Place all six frames for feeding, delimbing, cutting, conveying, diverting and collecting.",
+          "TipEn": "Learn all the technologies below in one territory, in any order."
+        },
+        {
+          "Id": "milloutlets",
+          "Parent": "logdiverter",
+          "Title": "三路接机",
+          "Flavor": "锯板、剥皮、劈柴",
+          "Goal": "按各机进料高度接好三条支路和出料斗",
+          "Tip": "左右以面向出料方向为准。量高度时从各台接收机的底座起算。",
+          "Event": "read",
+          "Codes": [],
+          "Mods": [
+            "vsslssmod",
+            "immersivewoodworking"
+          ],
+          "TitleEn": "Three Machine Inlets",
+          "FlavorEn": "Boards, bark and firewood",
+          "GoalEn": "Connect all three branches at the correct inlet heights and fit their collectors.",
+          "TipEn": "Face the output to determine left and right. Measure heights from each receiving machine’s base.",
+          "Icon": "immersivewoodworking:sawmill-frame-north"
+        },
+        {
+          "Id": "millplan",
+          "Parent": "crosscut",
+          "Title": "木场放样",
+          "Flavor": "先在空地上量一量",
+          "Goal": "量出三台主机的中心位置，标记送料方向与地下轴线",
+          "Tip": "从截木锯向后量，每隔三格标一处机心。先留出地板下的空间，再铺地面。",
+          "Event": "read",
+          "Codes": [],
+          "Mods": [
+            "vsslssmod",
+            "loggingmod"
+          ],
+          "TitleEn": "Setting Out the Yard",
+          "FlavorEn": "Measure the clearing",
+          "GoalEn": "Mark three machine centres, the direction of travel and the drive below.",
+          "TipEn": "Measure back from the saw, marking a centre every three blocks. Allow space for the drive before laying the floor.",
+          "Icon": "game:stick"
+        },
+        {
+          "Id": "milltrial",
+          "Parent": "millplan",
+          "Title": "水力联调",
+          "Flavor": "一棵树，五只箱",
+          "Goal": "让水轮带动木工线，跟着一段带枝树干检查五处收料箱",
+          "Tip": "示例按由南向北送料。实际木场可沿铁箭头认进出口。",
+          "Event": "read",
+          "Codes": [],
+          "Mods": [
+            "vsslssmod",
+            "cottageindustry",
+            "realisticwater",
+            "realisticrapids"
+          ],
+          "TitleEn": "Water Power Trial",
+          "FlavorEn": "One trunk, five chests",
+          "GoalEn": "Run a branched trunk through the water-powered line and check five chests.",
+          "TipEn": "Directions assume the original blueprint orientation. Follow the iron arrows on custom layouts.",
+          "Icon": "cottageindustry:largewaterwheel-clean-north"
+        },
+        {
+          "Id": "millservice",
+          "Parent": "milltrial",
+          "Title": "停机检修",
+          "Flavor": "木料停在哪一格",
+          "Goal": "查找堵料位置，刹车后取料换刀",
+          "Tip": "先停进料，等辊道送空。检查跨界处的两台设备是否在同一领地。",
+          "Event": "read",
+          "Codes": [],
+          "Mods": [
+            "vsslssmod"
+          ],
+          "TitleEn": "Clearing a Stoppage",
+          "FlavorEn": "Where did the timber stop?",
+          "GoalEn": "Locate a blockage, brake the line, retrieve stock and change a blade.",
+          "TipEn": "Stop feeding and let the rollers empty. At boundaries check that both machines are in the same territory.",
+          "Icon": "vsslssmod:timberpart-blade"
+        },
+        {
+          "Id": "woodyard",
+          "Parent": "timberline",
+          "Title": "木工联合车间",
+          "Flavor": "村里有了木料场",
+          "Goal": "建成木料分拣场，备齐制动器和锯木、剥皮、劈柴三台机架",
+          "Tip": "同一领地须掌握以下全部技术，先后顺序不限。",
+          "Event": "all",
+          "Codes": [
+            "timberline",
+            "brake",
+            "sawmill",
+            "debarker",
+            "chopper"
+          ],
+          "Mods": [],
+          "TitleEn": "Integrated Timber Yard",
+          "FlavorEn": "Timber for the village",
+          "GoalEn": "Complete the sorting yard and place a brake, sawmill frame, debarker frame and chopper frame.",
+          "TipEn": "Learn all the technologies below in one territory, in any order."
+        }
+      ],
+      "NameEn": "Timber Automation",
+      "ThemeEn": "Cut trunks, sort logs and test a water-powered timber yard"
     }
   ],
   "Guide": {
     "Introduction": {
-      "Zh": "欢迎参加复古物语非官方中文社区的文明模拟第一轮测试。食物会腐坏，井水需要处理，木料要一段段加工。一个人能在荒野走多远，一群人又能怎样建起村镇？\n第一天先找淡水和能过夜的高地。按 C 查看水量、胃内容物和伤情，注意饮水提示，过滤不能除盐。捡燧石和木棍做刀斧，割香蒲编篮，留一个空背包槽运树干。剥枝、截取原木、劈柴，来不及劈柴时，在平地铺干草，添四根木棍也能生火。天黑前备好火把和草铺。\n按 N 打开科技树。点「继续引导」从领地尚未掌握的一项开始，点左侧阶段看分支。点任务卡片查看完整教程和配方，点物品图标查手册。野外可以练习，短按 Tab 查看部落和领地。有建造权的成员共享领地进度，金色边框表示已掌握。分支是建议顺序，可以分工并行。「围炉安寝」收录各式炉床和模块化床的搭法。「仰望星河」教你画星座、找陨石、辨认龙卷风。「花火之夜」从工作台讲到村镇烟花秀。标为纯阅读的操作指南不计入进度。\n安顿后，烧陶装粮、挖井净水、耕种备冬。木炭和铸模帮村子迈入金属时代。风车带动石磨，筒车给犁沟送水，铁路和商铺把矿区、农田与集市连在一起。修路前看看谁缺盐、谁有余粮，试着商量一次交换。\n我们希望百人文明模拟中的分工、贸易、冲突和治理由参与者共同塑造。活动构想见 mods.vintagestory.at/slssmod，开放时间与规则以当期公告为准。\n欢迎到 vintagestory.top 分享聚落故事、参与翻译和新手教学。若发现教程对不上配方或进度，记下模组版本、操作步骤和所在领地，在 github.com/vscn-studio 查找对应项目反馈。",
-      "En": "Welcome to the first civilization playtest by the independent Chinese Vintage Story community. Food spoils, water needs treatment and timber takes work. How far can a lone traveller get? What can a village build together?\nFind fresh water and a safe campsite. Check hydration, stomach contents and injuries with C. Filters cannot remove salt. Make flint tools, cut reeds and weave a basket. Leave a bag slot free to haul trunks. Strip branches, cut logs and split wood. Four sticks on dry grass will do if you have no firewood. Prepare torches and bedding before dark.\nPress N and choose Continue for the first outstanding task in your territory. Select a chapter to explore branches. Open a card for the full guide and recipes. Select an item to open the handbook. Practise anywhere. Tap Tab for tribes and land. Builders share territory progress. Gold borders mark learned tasks. Split the work in any order. See Hearth and Home for bonfires and modular beds. Under the Stars covers observing, meteorite hunting and tornadoes. A Night of Fireworks leads from the workbench to a village display. Reading guides do not count towards progress.\nFire pottery, secure a well and plant for winter. Make charcoal and moulds for metalworking. Power a mill with wind, feed furrows with a noria and connect mines to markets by rail. Decide who needs salt and who has grain to spare.\nPlayers will shape trade, conflict and government in the proposed hundred-player simulation. Read mods.vintagestory.at/slssmod for the concept and check current announcements for dates and rules.\nJoin vintagestory.top to translate guides, teach newcomers or share settlement stories. Report mismatches with mod versions, territory and steps to the relevant project at github.com/vscn-studio."
+      "Zh": "欢迎参加复古物语非官方中文社区的文明模拟第一轮测试。食物会腐坏，井水需要处理，木料要一段段加工。一个人能在荒野走多远，一群人又能怎样建起村镇？\n第一天先找淡水和能过夜的高地。按 C 查看水量、胃内容物和伤情，注意饮水提示，过滤不能除盐。捡燧石和木棍做刀斧，割香蒲编篮，留一个空背包槽运树干。剥枝、截取原木、劈柴，来不及劈柴时，在平地铺干草，添四根木棍也能生火。天黑前备好火把和草铺。\n按 N 打开科技树。点「继续引导」从领地尚未掌握的一项开始，点左侧阶段看分支。点任务卡片查看完整教程和配方，点物品图标查手册。野外可以练习，短按 Tab 查看部落和领地。有建造权的成员共享领地进度，金色边框表示已掌握。分支是建议顺序，可以分工并行。「围炉安寝」收录各式炉床和模块化床的搭法。「仰望星河」教你画星座、找陨石、辨认龙卷风。「人间烟火」中的「伤口止血」和「同伴救援」介绍受伤和倒地时的操作。「铺路成街」教你就地修整路面、铺砖和拆砖。「木工流水线」从一台截木锯起步，最后用一段树干试跑三条支路。标为纯阅读的操作指南不计入进度。\n安顿后，烧陶装粮、挖井净水、耕种备冬。木炭和铸模帮村子迈入金属时代。风车带动石磨，筒车给犁沟送水，铁路和商铺把矿区、农田与集市连在一起。修路前看看谁缺盐、谁有余粮，试着商量一次交换。\n我们希望百人文明模拟中的分工、贸易、冲突和治理由参与者共同塑造。活动构想见 mods.vintagestory.at/slssmod，开放时间与规则以当期公告为准。\n欢迎到 vintagestory.top 分享聚落故事、参与翻译和新手教学。若发现教程对不上配方或进度，记下模组版本、操作步骤和所在领地，在 github.com/vscn-studio 查找对应项目反馈。",
+      "En": "Welcome to the first civilization playtest by the independent Chinese Vintage Story community. Food spoils, water needs treatment and timber takes work. How far can a lone traveller get? What can a village build together?\nFind fresh water and a safe campsite. Check hydration, stomach contents and injuries with C. Filters cannot remove salt. Make flint tools, cut reeds and weave a basket. Leave a bag slot free to haul trunks. Strip branches, cut logs and split wood. Four sticks on dry grass will do if you have no firewood. Prepare torches and bedding before dark.\nPress N and choose Continue for the first outstanding task in your territory. Select a chapter to explore branches. Open a card for the full guide and recipes. Select an item to open the handbook. Practise anywhere. Tap Tab for tribes and land. Builders share territory progress. Gold borders mark learned tasks. Split the work in any order. See Hearth and Home for bonfires and modular beds. Under the Stars covers observing, meteorite hunting and tornadoes. See Stopping Bleeding and Helping a Downed Companion for injuries and rescue. From Paths to Streets covers shaping paths, laying tiles and reclaiming them. Timber Automation starts with one crosscut saw and ends with a three-way test run. Reading guides do not count towards progress.\nFire pottery, secure a well and plant for winter. Make charcoal and moulds for metalworking. Power a mill with wind, feed furrows with a noria and connect mines to markets by rail. Decide who needs salt and who has grain to spare.\nPlayers will shape trade, conflict and government in the proposed hundred-player simulation. Read mods.vintagestory.at/slssmod for the concept and check current announcements for dates and rules.\nJoin vintagestory.top to translate guides, teach newcomers or share settlement stories. Report mismatches with mod versions, territory and steps to the relevant project at github.com/vscn-studio."
     },
     "MainPath": [
       "knap",
@@ -11724,14 +12526,26 @@
       "skytripod",
       "deepsky",
       "observatory",
-      "fireworkbench",
-      "skyrocket",
-      "firefuse",
-      "igniter",
-      "shelltube",
-      "loadshell",
-      "showmachine",
-      "festival"
+      "roadbed",
+      "stonepath",
+      "pathslab",
+      "pathstairs",
+      "woodpath",
+      "rockfinish",
+      "laytiles",
+      "polishtiles",
+      "streets",
+      "bucking",
+      "crosscut",
+      "delimber",
+      "woodcollector",
+      "feedrack",
+      "logrollers",
+      "logdiverter",
+      "timberline",
+      "debarker",
+      "chopper",
+      "woodyard"
     ],
     "Videos": {},
     "Lessons": [
@@ -11796,8 +12610,8 @@
         "Cards": [
           "workspace"
         ],
-        "Zh": "割下成熟香蒲的上半截，不混纸莎草。手持香蒲对准实心顶面，按 RKN 制作修饰键＋右键。没有鼠标侧键可在设置里改绑。\n面向台面站定。远排左右各放 2 份香蒲，中央留空。近排三格各放 2 份。空手按冲刺键＋右键能取回错放的材料。\n按工具模式键选择芦苇手提篮，空手长按右键完成。捡起装进背包槽，给树干留一个空槽。",
-        "En": "Cut mature cattail tops. Do not mix with papyrus. Hold the RKN modifier and right-click a solid surface with the reeds. Rebind in controls if needed.\nKeep facing the same way. Place two reeds in each far corner and two in each of the three near cells. Sprint and right-click empty-handed to undo.\nSelect the reed hand basket with the tool mode key. Hold right-click empty-handed. Equip it and reserve a bag slot for a trunk.",
+        "Zh": "割下成熟香蒲的上半截，不混纸莎草。手持香蒲对准实心顶面，按 RKN 制作修饰键＋右键。没有鼠标侧键可在设置里改绑。\n面向台面站定。远排左右各放 2 份香蒲，中央留空。近排三格各放 2 份。空手按冲刺键＋右键能取回错放的材料。\n按工具模式键选择芦苇手提篮，空手长按右键完成。捡起装进背包槽，给树干留一个空槽。\n本包关闭了背包合成格。遇到带工具的配方，先照图放材料，工具格留空，手持所需工具长按右键。若得到半成品，在新台面放回半成品，用剩下的工具继续。",
+        "En": "Cut mature cattail tops. Do not mix with papyrus. Hold the RKN modifier and right-click a solid surface with the reeds. Rebind in controls if needed.\nKeep facing the same way. Place two reeds in each far corner and two in each of the three near cells. Sprint and right-click empty-handed to undo.\nSelect the reed hand basket with the tool mode key. Hold right-click empty-handed. Equip it and reserve a bag slot for a trunk.\nThis pack disables the inventory grid. For a tool recipe, lay out the ingredients, leave tool slots empty and hold right-click with the required tool. Put an unfinished craft on a new surface and continue with the remaining tools.",
         "Handbook": "craft",
         "PrepareZh": "石刀、成熟香蒲 ×10、实心台面",
         "PrepareEn": "Knife, 10 cattails, solid surface",
@@ -12610,8 +13424,8 @@
           "debarker",
           "chopper"
         ],
-        "Zh": "先摆机架并确认进料、出料和动力接口朝向，再按交互提示安装加工部件。\n连接传动轴，放入一根适用木料试机。给出口留空，停机后再换部件。",
-        "En": "Orient input, output and drive sockets before fitting moving parts.\nTest one log and clear discharge space. Stop before changing parts.",
+        "Zh": "先摆机架并确认进料、出料和动力接口朝向，再按交互提示安装加工部件。\n连接传动轴，放入一根适用木料试机。给出口留空，停机后再换部件。\n接自动线时，从机架放置点量进料口高度。打开「木工流水线」的「三路接机」，按机型布置末段辊道和收料斗。",
+        "En": "Orient input, output and drive sockets before fitting moving parts.\nTest one log and clear discharge space. Stop before changing parts.\nFor an automatic line, measure inlet heights from frame placement. See Three Machine Inlets in Timber Automation for the final rollers and collectors.",
         "Handbook": "industry",
         "PrepareZh": "工作机、木轴、待加工原木",
         "PrepareEn": "Machine, axle, logs",
@@ -12924,17 +13738,18 @@
       },
       {
         "Cards": [
-          "path",
-          "boardwalk",
           "packed"
         ],
-        "Zh": "先用路标定起点和终点，把路线修到一个角色可以连续走过的宽度。\n从营地向外逐段铺设，遇高差改用半砖或台阶，最后走一遍检查断点。",
-        "En": "Mark both ends with signs. Keep the route wide enough to walk.\nUse steps or slabs on slopes. Walk the full route to find gaps.",
-        "Handbook": "build",
-        "PrepareZh": "路面材料、平整路基",
-        "PrepareEn": "Paving, level roadbed",
-        "ResultZh": "连通聚落和资源点",
-        "ResultEn": "Route to resources"
+        "Zh": "按 H 核对成品代码 game:drypackeddirt，备好一块干燥夯土。在领地内选定路床，清空放置位置。\n手持成品亲手铺下。铲子原位压实会得到普通压实泥土，对应「压实路基」。",
+        "En": "Check the handbook for game:drypackeddirt. Bring one dry packed dirt block and clear a roadbed in your territory.\nPlace the finished block by hand. Compacting soil in place gives ordinary packed dirt for Packing the Roadbed.",
+        "PrepareZh": "干燥夯土、空路床",
+        "PrepareEn": "Dry packed dirt and an empty roadbed",
+        "ResultZh": "领地记录这次亲手铺设",
+        "ResultEn": "Credit for personally placing dry packed dirt",
+        "Materials": [
+          "game:drypackeddirt"
+        ],
+        "Handbook": "build"
       },
       {
         "Cards": [
@@ -13068,16 +13883,15 @@
       },
       {
         "Cards": [
-          "weather",
           "thermometer"
         ],
-        "Zh": "选择经常经过的位置，安装预报仪或温度计。\n观察早晚读数，结合季节安排播种、越冬储粮和外出衣物。",
-        "En": "Install a forecast device or thermometer along a regular route.\nCompare morning and evening readings when planning planting or winter travel.",
-        "Handbook": "climate",
-        "PrepareZh": "测温仪、待测地点",
-        "PrepareEn": "Thermometer, target location",
-        "ResultZh": "读数辅助判断保暖需求",
-        "ResultEn": "Temperature for planning shelter"
+        "Zh": "把伽利略温度计放在室内方便查看的位置。早晚各看一次，记下室内读数。\n结合床铺的舒适度提示检查睡眠环境。要查全年各月的冷暖趋势，可看「气温预报」。",
+        "En": "Place a Galilean thermometer where you can read it indoors. Check the room in the morning and evening.\nCompare the readings with the bed comfort preview. See Forecasting for monthly temperature trends.",
+        "PrepareZh": "伽利略温度计、常用房间",
+        "PrepareEn": "Galilean thermometer and a room in regular use",
+        "ResultZh": "能结合室温判断是否需要调整床位",
+        "ResultEn": "Use room temperature to decide whether to move the bed.",
+        "Handbook": "climate"
       },
       {
         "Cards": [
@@ -13198,8 +14012,8 @@
           "returnbase",
           "terminus"
         ],
-        "Zh": "记下装置所在坐标，检查结构状态，带上返程物资。\n按装置提示查看所缺部件，修复后再试用。首次探索前把贵重物品留在营地。",
-        "En": "Record coordinates and carry return supplies.\nCheck missing components and repair prompts before testing. Leave valuables at camp.",
+        "Zh": "测试包隐藏了坐标，传送器提示也会隐去目的地坐标。在纸图上标出入口和最近的地标，带上返程物资。\n按装置提示检查缺件，修好再试用。到达后先标记出口和回程方向，再离开探索。",
+        "En": "This pack hides coordinates, including destinations in translocator tooltips. Mark the entrance and a nearby landmark on a paper map and bring return supplies.\nCheck for missing parts and repair the device before testing. Mark the exit and return direction before exploring.",
         "PrepareZh": "传送装置、返回点、补给",
         "PrepareEn": "Translocator, return point, supplies",
         "ResultZh": "准备跨区通行",
@@ -13765,8 +14579,7 @@
       },
       {
         "Cards": [
-          "tilework",
-          "stonefloor"
+          "tilework"
         ],
         "Zh": "先选两种相邻纹样，在地面试铺一小片。\n从中心向边缘扩展，转角处调整纹理朝向，最后用半砖或边砖收口。",
         "En": "Test two adjacent patterns on the floor.\nWork outward from the centre and adjust edge pieces at corners.",
@@ -13956,18 +14769,16 @@
         "Cards": [
           "flare"
         ],
-        "Zh": "可以按原始生存的配方做一枚烟花，也可以去「花火之夜」查烟花工作台。把成品放在领地内的空地，确认上方没有屋檐和树枝。\n火箭、地面花火、风火轮和已装填的礼花筒都能记入。礼花弹平放也算布设，想升空则要装进同口径的礼花筒。先看领地记录，再决定何时点火。",
-        "En": "Make a Primitive Survival firework or follow A Night of Fireworks to use the bench. Set out a finished firework on open ground in your territory with clear sky above.\nRockets, ground effects, wheels and loaded mortars count. A shell laid flat also registers here. For an aerial burst load the shell in a matching mortar. Check territory credit before lighting the display.",
-        "PrepareZh": "原始生存的烟花或工作台做出的成品、露天空地",
-        "PrepareEn": "A Primitive Survival firework or a finished bench firework and open ground",
-        "ResultZh": "一处可继续扩建的烟花场地",
-        "ResultEn": "A starting point for a larger display",
+        "Zh": "按 H 搜「烟花」，选原始生存的喷泉或其他款式，按该款配方在 RKN 台面摆料。核对成品图标后完成制作。\n在领地内找上方没有屋檐和树枝的平地，摆好烟花。走近查看「烟花布设」是否亮起，再安排燃放。",
+        "En": "Search for fireworks with H. Choose the Primitive Survival fountain or another variant and follow its recipe on an RKN surface. Check the output icon before finishing.\nPlace the firework on level ground in your territory with clear sky overhead. Approach and check Fireworks credit before lighting it.",
+        "PrepareZh": "原始生存烟花、领地内的露天空地",
+        "PrepareEn": "Primitive Survival firework and an open spot in your territory",
+        "ResultZh": "领地记录摆好的原始生存烟花",
+        "ResultEn": "The placed Primitive Survival firework earns territory credit.",
         "Materials": [
           "primitivesurvival:firework-fountain",
-          "vintagefireworks:fireworkscreator-north",
-          "vintagefireworks:rocket-klein",
-          "vintagefireworks:fountain-neu",
-          "vintagefireworks:mortar-75-geladen"
+          "primitivesurvival:firework-missile",
+          "primitivesurvival:firework-bamboobarrage"
         ]
       },
       {
@@ -14093,16 +14904,20 @@
         "Cards": [
           "resin"
         ],
-        "Zh": "按手册制作树脂架，工坊内留出取放空间。\n摆下架子，查看交互提示确认能放的材料。任务记录以架子为准。",
-        "En": "Prepare a resin rack in the workshop.\nInstall it and check the prompts for accepted materials. The rack itself counts.",
-        "Handbook": "logging",
-        "PrepareZh": "树脂架、空位",
-        "PrepareEn": "Resin rack, clear space",
-        "ResultZh": "有专用的树脂处理架",
-        "ResultEn": "Dedicated resin station",
+        "Zh": "把十八根木棍堆在一起，持刀右键做框架。加一只碗，再用六条绳绑牢。对准火堆顶面，拿架子按 Ctrl 加右键安放。\n装入松木或金合欢树干。按本包设置，在 150 至 480°C 的范围内加热并观察集液量。每积满一升，可用刀刮取一份树脂。",
+        "En": "Pile eighteen sticks and right-click with a knife to make the frame. Add a bowl and bind with six ropes. Hold the rack and Ctrl-right-click the top of a firepit.\nLoad pine or acacia. Keep the heat between 150 and 480°C in this pack and watch the collected volume. Scrape one resin with a knife per litre.",
+        "PrepareZh": "木棍 ×18、碗、绳索 ×6、刀、松木或金合欢树干",
+        "PrepareEn": "18 sticks, bowl, 6 ropes, knife and a pine or acacia trunk",
+        "ResultZh": "架子落地即记进度，出脂量可在工位核对",
+        "ResultEn": "Placement earns credit. Check resin volume at the rack.",
         "Materials": [
+          "game:stick",
+          "game:bowl-black-fired",
+          "game:rope",
+          "game:knife-generic-flint",
           "game:resin"
-        ]
+        ],
+        "Handbook": "logging"
       },
       {
         "Cards": [
@@ -14124,24 +14939,27 @@
         "Cards": [
           "logsaw"
         ],
-        "Zh": "给长料留足伸出空间，查本任务的锯架配方。\n把锯架放在平地，持原木查看装料提示。试装一根，按提示用锯加工。",
-        "En": "Look up the matching saw station and leave space for long stock.\nPlace on level ground. Aim a log at the support and follow the loading and sawing prompts.",
-        "Handbook": "logging",
-        "PrepareZh": "锯架、原木、锯",
-        "PrepareEn": "Saw station, log, saw",
-        "ResultZh": "可将原木锯成板材",
-        "ResultEn": "Saw logs into boards",
+        "Zh": "堆好三十六块木板，拿锤右键做框架，添两根同木种的去皮原木。做标准锯架时副手拿锤，主手拿二十枚铜钉或青铜钉，长按右键完成。\n做高级锯架时先给框架加两块铁板和四根铁杆，再按工位提示用铁钉和锤子固定。装入一段去净枝的合适木料，持锯试切。",
+        "En": "Stack 36 boards and right-click with a hammer. Add two matching debarked logs. For the standard sawhorse, hold a hammer off hand and twenty copper or bronze nails in your main hand. Hold right-click to finish.\nFor the advanced frame, add two iron plates and four iron rods first. Follow the prompt to fasten with iron nails and a hammer. Load a suitable debranched trunk and try the saw.",
+        "PrepareZh": "木板 ×36、同木种去皮原木 ×2、锤子和钉子",
+        "PrepareEn": "36 boards, two matching debarked logs, hammer and nails",
+        "ResultZh": "走近完工的标准或高级锯架确认记录",
+        "ResultEn": "Approach the finished standard or advanced sawhorse for credit.",
         "Materials": [
-          "game:log-placed-oak-ud",
-          "game:saw-copper"
-        ]
+          "game:plank-oak",
+          "game:hammer-copper",
+          "game:saw-copper",
+          "loggingmod:sawhorsestandard-acacia-bismuthbronze-east",
+          "loggingmod:sawhorseadvanced-acacia-east"
+        ],
+        "Handbook": "logging"
       },
       {
         "Cards": [
           "trunks"
         ],
-        "Zh": "在卸货处按手册制作对应收纳设施。\n摆好空架，手持木料查看放入提示，试存取一件。",
-        "En": "Make storage near the unloading spot.\nPlace it first. Hold matching wood to see the deposit action and test one piece.",
+        "Zh": "在卸货处按手册制作对应收纳设施。\n摆好空架，手持木料查看放入提示，试存取一件。\n接自动进料时，选树干储物架，把窄端贴住进料架后端。机架间距和接轴方法见「木工流水线」。",
+        "En": "Make storage near the unloading spot.\nPlace it first. Hold matching wood to see the deposit action and test one piece.\nFor automatic feeding, place the narrow end of trunk storage against the rear of the feed rack. See Timber Automation for spacing and drives.",
         "Handbook": "logging",
         "PrepareZh": "收纳设施、木料",
         "PrepareEn": "Storage fixture, wood",
@@ -14807,8 +15625,8 @@
         "Cards": [
           "sextant"
         ],
-        "Zh": "先用四根木棍、普通玻璃和木炭做木制六分仪。副手拿书，物品栏备好墨水和羽毛笔，找一轮能看见亮面的月亮练习。\n按住右键，让月亮落在视野中央偏右处。按住左键把视角向下拖到地平线，右半边仍对着月亮。松开左键，用滚轮微调到月亮贴住琥珀色横线。\n按潜行键把读数写进书。换个夜晚复测同一个亮点，比较它是否在群星间移动。观测太阳需要太阳六分仪和太阳滤镜。",
-        "En": "Craft the wooden sextant from four sticks, plain glass and charcoal. Hold a writable book off hand with ink and quill in your inventory. Start with a visible crescent or full moon.\nHold right-click and place the moon just right of centre. Hold the left button and drag down to the horizon. The right half keeps the moon in view. Release the left button and use the wheel to bring the moon to the amber line.\nPress sneak to record the reading. Repeat on another night to check whether a bright point moves among the stars. Solar readings require a solar sextant with its solar filter.",
+        "Zh": "先用四根木棍、普通玻璃和木炭做木制六分仪。副手拿书，物品栏备好墨水和羽毛笔，找一轮能看见亮面的月亮练习。\n按住右键，让月亮落在视野中央偏右处。按住左键把视角向下拖到地平线，右半边仍对着月亮。松开左键，用滚轮微调到月亮贴住琥珀色横线。\n按潜行键把读数写进书。换个夜晚复测同一个亮点，比较它是否在群星间移动。观测太阳需要太阳六分仪和太阳滤镜。\n本包隐藏记录的时分。用 .stars sightings 按观测日期、方位角和高度角比对。",
+        "En": "Craft the wooden sextant from four sticks, plain glass and charcoal. Hold a writable book off hand with ink and quill in your inventory. Start with a visible crescent or full moon.\nHold right-click and place the moon just right of centre. Hold the left button and drag down to the horizon. The right half keeps the moon in view. Release the left button and use the wheel to bring the moon to the amber line.\nPress sneak to record the reading. Repeat on another night to check whether a bright point moves among the stars. Solar readings require a solar sextant with its solar filter.\nThis pack hides hours and minutes. Compare dates, azimuths and altitudes with .stars sightings.",
         "PrepareZh": "六分仪、可书写的书、墨水和羽毛笔",
         "PrepareEn": "A sextant, writable book, ink and quill",
         "ResultZh": "书中留下带日期、方位角和高度角的观测记录",
@@ -14845,8 +15663,8 @@
         "Cards": [
           "astrolabe"
         ],
-        "Zh": "把从古建筑中找到的星盘放在黄铜板左侧，修成校准星盘。天黑后站在露天，拿星盘按住潜行和右键，等刻盘进度走完。\n副手拿星图日志，主手持星盘按住右键。按中键轮换目标，查看方位、高度角和距上中天的时间。\n滚轮每格推算一小时，潜行滚动每格七天。先找目标高过地平线的时段，再到室外用望远镜核对。",
-        "En": "Place an astrolabe salvaged from ruins to the left of a brass plate. Take the calibrated astrolabe outside after dark. Hold sneak and right-click until the plate is cut for your latitude.\nWith your journal off hand, hold right-click on the astrolabe. Cycle targets with the middle button. Read the bearing, altitude and time to culmination.\nScroll by the hour, or sneak and scroll by seven days. Pick a time when the target is above the horizon and check with a telescope.",
+        "Zh": "把从古建筑中找到的星盘放在黄铜板左侧，修成校准星盘。天黑后站在露天，拿星盘按住潜行和右键，等刻盘进度走完。\n副手拿星图日志，主手持星盘按住右键。按中键轮换目标，查看方位、高度角和距上中天的时间。\n滚轮每格推算一小时，潜行滚动每格七天。先找目标高过地平线的时段，再到室外用望远镜核对。\n本包隐藏星盘上的当地时间和世界时间。用目标相对天际线的位置判断观测窗口。",
+        "En": "Place an astrolabe salvaged from ruins to the left of a brass plate. Take the calibrated astrolabe outside after dark. Hold sneak and right-click until the plate is cut for your latitude.\nWith your journal off hand, hold right-click on the astrolabe. Cycle targets with the middle button. Read the bearing, altitude and time to culmination.\nScroll by the hour, or sneak and scroll by seven days. Pick a time when the target is above the horizon and check with a telescope.\nLocal and world clocks are hidden on the astrolabe in this pack. Judge visibility from the target’s position above the horizon.",
         "PrepareZh": "废墟中的星盘、黄铜板、画有星座的书",
         "PrepareEn": "A ruined astrolabe, a brass plate and a constellation journal",
         "ResultZh": "得到下一次观测的方向和时段",
@@ -14982,213 +15800,6 @@
       },
       {
         "Cards": [
-          "fireworkbench"
-        ],
-        "Zh": "把木板、木棍和燧石分成三叠，按配方做出烟花工作台。放在领地内，右键打开。先选小型火箭外壳试做。\n在工作台放入外壳、游戏里的炸药和一两种亮珠粉。需要时再选至多两种特效粉。选择花型与发射方式，查看预览，满意后点「制作」。\n合成栏里查外壳与粉料，成品的花型和颜色在烟花工作台里选。",
-        "En": "Use separate stacks of planks, sticks and flint for the bench recipe. Place it in your territory and right-click to open it. Start with a small rocket casing.\nIn the bench interface add the casing, blasting powder and one or two colour powders. Pick up to two optional effects. Choose a shape and firing pattern, check the preview and press Craft.\nLook up casings and powders in the crafting grid. Choose the finished firework’s appearance at the bench.",
-        "PrepareZh": "同种木板 ×4、木棍 ×4、燧石 ×1",
-        "PrepareEn": "4 matching planks, 4 sticks and 1 flint",
-        "ResultZh": "可预览花型、制作各类烟花的工位",
-        "ResultEn": "A station for previewing and crafting fireworks",
-        "Materials": [
-          "game:plank-oak",
-          "game:stick",
-          "game:flint",
-          "vintagefireworks:casing-rakete-klein",
-          "vintagefireworks:colorpowder-rot",
-          "vintagefireworks:effectpowder-glitzer"
-        ]
-      },
-      {
-        "Cards": [
-          "skyrocket"
-        ],
-        "Zh": "羊皮纸放在木棍上方可做小型火箭外壳。把外壳送到烟花工作台，选好颜色和特效，取出火箭烟花。\n在露天的坚实地面摆好火箭，上方避开挑檐和树枝。先确认领地已记录，再用火把长按右键，或接入引信。",
-        "En": "Place parchment above a stick in the crafting grid for small rocket casings. Finish one at the workbench with your choice of colours and effects.\nSet the rocket on solid ground with a clear view of the sky, away from eaves and branches. Check territory credit before holding right-click with a torch or using a fuse.",
-        "PrepareZh": "羊皮纸、木棍、烟花工作台和粉料",
-        "PrepareEn": "Parchment, a stick, fireworks bench and powders",
-        "ResultZh": "布设一枚可燃放的火箭烟花",
-        "ResultEn": "A rocket ready for the display",
-        "Materials": [
-          "game:paper-parchment",
-          "game:stick",
-          "vintagefireworks:casing-rakete-klein",
-          "vintagefireworks:rocket-klein",
-          "vintagefireworks:rocket-mittel",
-          "vintagefireworks:rocket-gross"
-        ]
-      },
-      {
-        "Cards": [
-          "fountain"
-        ],
-        "Zh": "想在原地持续喷出火花，选喷泉烟花外壳。想让火花在地面打旋，选地转花外壳。用烟花工作台完成制作。\n将成品放在平整空地，留出观众走道。喷泉持续约二十秒，燃尽的底座要换成新的烟花才能再次布展。",
-        "En": "Choose a fountain casing for a steady spray or a spinner casing for a whirling ground effect. Finish it at the fireworks bench.\nPlace the finished piece on level ground and leave a path for spectators. A fountain lasts about twenty seconds. Replace spent bases before the next display.",
-        "PrepareZh": "喷泉烟花或地转花外壳、烟花工作台、空地",
-        "PrepareEn": "A fountain or spinner casing, workbench and open ground",
-        "ResultZh": "适合作为开场的地面花火",
-        "ResultEn": "A ground effect for the opening scene",
-        "Materials": [
-          "vintagefireworks:casing-fontaene",
-          "vintagefireworks:fountain-neu",
-          "vintagefireworks:casing-bodenwirbel",
-          "vintagefireworks:spinner"
-        ]
-      },
-      {
-        "Cards": [
-          "firewheel"
-        ],
-        "Zh": "用风火轮外壳在工作台制作成品，找一面朝向观众的实心墙。对准墙的侧面把风火轮挂好。\n从观众位置检查正面是否被遮挡。先确认任务亮起，再按场地布置接入引信或用火把点燃。",
-        "En": "Finish a wheel casing at the bench. Pick a solid wall facing the audience and mount the wheel on its side.\nCheck the view from the audience area. Once the wheel is recorded, use a fuse or torch to light it.",
-        "PrepareZh": "风火轮外壳、烟花工作台、实心墙",
-        "PrepareEn": "A wheel casing, workbench and solid wall",
-        "ResultZh": "墙面上可旋转的花火装饰",
-        "ResultEn": "A spinning wall display",
-        "Materials": [
-          "vintagefireworks:casing-feuerrad",
-          "vintagefireworks:wheel-north-neu",
-          "vintagefireworks:fuse-normal"
-        ]
-      },
-      {
-        "Cards": [
-          "firechain"
-        ],
-        "Zh": "在手册按名称找「成串鞭炮」或「震天雷」外壳，做成后放进工作台。取出成品，找一块空地放下。\n想让它作为开场信号，把引信的一端铺到它旁边。把观众席留在点火区外。",
-        "En": "Look up the casing for a firecracker string or a salute. Finish it at the workbench and put the finished piece on open ground.\nFor an opening cue, run one end of a fuse alongside it. Keep spectator seating outside the display area.",
-        "PrepareZh": "成串鞭炮或震天雷外壳、烟花工作台",
-        "PrepareEn": "A firecracker string or salute casing and the workbench",
-        "ResultZh": "能接入引信的开场花火",
-        "ResultEn": "A placeable opening effect for a fuse line",
-        "Materials": [
-          "vintagefireworks:casing-boellerkette",
-          "vintagefireworks:chain",
-          "vintagefireworks:casing-kanonenschlag",
-          "vintagefireworks:salute"
-        ]
-      },
-      {
-        "Cards": [
-          "firefuse"
-        ],
-        "Zh": "按配方先做普通引信。需要改变先后次序时，分别查看快速与慢速引信的配方。\n沿地面铺到烟花旁边，检查相邻段是否接续。先铺一小段观察传递速度，再为不同组安排长度和快慢。",
-        "En": "Craft ordinary fuses first. Check the fast and slow variants when planning the order of the display.\nLay a line along the ground up to a firework. Check adjacent segments for gaps. Try a short run before choosing the length and speed for each group.",
-        "PrepareZh": "普通、快速或慢速引信，已摆好的烟花",
-        "PrepareEn": "Normal, fast or slow fuses and placed fireworks",
-        "ResultZh": "可以分批点亮场地的引信线路",
-        "ResultEn": "Fuse lines for staggered effects",
-        "Materials": [
-          "vintagefireworks:fuse-normal",
-          "vintagefireworks:fuse-schnell",
-          "vintagefireworks:fuse-langsam"
-        ]
-      },
-      {
-        "Cards": [
-          "igniter"
-        ],
-        "Zh": "用木板、木棍和燧石做压杆式点火器。放在引信起点旁，要一同启动的线路各留一端与点火器相邻。\n按 Shift + 右键调整延时。检查相邻烟花和引信，准备好后右键启动倒计时。归零时相邻的线路会一起点燃。",
-        "En": "Use planks, a stick and flint for the plunger. Place it next to the start of the fuse. Bring the ends of any other lines that should start together next to it.\nShift + right-click to set the delay. Check adjacent fireworks and lines, then right-click to start the countdown. Adjacent runs light together at zero.",
-        "PrepareZh": "木板 ×3、木棍、燧石、引信",
-        "PrepareEn": "3 planks, a stick, flint and a fuse",
-        "ResultZh": "可调延时的统一开场信号",
-        "ResultEn": "One timed start for several lines",
-        "Materials": [
-          "game:plank-oak",
-          "game:stick",
-          "game:flint",
-          "vintagefireworks:igniter",
-          "vintagefireworks:fuse-normal"
-        ]
-      },
-      {
-        "Cards": [
-          "battery"
-        ],
-        "Zh": "先用九发组合烟花外壳试做。在工作台选发射方式，查看预览中各发的先后次序，再取出成品。也可选地面型魔术弹。\n摆在上方开阔的位置，核对底座名称和发数。等所有人站到观赏位置后再启动。",
-        "En": "Start with a nine-shot battery casing. Choose the firing pattern at the bench and preview the sequence before crafting. A ground Roman candle is another option.\nPlace it with a clear sky overhead. Check the base label and shot count and let everyone reach the viewing area before starting.",
-        "PrepareZh": "组合烟花或地面魔术弹外壳、烟花工作台",
-        "PrepareEn": "A battery or ground Roman candle casing and the workbench",
-        "ResultZh": "能按选定方式连发的地面烟花",
-        "ResultEn": "A ground firework that fires a sequence",
-        "Materials": [
-          "vintagefireworks:casing-batterie-9",
-          "vintagefireworks:battery-9-neu",
-          "vintagefireworks:casing-roemischelicht",
-          "vintagefireworks:romancandle-neu"
-        ]
-      },
-      {
-        "Cards": [
-          "shelltube"
-        ],
-        "Zh": "在手册选定一种口径。初次可查看 75 毫米礼花筒的配方，做出空筒后摆在露天。\n对准筒身读出口径与装填状态。备弹时照这个数字选外壳，已装填的礼花筒也能完成本项。",
-        "En": "Choose a calibre in the handbook. Start with the 75 mm mortar recipe and set the empty tube outdoors.\nAim at the tube to read the calibre and load state. Match that number when selecting a casing. An already loaded mortar also counts here.",
-        "PrepareZh": "礼花筒、上方开阔的地面",
-        "PrepareEn": "A shell mortar and open ground with clear sky",
-        "ResultZh": "带有明确口径的礼花筒位",
-        "ResultEn": "A mortar position with a known calibre",
-        "Materials": [
-          "vintagefireworks:mortar-75-leer",
-          "vintagefireworks:mortar-100-leer",
-          "vintagefireworks:mortar-150-leer"
-        ]
-      },
-      {
-        "Cards": [
-          "loadshell"
-        ],
-        "Zh": "在烟花工作台用对应外壳制作礼花弹。比如 75 毫米球形礼花弹应配 75 毫米礼花筒。\n手持成品对准筒身右键，确认名称变为「已装填」。若礼花弹平放在地上，先收回，再对准筒身操作。任务记录后再决定何时燃放。",
-        "En": "Use the matching casing at the bench to make a shell. For example, pair a 75 mm spherical shell with a 75 mm mortar.\nRight-click the tube with the finished shell and check for the loaded label. If the shell is lying on the ground, pick it back up and aim at the tube. Wait for credit before firing.",
-        "PrepareZh": "同口径的礼花筒和礼花弹",
-        "PrepareEn": "A mortar and shell of matching calibre",
-        "ResultZh": "一只处于已装填状态的礼花筒",
-        "ResultEn": "A mortar displaying its loaded state",
-        "Materials": [
-          "vintagefireworks:casing-kugelbombe-75",
-          "vintagefireworks:shell-75",
-          "vintagefireworks:mortar-75-leer",
-          "vintagefireworks:mortar-75-geladen"
-        ]
-      },
-      {
-        "Cards": [
-          "motif"
-        ],
-        "Zh": "在工作台把花型改成「文字」，先输入短词预览。一枚礼花弹最多写八个字符，长句会分行，每次制作下一行。\n要画图就选「自绘图案」，点「绘制」。画布是 32 × 32 格，最多用 320 个点，左键画、右键擦。画对称图时可打开镜像。\n先预览，再按行备齐礼花弹。把同组各行安排在同一时刻绽放。",
-        "En": "Select the text shape and preview a short word. Each shell holds up to eight characters. Longer messages wrap, and each craft makes the next line.\nFor a motif choose the custom shape and open the drawing panel. Use up to 320 dots on the 32 × 32 grid. Left-click to draw, right-click to erase and mirror for symmetry.\nPreview the result, prepare one shell per line and time all lines to bloom together.",
-        "PrepareZh": "烟花工作台、礼花弹外壳",
-        "PrepareEn": "Fireworks workbench and shell casing",
-        "ResultZh": "可在烟花秀中使用的题字或点阵图案",
-        "ResultEn": "Lettering or a pixel motif for a show",
-        "Materials": [
-          "vintagefireworks:fireworkscreator-north",
-          "vintagefireworks:casing-kugelbombe-100",
-          "vintagefireworks:shell-100"
-        ]
-      },
-      {
-        "Cards": [
-          "showmachine"
-        ],
-        "Zh": "按配方组合约纳斯组件和其余材料，放下生存型编排机。先把礼花弹和火箭烟花装进弹仓，选一个短预设，查看发射阵线和观众的位置。\n选择「自编节目」并打开编辑器。在时间轴上添加一发，圆点代表绽放时刻，前面的线段代表飞行时间。拖动调整后保存节目。\n可从菜单启动，也可用引信或点火器开场。定时开场前先读菜单里的时钟。生存型实际燃放的烟花取自弹仓。",
-        "En": "Follow the recipe for the survival machine and place it. Stock the magazine with finished shells and rockets. Choose a short preset and check the launch line against the viewing area.\nSelect a custom show and open the editor. Add a shot on the timeline. The dot marks the burst and the preceding line shows flight time. Drag to adjust and save the programme.\nStart from the menu, a fuse or a plunger. For a scheduled show, check the clock shown in the menu first. The survival machine fires what you stock in the magazine.",
-        "PrepareZh": "约纳斯组件、时间齿轮、黄铜板、普通引信、成品烟花",
-        "PrepareEn": "Jonas components, temporal gear, brass plates, normal fuses and finished fireworks",
-        "ResultZh": "有弹仓和时间轴的生存型编排机",
-        "ResultEn": "A survival show machine with a magazine and timeline",
-        "Materials": [
-          "game:jonasframes-gearbox01",
-          "game:jonasframes-oscillator01",
-          "game:gear-temporal",
-          "game:metalplate-brass",
-          "vintagefireworks:fuse-normal",
-          "vintagefireworks:showmachine-survival-north"
-        ]
-      },
-      {
-        "Cards": [
           "claypot"
         ],
         "Zh": "拿黏土潜行右键，在塑形菜单选烹饪锅，按层补齐锅底和锅壁。把陶坯送进坑窑，取出烧好的陶锅，在领地内按地面存放提示摆下。\n取回空锅。荒径枝火、炭床直烤和斜搭大火堆可以直接放锅。选三足架锅、双锅营火、长灶或泥炭合灶时，先清空炉位，再拿木棍按 Ctrl + Shift + 右键搭架。\n拿空锅右键放进空炉位。点火，把两块生红肉分放在同一行的两个食材格。看到炖肉后，拿碗右键盛饭。",
@@ -15279,39 +15890,551 @@
           "bricklayers:glazedmug-raw-clear-black-checker",
           "bricklayers:glazedmug-burnt-clear-black-checker"
         ]
+      },
+      {
+        "Cards": [
+          "roadbed"
+        ],
+        "Zh": "铲子按 F 选「只压实泥土」，对准泥土顶面长按右键。进度条走完就松手，走近这格压实泥土。\n要做墙基，在 F 菜单的「夯土类型设置」选纹样，再对压实泥土做一次。留一格路基与墙面对照。",
+        "En": "Press F with a shovel and select the soil-only mode. Hold right-click on top of bare soil. Release when the bar fills and step up to the packed dirt.\nFor a wall base, choose a rammed earth finish in the shovel settings and repeat on packed dirt. Keep one roadbed block for comparison.",
+        "PrepareZh": "铲子、一格裸土",
+        "PrepareEn": "Shovel and bare soil",
+        "ResultZh": "第一遍得到压实泥土，第二遍得到所选夯土",
+        "ResultEn": "One pass packs soil. A second gives your chosen rammed earth.",
+        "Materials": [
+          "game:shovel-flint",
+          "game:packeddirt",
+          "game:rammed-light-plain"
+        ]
+      },
+      {
+        "Cards": [
+          "loosen"
+        ],
+        "Zh": "清空上方，锄头按 F 选「分层松土」。对顶面长按右键，夯土先变压实泥土。松手再按一次，得到低肥力泥土。\n测试包还启用了「翻松森林地表」，可单独处理林地。准备播种前把锄头切回「耕地」，在水源附近翻耕。",
+        "En": "Clear the top. Select layered loosening with F on the hoe. Hold right-click on top to turn rammed earth into packed dirt. Release and repeat for low fertility soil.\nThis pack also enables the separate forest floor mode. Switch back to tilling before preparing a plot near water.",
+        "PrepareZh": "锄头、废弃的夯土路段",
+        "PrepareEn": "Hoe and a disused stretch of rammed earth",
+        "ResultZh": "旧路恢复为可以翻耕的土壤",
+        "ResultEn": "Soil ready for tilling",
+        "Materials": [
+          "game:hoe-flint",
+          "game:rammed-light-plain",
+          "game:packeddirt"
+        ]
+      },
+      {
+        "Cards": [
+          "stonepath"
+        ],
+        "Zh": "选一格普通泥土，手持一颗石块，按 Shift 加右键在顶面放下散石。测试包允许用散石替换割过的矮草茬。\n铲子按 F 切到「自动压筑」，瞄准单颗散石长按右键。检查脚下的方块名，若只得到压实泥土，下一格先检查散石和铲子模式。",
+        "En": "Start on ordinary soil. Shift-right-click the top with one stone to lay it loose. In this pack a loose stone can replace cut grass stubble.\nSelect automatic compaction with F on your shovel. Hold right-click on the single stone. Check the block name underfoot. If you only got packed dirt, check the loose stone and shovel mode on the next square.",
+        "PrepareZh": "散石、铲子、普通泥土",
+        "PrepareEn": "Loose stones, shovel and ordinary soil",
+        "ResultZh": "一颗散石和下方泥土变成整格石子小径",
+        "ResultEn": "One stone and the soil beneath become a full path block.",
+        "Materials": [
+          "game:stone-granite",
+          "game:shovel-flint",
+          "game:stonepath-free"
+        ]
+      },
+      {
+        "Cards": [
+          "pathslab"
+        ],
+        "Zh": "在缓坡下沿留一格石子小径。锄头按 F 选「修整台阶」，对顶面长按右键，半秒后松开。\n从低处走上去试试。若要补回整格，用同一模式再修整一次。原位修整每次只改脚下这一格。",
+        "En": "Leave a stone path block at the foot of a gentle rise. Select slab shaping with F on the hoe. Hold right-click on top for half a second and release.\nWalk up from below. Repeat in the same mode to restore the full block. Each pass reshapes just one block in place.",
+        "PrepareZh": "锄头、石子小径或小径楼梯",
+        "PrepareEn": "Hoe and a stone path block or stair",
+        "ResultZh": "半格高的石子路台阶",
+        "ResultEn": "A half-height stone path slab",
+        "Materials": [
+          "game:hoe-flint",
+          "game:stonepath-free",
+          "game:stonepathslab-free"
+        ]
+      },
+      {
+        "Cards": [
+          "pathstairs"
+        ],
+        "Zh": "在一格高差前试做一级。锄头按 F 选「修整楼梯」，朝坡顶站好，对准小径顶面长按右键。\n从坡脚检查方向。若反了，用同一模式复原，换个朝向再做。要接缓坡可切到「修整台阶」直接改成半阶。",
+        "En": "Try one stair below a one-block rise. Select stair shaping with F on your hoe. Face uphill and hold right-click on the top of the path.\nCheck the approach from below. Reverse a misplaced stair by restoring the block in the same mode, then face the other way and try again. Switch to slab mode to make a half-step directly.",
+        "PrepareZh": "锄头、整格小径或小径台阶",
+        "PrepareEn": "Hoe and a full path block or slab",
+        "ResultZh": "朝向坡顶的石子路楼梯",
+        "ResultEn": "A stone path stair leading uphill",
+        "Materials": [
+          "game:hoe-flint",
+          "game:stonepathslab-free",
+          "game:stonepathstairs-up-north-free"
+        ]
+      },
+      {
+        "Cards": [
+          "woodpath"
+        ],
+        "Zh": "将锯子放在快捷栏第 1 至 9 格之一，木板紧挨着放在右边一格。手持锯子按 F 选「木路施工」。\n面朝栈道延伸方向，瞄准支撑面顶部长按右键一秒。检查第一格纹理再继续。支撑面上方要空出来，副手的木板请先移到锯子右边。",
+        "En": "Put the saw in hotbar slot 1 through 9 and boards in the very next slot to its right. Hold the saw and select wooden path construction with F.\nFace along the boardwalk. Hold right-click on the top of the support for one second. Check the grain before continuing. Clear the space above and move any offhand boards next to the saw.",
+        "PrepareZh": "锯子、每格一块木板、稳固支撑面",
+        "PrepareEn": "Saw, one board per block and firm support",
+        "ResultZh": "每块木板铺出一格同木种木路",
+        "ResultEn": "One matching wooden path per board",
+        "Materials": [
+          "game:saw-copper",
+          "game:plank-acacia",
+          "game:woodenpath-acacia-ns"
+        ]
+      },
+      {
+        "Cards": [
+          "rockfinish"
+        ],
+        "Zh": "先按 H 查该岩性的磨光石配方，清掉石面装饰。主手拿凿子，副手拿锤子，按 F 选「石面加工」。\n对准原石任一面长按右键约 1.5 秒。要继续雕刻，切回原有凿刻模式。若要破碎岩石，另选一块原石，主手拿锤按 F 选「破碎岩石」。",
+        "En": "Check the polishing recipe for your rock with H and clear surface decorations. Hold the chisel in your main hand and a hammer off hand. Choose stone finishing with F.\nHold right-click on any face for about 1.5 seconds. Switch back to a chiselling mode for carving. For cracked rock, use a separate raw block and select rock cracking with the hammer in your main hand.",
+        "PrepareZh": "配方支持的原石、凿子、锤子",
+        "PrepareEn": "A rock with a polishing recipe, chisel and hammer",
+        "ResultZh": "整块石料保留岩性，表面磨光",
+        "ResultEn": "A full polished block of the original rock type",
+        "Materials": [
+          "game:rock-andesite",
+          "game:chisel-copper",
+          "game:hammer-copper",
+          "game:rockpolished-andesite"
+        ]
+      },
+      {
+        "Cards": [
+          "laytiles"
+        ],
+        "Zh": "想与街面齐平就先挖深一格，清掉支撑面上的积雪、装饰和液体。手持六片相同砖片，地砖胶结料放在右侧紧邻的快捷栏格。\n松开 Shift，瞄准稳固支撑面长按右键约 1.5 秒。先铺一块暗面砖留作抛光样板。要直接铺光面砖，换成六片同岩性的亮面砖片。",
+        "En": "Dig one block down for a flush surface. Clear snow, decorations and liquid. Hold six matching pieces and put tile cement immediately to their right on the hotbar.\nRelease Shift and hold right-click on firm support for about 1.5 seconds. Lay one dull block for polishing practice. Six matching shiny pieces give a polished block directly.",
+        "PrepareZh": "同岩性、同光泽石砖片 ×6，地砖胶结料 ×1",
+        "PrepareEn": "Six tile pieces of one rock and finish, one tile cement",
+        "ResultZh": "整块地砖与周围路面齐平",
+        "ResultEn": "A full tile block level with the street",
+        "Materials": [
+          "bricklayers:stonerawtile-granite",
+          "bricklayers:cement-tile",
+          "bricklayers:stonetiles-dull-granite",
+          "bricklayers:stonerawtileshiny-granite"
+        ]
+      },
+      {
+        "Cards": [
+          "polishtiles"
+        ],
+        "Zh": "主手拿抛光套件，右侧相邻快捷栏放凿子。按本包配方，每格要预留套件 12 点、凿子 6 点耐久。\n松开 Shift，瞄准整块暗面地砖长按右键三秒。和旁边未加工的地砖比较光泽。若进度条没出现，先检查脚下是否只铺了薄贴片。",
+        "En": "Hold the polishing set and put the chisel in the next hotbar slot to the right. Allow 12 durability on the set and 6 on the chisel per block.\nRelease Shift and hold right-click on the full dull tile block for three seconds. Compare its finish to a neighbouring tile. If the bar fails to appear, check for a thin facing underfoot.",
+        "PrepareZh": "整块暗面石地砖、抛光套件、凿子",
+        "PrepareEn": "Full dull stone tile block, polishing set and chisel",
+        "ResultZh": "暗面砖原位变成同岩性光面砖",
+        "ResultEn": "A polished tile of the same rock type",
+        "Materials": [
+          "bricklayers:stonetiles-dull-granite",
+          "bricklayers:polishingset-oak",
+          "game:chisel-copper",
+          "bricklayers:stonetiles-polished-granite"
+        ]
+      },
+      {
+        "Cards": [
+          "lifttiles"
+        ],
+        "Zh": "生存模式下腾出背包空间，工具至少留 3 点耐久。对准要拆的整块地砖，按住 Shift 再长按右键约 1.5 秒。\n捡起溢出到地面的砖片，按岩性与光泽分堆。另取一份地砖胶结料，到新位置重铺。",
+        "En": "In survival, clear inventory space and reserve 3 tool durability. Aim at a full tile block, hold Shift and hold right-click for about 1.5 seconds.\nPick up overflow from the ground. Sort the pieces by stone and finish, then use fresh cement at the new site.",
+        "PrepareZh": "锤子或镐、整块暗面或光面石地砖",
+        "PrepareEn": "Hammer or pick and a full dull or polished tile block",
+        "ResultZh": "回收六片对应砖料",
+        "ResultEn": "Six matching pieces recovered",
+        "Materials": [
+          "game:hammer-copper",
+          "bricklayers:stonerawtile-granite",
+          "bricklayers:stonerawtileshiny-granite",
+          "bricklayers:cement-tile"
+        ]
+      },
+      {
+        "Cards": [
+          "crosscut"
+        ],
+        "Zh": "在 RKN 台面摆六根支撑梁，上排放满，中排两边和下排中间各一根。下排两角各放一条绳，中间的工具格留空，手持锤子长按右键做锯架。\n腾出宽、长、高各三格的空间。底层中心留出下接竖轴的位置，放下机架，铁箭头指向出料端。\n依次手持转角传动组、带齿夹送辊组、曲柄飞轮、配重吊具、锯弓、锯条，逐件右键安装。副手拿锤，主手拿钉子和垫片，右键四次钉牢。",
+        "En": "On an RKN surface, fill the far row with support beams. Place beams on both sides of the middle row and in the near centre. Put rope in the near corners. Leave the centre empty and hold right-click with a hammer.\nClear a 3 × 3 × 3 space. Allow for a vertical axle under the bottom centre. Place the frame with the iron arrow pointing towards the output.\nRight-click to fit the angle drive, toothed rollers, crank flywheel, counterweight hoist, sash and blade in order. With a hammer off hand and nails and strips in your main hand, right-click four times to fasten the joints.",
+        "PrepareZh": "截木锯架、六件配件、安装用钉子和垫片 ×4、锤子",
+        "PrepareEn": "Saw frame, six fittings, four sets of nails and strips for assembly, hammer",
+        "ResultZh": "落架记进度，装齐并钉牢后可通动力",
+        "ResultEn": "Placement earns credit. Finish the fittings and joints before applying power.",
+        "Materials": [
+          "vsslssmod:timberpart-angle",
+          "vsslssmod:timberpart-griprollers",
+          "vsslssmod:timberpart-crank",
+          "vsslssmod:timberpart-hoist",
+          "vsslssmod:timberpart-sash",
+          "vsslssmod:timberpart-blade"
+        ]
+      },
+      {
+        "Cards": [
+          "timberdrive"
+        ],
+        "Zh": "把横轴引到机架下，用转角齿轮向上转，竖轴紧贴底座中心。留出实心承托和能伸手操作制动器的位置。先空载看辊子和皮带扣。\n接长线时，地板下第一层装竖轴，第二层装轴口向上的正齿轮。主机中心相距三格，中间两只齿轮也各装支承轴，轮缘逐格相接。\n去枝机和截木锯内部增速到输入的 1.5 倍。工作轴超过 2.00 会从轴承冒烟，先降低上游传动比。带载停转时先断开支路逐台试。",
+        "En": "Bring a horizontal shaft under the frame. Turn upwards with angled gears and run a vertical axle flush to the centre of the base. Provide solid supports and an accessible brake. Watch the unloaded rollers and belt fasteners.\nFor a longer line, put vertical axles one layer below the floor and upward-facing spur gears in the next layer. The main frames are three blocks apart centre to centre. Support both intervening gears on axles so their rims mesh.\nThe delimber and saw multiply speed by 1.5. Above 2.00 working speed, smoking bearings signal a need to lower the upstream ratio. If the drive stalls under load, disconnect branches and test individually.",
+        "PrepareZh": "动力源、转角齿轮、木轴、制动器、正齿轮",
+        "PrepareEn": "Power source, angled gears, axles, brake and spur gears",
+        "ResultZh": "松闸空转，逐台确认底部受力",
+        "ResultEn": "Release the brake and confirm each unloaded drive turns.",
+        "Materials": [
+          "game:woodenaxle-we",
+          "game:angledgears-nu",
+          "game:woodenaxle-ud",
+          "game:spurgear-u",
+          "game:brake-east"
+        ]
+      },
+      {
+        "Cards": [
+          "firstlog"
+        ],
+        "Zh": "从锯架中心沿箭头数两格，在与底座同高处放箱子，紧贴锯床前端。检查树干的树枝数为零，剩余原木数大于零。\n接通动力。背着树干时主手留空，右键锯架。能拿在手里时也可手持树干右键。观察锯弓下切，等箱里出现第一根原木再接上游。",
+        "En": "Count two blocks along the arrow from the saw centre. Place a chest flush against the front at base height. Check that the trunk has zero branches and at least one log left.\nApply power. With the trunk on your back, right-click the saw with your main hand empty. A trunk held in hand can also be inserted directly. Watch the sash cut down and wait for a log in the chest before connecting upstream machines.",
+        "PrepareZh": "已装好的截木锯、去净枝的伐木扩展树干、空箱",
+        "PrepareEn": "Assembled saw, debranched Logging Expanded trunk and empty chest",
+        "ResultZh": "锯后余料逐渐缩短，前方箱中收到原木",
+        "ResultEn": "The remaining trunk shortens and a log reaches the front chest.",
+        "Materials": [
+          "vsslssmod:timberframe-crosscut",
+          "game:woodenaxle-ud",
+          "game:chest-east"
+        ]
+      },
+      {
+        "Cards": [
+          "delimber"
+        ],
+        "Zh": "从锯架中心逆箭头退三格，留宽三、长三、高两格。两机底座同高，去枝机箭头朝锯床，底部中心接竖轴。\n依次右键装转角传动组、带齿夹送辊组、复合齿轮组、刀环座和去枝刀组。副手拿锤，主手拿钉子和垫片，钉牢三组。\n先给侧面接好收料斗。每次最多去掉十二根树枝，瞄准机器看「侧料」和剩余树枝数。",
+        "En": "Go three blocks back from the saw centre against the arrow. Clear a space three wide, three long and two high. Keep both bases level, point the delimber at the saw and connect a vertical axle below the centre.\nRight-click to fit the angle drive, toothed rollers, compound gears, knife ring and knives in order. Hold a hammer off hand and fasten three joints with nails and strips.\nFit a collector to the side before feeding. The machine strips up to twelve branches per pass. Aim at it to check side output and remaining branches.",
+        "PrepareZh": "去枝机架、五件配件、钉子和垫片 ×3、锤子",
+        "PrepareEn": "Delimber frame, five fittings, three sets of nails and strips, hammer",
+        "ResultZh": "净枝树干直送锯床，木棍从侧面送出",
+        "ResultEn": "Debranched trunks go straight to the saw and sticks leave at the side.",
+        "Materials": [
+          "vsslssmod:timberframe-delimber",
+          "vsslssmod:timberpart-angle",
+          "vsslssmod:timberpart-griprollers",
+          "vsslssmod:timberpart-geartrain",
+          "vsslssmod:timberpart-ring",
+          "vsslssmod:timberpart-knives"
+        ]
+      },
+      {
+        "Cards": [
+          "woodcollector"
+        ],
+        "Zh": "面朝去枝机的出料方向，从机心往右数两格，放下收料斗架。左边同样能接，机器先试右侧。\n右键装木制集料斗身和卸料闸板，副手拿锤，用一份钉子和垫片钉牢。斗靠重力卸料，先尝试箭头前方同高的箱子，再尝试斗底。\n斗内有八个料位。留一条开箱通道，满斗会让上游停工。",
+        "En": "Face along the delimber arrow and count two blocks right from the centre. Place the collector frame there. The left side also works, with the right checked first.\nFit the wooden funnel and discharge gate. Fasten one joint with a hammer off hand and nails and strips. Gravity feeds a level chest ahead of the arrow first, then a chest underneath.\nLeave an aisle to reach the chest. When all eight slots fill, upstream work pauses.",
+        "PrepareZh": "收料斗架、斗身、闸板、钉子和垫片 ×1、锤子、箱子",
+        "PrepareEn": "Collector frame, funnel, gate, one set of nails and strips, hammer and chest",
+        "ResultZh": "侧料斗可把木棍送进箱子",
+        "ResultEn": "A side collector ready to discharge sticks into a chest.",
+        "Materials": [
+          "vsslssmod:timberframe-collector",
+          "vsslssmod:timberpart-funnel",
+          "vsslssmod:timberpart-gate"
+        ]
+      },
+      {
+        "Cards": [
+          "feedrack"
+        ],
+        "Zh": "从去枝机中心往后数三格，留宽一、长三、高两格。进料架箭头朝去枝机，底座与去枝机同高，底下接竖轴。\n依次装转角传动组、长架进料辊组、绑绳托架，副手拿锤钉牢两组。把树干储物架的窄端贴住进料架后端，最近一格离机心两格。\n背着树干时空主手右键空储物架。架上已有木料时空手会取回末段，续装请手持树干。储物架最多放四段，最大 XL，更大的树干直接喂进料架。",
+        "En": "Count three blocks behind the delimber centre. Clear one block across, three along and two high. Point the feed rack at the delimber, level with its base. Fit a vertical axle below.\nInstall the angle drive, long feed rollers and rope cradle. Fasten two joints with a hammer off hand. Butt the narrow end of trunk storage against the rear. Its nearest block is two blocks from the feed centre.\nWith a trunk on your back, right-click empty storage with an empty main hand. An empty hand retrieves the last trunk from occupied storage. Hold a trunk to add more. Storage fits four up to XL. Offer larger trunks directly to the feed rack.",
+        "PrepareZh": "进料架底架、三件配件、钉子和垫片 ×2、锤子、树干储物架",
+        "PrepareEn": "Feed frame, three fittings, two sets of nails and strips, hammer, trunk storage",
+        "ResultZh": "接通动力前核对箭头，松闸后进料架从后方取料",
+        "ResultEn": "After checking the arrow, release the brake for automatic feeding from the rear.",
+        "Materials": [
+          "vsslssmod:timberframe-feedrack",
+          "vsslssmod:timberpart-angle",
+          "vsslssmod:timberpart-feedrollers",
+          "vsslssmod:timberpart-cradle"
+        ]
+      },
+      {
+        "Cards": [
+          "logrollers"
+        ],
+        "Zh": "移开试车箱，从截木锯中心沿箭头数两格，同高放第一段辊道。装转角传动组和输送辊对，副手拿锤钉牢一组。每段下接一根竖轴。\n放一根原木试送。平送时把箱子紧贴前端，底座同高。落料时在辊道前留一格空气，把接收口放在这格空气正下方。",
+        "En": "Move the test chest. Place the first rollers two blocks ahead of the saw centre at base height. Fit the angle drive and roller pair. Fasten one joint with a hammer off hand. Connect a vertical axle under every section.\nTry one log. For level delivery, put a chest flush against the front at the same height. For a drop, leave the block ahead empty and put the inlet immediately below that space.",
+        "PrepareZh": "辊道架、转角传动组、输送辊对、钉子和垫片 ×1、锤子、竖轴",
+        "PrepareEn": "Roller frame, angle drive, roller pair, one set of nails and strips, hammer, vertical axle",
+        "ResultZh": "单根原木沿箭头到达接收口",
+        "ResultEn": "A log travels along the arrow to the inlet.",
+        "Materials": [
+          "vsslssmod:timberframe-rollers",
+          "vsslssmod:timberpart-angle",
+          "vsslssmod:timberpart-rollers"
+        ]
+      },
+      {
+        "Cards": [
+          "logdiverter"
+        ],
+        "Zh": "沿辊道放下分流器，装好分度轴和辊台，副手拿锤钉牢一组。底部接竖轴，直、左、右三段出口辊道的箭头都指向外。\n空手右键切换。「三路轮送」按直、左、右循环，「直行优先」按直、左、直、右循环。两种轮送都会跳过堵住的出口。\n调试单台机器时固定一个出口。该出口堵塞时分流器会等候。",
+        "En": "Place the diverter in line. Fit the indexing shaft and table. Fasten one joint with a hammer off hand and connect a vertical axle below. Point all three exit rollers outwards.\nRight-click empty-handed to switch modes. Three-way rotation cycles straight, left, right. Straight priority cycles straight, left, straight, right. Both skip blocked exits.\nFor a single-machine test, select a fixed exit. The diverter waits if that outlet is blocked.",
+        "PrepareZh": "分流器架、分度轴、辊台、钉子和垫片 ×1、锤子、竖轴",
+        "PrepareEn": "Diverter frame, indexing shaft, table, one set of nails and strips, hammer, vertical axle",
+        "ResultZh": "三条畅通支路轮流收到原木",
+        "ResultEn": "Open branches take turns receiving logs.",
+        "Materials": [
+          "vsslssmod:timberframe-diverter",
+          "vsslssmod:timberpart-index",
+          "vsslssmod:timberpart-table"
+        ]
+      },
+      {
+        "Cards": [
+          "milloutlets"
+        ],
+        "Zh": "每台机单独接动力，收料斗与对应底座同高。从放机架的位置起算。锯木机入口在左一格、上三格。末段辊道高出底座四格，向入口上方空格落料，前方第二格放木板斗。\n剥皮机入口在左一格、上两格。辊道高出三格。前两格再左一格接去皮原木，左侧第二格接树皮。只装一个斗会混收。\n劈柴机从背面正中平送，辊道高出底座一格或两格，正前方第一格放木柴斗。每次固定一个分流出口，投一根原木试机。",
+        "En": "Power each machine separately and set collectors level with its base. Measure from frame placement. The sawmill inlet is one left and three up. End the rollers four up, feeding into air above the inlet. Collect boards two ahead.\nThe debarker inlet is one left and two up. End the rollers three up. Collect stripped logs two ahead and one left, bark two left. A single collector receives both.\nFeed the chopper horizontally at the centre rear, one or two above its base. Collect firewood one ahead. Select one fixed outlet at a time and test with a single log.",
+        "PrepareZh": "三台装好刀具的沉浸木工机、辊道、收料斗、箱子",
+        "PrepareEn": "Three tooled Immersive Woodworking machines, rollers, collectors and chests",
+        "ResultZh": "木板、去皮原木、树皮和木柴各有去处",
+        "ResultEn": "Separate destinations for boards, stripped logs, bark and firewood",
+        "Materials": [
+          "immersivewoodworking:sawmill-frame-north",
+          "immersivewoodworking:debarker-frame-north",
+          "immersivewoodworking:chopper-frame-west",
+          "vsslssmod:timberframe-rollers",
+          "vsslssmod:timberframe-collector"
+        ]
+      },
+      {
+        "Cards": [
+          "millplan"
+        ],
+        "Zh": "在同一领地内量出宽三格、长九格的主机区，外侧留检修通道。示例由南向北送料。从南端起，在中线第二、第五和第八格分别标出进料架、去枝机和截木锯中心。\n先留底部竖轴和地下齿列。去枝机中心向东两格接木棍斗，锯床中心向北两格接第一段辊道。用「树干进料架」分步模型核对间距。\n六种机架各装一台共要十二份安装用钉子和垫片。每多一段辊道或一只斗，另加一份。配方里消耗的钉子分开准备。",
+        "En": "Mark a three-by-nine strip in one territory, leaving access around it. Feed north in this example. Counting from the south, mark centreline positions two, five and eight for the rack, delimber and saw.\nReserve space below for vertical axles and gears. Set the stick collector two east of the delimber centre and the first rollers two north of the saw centre. Check spacing in the Trunk Feed Rack model.\nOne of each frame needs twelve sets of nails and strips for assembly. Add one per extra roller or collector. Set aside separate nails for crafting.",
+        "PrepareZh": "平地、三处中心标记、木轴和机架",
+        "PrepareEn": "Level ground, three centre markers, axles and frames",
+        "ResultZh": "三台主机同高，出料方向一致，侧面留出收料位",
+        "ResultEn": "Three level machines face the same way with room for side collection.",
+        "Materials": [
+          "vsslssmod:timberframe-feedrack",
+          "vsslssmod:timberframe-delimber",
+          "vsslssmod:timberframe-crosscut",
+          "game:woodenaxle-ud",
+          "game:metalnailsandstrips-iron"
+        ]
+      },
+      {
+        "Cards": [
+          "milltrial"
+        ],
+        "Zh": "在木场南侧接大型水车，留出尾水渠和检修通道。示例槽口高出轮心十四格，水从轮心以东三格处落下。等南侧水轮被落水带动，检查主轴上的制动器并确认辊道转动。\n分流器选「三路轮送」。清空三条支路，从南端空储物架送入一段带枝橡树干，先到去枝机东侧收五根木棍。\n按示例配置，北箱收二十四块橡木板，西边两箱分别收一根去皮橡木和三份树皮，东箱收十份木柴。若用别的树干，按原木数和树枝数核对。",
+        "En": "Connect a large waterwheel south of the yard. Leave a tailrace and service access. The flume outlet is fourteen blocks above the hub and drops water three blocks east of it. Wait for the southern wheel to turn. Check the main shaft brake and watch the rollers.\nSelect three-way rotation. Clear the branches and load the oak trunk into empty storage at the south end. Look east of the delimber for five sticks.\nWith the example settings, expect 24 oak boards north, one stripped oak log and three bark in separate western chests, and ten firewood east. Adjust expectations for the log and branch counts of other trunks.",
+        "PrepareZh": "接好水轮的木工线、含三根原木和五根树枝的橡树干、五只空箱",
+        "PrepareEn": "Water-powered test line, oak trunk with three logs and five branches, five empty chests",
+        "ResultZh": "从树干储架到五只箱子逐路核对产物",
+        "ResultEn": "Account for the trunk across all five chests.",
+        "Materials": [
+          "loggingmod:trunkstorage-oak-empty-north",
+          "cottageindustry:largewaterwheel-clean-north",
+          "game:brake-east",
+          "vsslssmod:timberframe-diverter",
+          "game:chest-south"
+        ]
+      },
+      {
+        "Cards": [
+          "millservice"
+        ],
+        "Zh": "全线停转先查落水和制动器。单机停转看钉牢进度与竖轴。去枝机卡住就清木棍箱和侧斗，截木锯拒收就查树枝是否去净。\n瞄准机架看进料、出料和侧料。出料受阻时从末端往回查箱子、收料斗、入口上方的空格和辊道箭头。锯上剩余原木数还在减少时，让它继续切。\n换刀前刹车，按住 Ctrl 空手右键，每次取回一组存料。去枝机或截木锯清空后再操作一次卸刀。手持新刀右键装回，保留原有接头，松闸试机。",
+        "En": "If everything stops, check the falling water and brake. For one idle machine, check joints and its vertical axle. Clear the stick chest and side collector for a stalled delimber. Check for branches if the saw rejects a trunk.\nRead input, output and side stock on the frame. Trace blocked output backwards from chests through collectors, air over inlets and roller arrows. Let the saw work while the remaining log count drops.\nBrake before servicing. Ctrl-right-click empty-handed to retrieve one stack at a time. Repeat on an empty delimber or saw to remove its tool. Right-click with the replacement, keep the fastened joints and release the brake to test.",
+        "PrepareZh": "制动器、空手、备用去枝刀组或截木锯条",
+        "PrepareEn": "Brake, empty hand and replacement knives or blade",
+        "ResultZh": "恢复送料后用一根原木复测出口",
+        "ResultEn": "Test the outlet with one log after restarting.",
+        "Materials": [
+          "game:brake-east",
+          "vsslssmod:timberpart-knives",
+          "vsslssmod:timberpart-blade"
+        ]
+      },
+      {
+        "Cards": [
+          "path"
+        ],
+        "Zh": "从营地出口选一条通往资源点的路线。铲子按 F 选「只压实泥土」，对准泥土顶面长按右键，完成第一遍后松手。\n要铺石子路，在普通泥土上用 Shift 加右键放一颗散石，改用「自动压筑」。遇到坡地，可在「铺路成街」查看半阶和楼梯的修法。",
+        "En": "Choose a route from camp to a resource site. Press F with a shovel, select soil-only compaction and hold right-click on top of soil. Release after one pass.\nFor stone paths, Shift-right-click ordinary soil with one stone and switch to automatic compaction. See From Paths to Streets for slabs and stairs on slopes.",
+        "PrepareZh": "铲子、泥土、散石",
+        "PrepareEn": "Shovel, soil and loose stones",
+        "ResultZh": "走近压实泥土、石子小径或踩出的土路确认进度",
+        "ResultEn": "Approach packed dirt, a stone path or a worn soil path for credit.",
+        "Materials": [
+          "game:shovel-flint",
+          "game:stone-granite",
+          "game:packeddirt",
+          "game:stonepath-free"
+        ],
+        "Handbook": "build"
+      },
+      {
+        "Cards": [
+          "boardwalk"
+        ],
+        "Zh": "沿岸先搭好支撑。锯子按 F 选「木路施工」，木板放在锯子右侧紧邻的快捷栏格，瞄准支撑面顶部长按右键。\n岸边有高差时，锄头按 F 选「修整台阶」或「修整楼梯」，在石子小径顶面施工。从水边走回岸上检查衔接。",
+        "En": "Build supports along the bank. Select wooden path construction with F on the saw, put boards immediately to its right on the hotbar and hold right-click on top of a support.\nUse the hoe’s slab or stair shaping modes on top of a stone path to handle changes in height. Walk back from the water to check the join.",
+        "PrepareZh": "锯子和木板，或锄头和石子小径",
+        "PrepareEn": "Saw and boards, or hoe and stone path",
+        "ResultZh": "木路、石子路台阶和楼梯任一种都可完成",
+        "ResultEn": "Any wooden path, stone path slab or stone path stair counts.",
+        "Materials": [
+          "game:saw-copper",
+          "game:plank-oak",
+          "game:hoe-flint",
+          "game:stonepath-free"
+        ],
+        "Handbook": "build"
+      },
+      {
+        "Cards": [
+          "stonefloor"
+        ],
+        "Zh": "选一块石地砖或小块石砖试铺，从门口看地面的高度和纹理，按同一方向铺完第一排。\n若要现场抛光，在「铺路成街」查「满铺石地砖」。先挖一格深，备齐六片同岩性、同光泽的石砖片和地砖胶结料。",
+        "En": "Try one stone tile or small stone brick. Check height and grain from the doorway and align the first row.\nFor polishing in place, see Full Stone Tiles in From Paths to Streets. Dig one block down and bring six pieces of matching rock and finish plus tile cement.",
+        "PrepareZh": "石地砖或小块石砖、平整地面",
+        "PrepareEn": "Stone tiles or small stone bricks and a level floor",
+        "ResultZh": "石砖地面铺好第一格",
+        "ResultEn": "The first square of stone flooring",
+        "Materials": [
+          "bricklayers:stonetile-normal-andesite",
+          "bricklayers:stonetiles-dull-granite",
+          "bricklayers:stonetiles-polished-granite"
+        ],
+        "Handbook": "build"
+      },
+      {
+        "Cards": [
+          "stamina"
+        ],
+        "Zh": "跑一小段或砍完一棵树，松开疾跑键和工具键，按 C 看耐力。连续歇两秒后开始恢复，站定比走路快，按 G 坐下通常更快。\n透支后等耐力回升至两成再跑。想短歇，先按 G 坐下再按 K。想睡觉，站稳直接按 K 躺下，约三秒后入睡，再按 K 起身。",
+        "En": "After a short run or felling a tree, release sprint and your tool. Check stamina with C. Recovery starts after two seconds. Standing beats walking, and sitting with G is usually faster.\nAfter exhaustion let stamina recover to 20% before running. For a rest, sit with G before pressing K. For sleep, press K while standing still and wait about three seconds. Press K again to rise.",
+        "PrepareZh": "安全的歇脚处、床铺或一块平地",
+        "PrepareEn": "A sheltered resting spot and a bed or level ground",
+        "ResultZh": "看耐力安排下一段劳动，看睡压决定何时入睡",
+        "ResultEn": "Plan work around stamina and sleep around sleep pressure.",
+        "Materials": [
+          "game:bed-hay-head-north"
+        ]
+      },
+      {
+        "Cards": [
+          "practice"
+        ],
+        "Zh": "输入 /trait mining 查看当前采矿进度。用同一种镐开采几块岩石，再挖一处工具等级足够的矿石。\n再查一次，比较采矿计数与下一级所需数量。本包矿石计数倍率为五。换镐种时留意各自的记录。输入 /trait all 查看其余特质。",
+        "En": "Check /trait mining before you start. Mine a few rock blocks with one type of pick, then try ore within its tier.\nCheck the count and distance to the next level again. This pack weights ore fivefold. Different pick types track progress separately. Use /trait all for an overview.",
+        "PrepareZh": "一把镐、可开采的岩层",
+        "PrepareEn": "A pick and mineable rock",
+        "ResultZh": "能分辨角色采矿成长与领地开采记录",
+        "ResultEn": "Read personal skill progress alongside the territory objective.",
+        "Materials": [
+          "game:pickaxe-copper",
+          "game:rock-granite"
+        ]
+      },
+      {
+        "Cards": [
+          "firstaid"
+        ],
+        "Zh": "离开危险处，按 C 检查受伤部位、出血和血量。等同伴送绷带时可持续按住 P 压住出血最多的伤口，松开后要重新检查。\n拿绷带或药敷完成使用动作，再看出血提示。酒精绷带还能清洁伤口。用安全水护理时，先核对提示是清理伤口还是清洗身体。",
+        "En": "Move to shelter and check injuries, bleeding and blood volume with C. While waiting for supplies, hold P to apply pressure to the worst bleed. Check again after releasing it.\nFinish the use action with a bandage or poultice and check the bleeding indicators. Alcohol-soaked bandages also clean wounds. With safe water, check whether the prompt targets a wound or washes the body.",
+        "PrepareZh": "干净绷带、酒精绷带或药敷，处理过的淡水",
+        "PrepareEn": "Clean or alcohol-soaked bandages or a poultice, treated fresh water",
+        "ResultZh": "能从人体窗确认出血是否停止，继续处理污染",
+        "ResultEn": "Check the body window for remaining bleeding and contamination.",
+        "Materials": [
+          "game:bandage-clean",
+          "game:bandage-alcoholed",
+          "game:poultice-reed-horsetail"
+        ]
+      },
+      {
+        "Cards": [
+          "rescue"
+        ],
+        "Zh": "倒地后趁还能交流，先报最近路标、行进方向和倒计时。本包倒地时限设为五分钟，昏迷期间聊天会静音。\n救援者在安全处靠近，按「救援」提示操作。需要挪动时先清空双手，在三格内按住拖动操作约三秒。移到遮蔽处再救援。\n起身后检查出血、血量和耐力。普通背负搬运需要对方同意，入水会中断，过河前先约好落脚点。",
+        "En": "While you can still communicate, report the nearest landmark, travel direction and countdown. This pack sets a five-minute downed timer and mutes chat while unconscious.\nApproach when safe and follow the revive prompt. To move someone, empty your hands and hold the drag action within three blocks for about three seconds. Move to cover before reviving.\nCheck bleeding, blood volume and stamina on recovery. Ordinary carrying requires consent and ends in water. Agree on a landing before crossing.",
+        "PrepareZh": "同伴、沿途路标、救护用品",
+        "PrepareEn": "A companion, route landmarks and medical supplies",
+        "ResultZh": "队友到达掩护处，能复查伤情并安排返程",
+        "ResultEn": "Regroup under cover, reassess injuries and plan the return.",
+        "Materials": [
+          "game:bandage-clean",
+          "game:poultice-linen-horsetail"
+        ]
+      },
+      {
+        "Cards": [
+          "trail"
+        ],
+        "Zh": "在泥土、林地、沙地或雪地先找一串连续脚印，沿脚印延伸的方向观察下一片软地。经过石地断了线，就回到最后一枚足迹听脚步。\n猎物受伤后留意沿途血迹，先确认同伴的位置。小动物突然逃窜时看看侧后方，成年狼可能从两侧包抄。回程沿约定的路标走。",
+        "En": "Look for a run of prints on soil, forest floor, sand or snow. Scan the next soft patch along the trail. If it ends on stone, return to the last print and listen for movement.\nLook for blood after an animal is wounded and account for your companions. Check both flanks when small animals scatter. Adult wolves can circle around. Return by the agreed landmarks.",
+        "PrepareZh": "林地或泥地、路标、同伴",
+        "PrepareEn": "Forest floor or soil, landmarks and a companion",
+        "ResultZh": "能接续中断的足迹并辨认回营方向",
+        "ResultEn": "Pick up a broken trail and find the way back.",
+        "Materials": [
+          "game:spear-generic-flint"
+        ]
+      },
+      {
+        "Cards": [
+          "bucking"
+        ],
+        "Zh": "在平地堆十八根木棍，拿刀右键做架子，再添八根木棍做截木框。普通台用六条绳绑牢。\n处理两格宽的大树干时，先别绑绳。给截木框分两次各添六根木棍，再用九条绳绑成大型台。\n树干去净枝后右键装上。拿斧对准工位，按 F 选择截取原木或分段，长按右键加工。要把整段送进动力截木锯，先留一段净枝树干。",
+        "En": "Stack eighteen sticks on level ground. Right-click with a knife to form a frame, then add eight sticks. Bind with six ropes for the normal station.\nFor a two-block-wide trunk, add six more sticks twice before binding. Use nine ropes to finish the large station.\nRight-click to load a debranched trunk. Aim an axe at the station, select log cutting or splitting with F and hold right-click. Reserve a whole clean trunk to test the powered saw.",
+        "PrepareZh": "木棍 ×26、绳索 ×6、刀和斧。大型台另加十二根木棍和三条绳",
+        "PrepareEn": "26 sticks, 6 ropes, knife and axe. Add 12 sticks and 3 ropes for the large station.",
+        "ResultZh": "绑牢的截木台同时计入「木料劈分」",
+        "ResultEn": "The finished station also counts towards the earlier splitting goal.",
+        "Materials": [
+          "game:stick",
+          "game:rope",
+          "game:knife-generic-flint",
+          "game:axe-flint",
+          "loggingmod:buckingstation-normal-north",
+          "loggingmod:buckingstation-large-north"
+        ]
+      },
+      {
+        "Cards": [
+          "weather"
+        ],
+        "Zh": "在村口或田边安放预报仪。右键查看本年度哪些月份会比常年偏暖或偏冷，记下下一次明显偏冷的月份。\n查作物耐寒范围和生长期，倒推播种日期。出门前再看当地实测气温，按路线准备保暖衣物。",
+        "En": "Place the forecaster near the gate or fields. Right-click to see which months this year will run above or below average. Note the next unusually cold month.\nCheck crop cold tolerance and growing time to plan sowing. Check the local temperature again before leaving and pack warm clothing for your route.",
+        "PrepareZh": "时序温度预报仪、当季作物的耐温范围",
+        "PrepareEn": "Temporal temperature forecaster and crop temperature limits",
+        "ResultZh": "按月度冷暖趋势安排农事和出行",
+        "ResultEn": "Use monthly temperature anomalies for planting and travel.",
+        "Materials": [
+          "dynamicseasonaltemperature:temporaltempforecaster"
+        ],
+        "Handbook": "climate"
       }
     ]
   },
   "Coverage": [
     {
       "ModId": "algernonsterrainsampler",
-      "Archive": "Algernons Terrain Sampler-1.3.0.zip",
+      "Archive": "algernonsterrainsampler_1.3.0.zip",
       "Cards": [
         "council"
       ],
       "Role": "system",
       "Note": "先沿河找平坦高地，标记支流汇入口，井址还要另查地下水。",
       "NoteEn": "Scout high level ground and mark tributaries. Check groundwater separately."
-    },
-    {
-      "ModId": "watersheds",
-      "Archive": "Algernons Watersheds-7.0.6.zip",
-      "Cards": [
-        "well"
-      ],
-      "Role": "content",
-      "Note": "先沿河找平坦高地，标记支流汇入口，井址还要另查地下水。",
-      "NoteEn": "Scout high level ground and mark tributaries. Check groundwater separately."
-    },
-    {
-      "ModId": "thetruearchimedesscrew",
-      "Archive": "Archimedes Screw-0.2.0.zip",
-      "Cards": [
-        "screw"
-      ],
-      "Role": "content",
-      "Note": "低端靠水，高端留出水口。启动后先看旋向。",
-      "NoteEn": "Keep the low end by water and leave the upper outlet clear. Check rotation."
     },
     {
       "ModId": "astraterra",
@@ -15332,7 +16455,7 @@
     },
     {
       "ModId": "attributerenderinglibrary",
-      "Archive": "AttributeRenderingLibrary-v3.2.0 (1).zip",
+      "Archive": "AttributeRenderingLibrary-v3.2.0.zip",
       "Cards": [
         "bedframe",
         "doubleframe"
@@ -15353,33 +16476,13 @@
     },
     {
       "ModId": "betterandimprovedweather2",
-      "Archive": "Better and Improved Weather Continued-2.0.5.zip",
+      "Archive": "betterandimprovedweather_2.0.5.zip",
       "Cards": [
         "weather"
       ],
       "Role": "system",
-      "Note": "看时钟估算日照，结合温度预报决定是否在野外过夜。",
+      "Note": "观察天色估算剩余日照，结合气温预报决定是否在野外过夜。",
       "NoteEn": "Compare daylight and the temperature forecast before camping."
-    },
-    {
-      "ModId": "betterhandbook",
-      "Archive": "Better Handbook-1.0.9.zip",
-      "Cards": [
-        "archive"
-      ],
-      "Role": "system",
-      "Note": "按 H 搜名称或拼音，点配方里的材料继续追溯来源。",
-      "NoteEn": "Search by name or pinyin with H. Follow ingredients back to their sources."
-    },
-    {
-      "ModId": "betternails",
-      "Archive": "Better Nails-3.0.3.zip",
-      "Cards": [
-        "workbench"
-      ],
-      "Role": "system",
-      "Note": "对比同一配方中不同等级金属能打出的钉子数量。",
-      "NoteEn": "Compare nail yield across metal tiers."
     },
     {
       "ModId": "betterbonfires",
@@ -15406,8 +16509,38 @@
       "NoteEn": "Press Shift + H over tinder or a hearth for Better Bonfires. Use one fuel type throughout construction."
     },
     {
+      "ModId": "betterentityinteraction",
+      "Archive": "betterentityinteraction_1.0.6.zip",
+      "Cards": [
+        "trough"
+      ],
+      "Role": "system",
+      "Note": "对准已驯化的小动物看抱取提示，先在空栏里试放。",
+      "NoteEn": "Aim at a small tame animal for carry prompts. Try releasing it in an empty pen."
+    },
+    {
+      "ModId": "betterhandbook",
+      "Archive": "BetterHandbook-1.0.9.zip",
+      "Cards": [
+        "archive"
+      ],
+      "Role": "system",
+      "Note": "按 H 搜名称或拼音，点配方里的材料继续追溯来源。",
+      "NoteEn": "Search by name or pinyin with H. Follow ingredients back to their sources."
+    },
+    {
+      "ModId": "betternails",
+      "Archive": "betternails_3.0.3.zip",
+      "Cards": [
+        "workbench"
+      ],
+      "Role": "system",
+      "Note": "对比同一配方中不同等级金属能打出的钉子数量。",
+      "NoteEn": "Compare nail yield across metal tiers."
+    },
+    {
       "ModId": "billposting",
-      "Archive": "Billposting-2.0.3.zip",
+      "Archive": "billposting_2.0.3.zip",
       "Cards": [
         "workbench"
       ],
@@ -15417,9 +16550,10 @@
     },
     {
       "ModId": "bloodtrail",
-      "Archive": "BloodTrail-1.2.13.zip",
+      "Archive": "BloodTrail-v1.2.14.zip",
       "Cards": [
-        "hunt"
+        "hunt",
+        "trail"
       ],
       "Role": "system",
       "Note": "听脚步辨方向，再找足迹和血迹。天黑前停下追踪，标记回程。",
@@ -15427,7 +16561,7 @@
     },
     {
       "ModId": "bricklayers",
-      "Archive": "Bricklayers-3.3.4.zip",
+      "Archive": "bricklayers-3.3.4.zip",
       "Cards": [
         "glaze",
         "clayroof",
@@ -15443,15 +16577,18 @@
         "stonefloor",
         "stained",
         "adobe",
-        "coursing"
+        "coursing",
+        "laytiles",
+        "polishtiles",
+        "lifttiles"
       ],
       "Role": "content",
-      "Note": "先烧一件样品，核对泥料、釉色和烧制阶段，再批量制砖或制陶。",
-      "NoteEn": "Fire a sample and check clay, glaze and firing stage before a batch."
+      "Note": "在手册中核对材质、表面光泽和成品厚度，再按同一配方备料。",
+      "NoteEn": "Check material, finish and thickness in the handbook before preparing a batch."
     },
     {
       "ModId": "brickyard",
-      "Archive": "Brickyard-1.0.2.zip",
+      "Archive": "brickyard_1.0.2.zip",
       "Cards": [
         "brick"
       ],
@@ -15460,18 +16597,8 @@
       "NoteEn": "Fire a sample and check clay, glaze and firing stage before a batch."
     },
     {
-      "ModId": "butcheringseraphlevelingcompatibility",
-      "Archive": "Butchering + Seraph Leveling Compatibility-1.1.1.zip",
-      "Cards": [
-        "slaughter"
-      ],
-      "Role": "system",
-      "Note": "猎物先挂起，再移到台面处理。屠宰技能与领地记录分别计算。",
-      "NoteEn": "Hang the carcass before table work. Skill and territory credit are separate."
-    },
-    {
       "ModId": "butchering",
-      "Archive": "Butchering-1.14.3.zip",
+      "Archive": "butchering_1.14.3.zip",
       "Cards": [
         "slaughter",
         "smokefood",
@@ -15483,8 +16610,18 @@
       "NoteEn": "Hang the carcass before table work. Skill and territory credit are separate."
     },
     {
+      "ModId": "butcheringseraphlevelingcompatibility",
+      "Archive": "butcheringseraphlevelingcompatibility-1.1.1.zip",
+      "Cards": [
+        "slaughter"
+      ],
+      "Role": "system",
+      "Note": "猎物先挂起，再移到台面处理。屠宰技能与领地记录分别计算。",
+      "NoteEn": "Hang the carcass before table work. Skill and territory credit are separate."
+    },
+    {
       "ModId": "candela",
-      "Archive": "Candela-1.0.1.zip",
+      "Archive": "candela_1.0.1.zip",
       "Cards": [
         "lantern",
         "candle"
@@ -15497,7 +16634,8 @@
       "ModId": "carried",
       "Archive": "carried_2.4.0.zip",
       "Cards": [
-        "apothecary"
+        "apothecary",
+        "rescue"
       ],
       "Role": "system",
       "Note": "先报地标和伤情。队友靠近看救援提示，搬运伤员前确认对方同意。",
@@ -15525,7 +16663,7 @@
     },
     {
       "ModId": "cartcarryonpatch",
-      "Archive": "Cartwrights Caravan and CarryOn Patch-1.0.1.zip",
+      "Archive": "cartcarryonpatch_1.0.1.zip",
       "Cards": [
         "storage"
       ],
@@ -15535,7 +16673,7 @@
     },
     {
       "ModId": "cartwrightscaravan",
-      "Archive": "Cartwrights Caravan-1.9.1.zip",
+      "Archive": "CartwrightsCaravan_1.9.1.zip",
       "Cards": [
         "cart",
         "horsehaul"
@@ -15569,8 +16707,18 @@
       "NoteEn": "Aim at a small tame animal for carry prompts. Try releasing it in an empty pen."
     },
     {
+      "ModId": "chineselinebreak",
+      "Archive": "Chinese Line Break_1.0.4.zip",
+      "Cards": [
+        "archive"
+      ],
+      "Role": "system",
+      "Note": "看不清手册时检查中文语言包版本、字体和换行设置。",
+      "NoteEn": "Check language pack, font and wrapping if text is hard to read."
+    },
+    {
       "ModId": "chinesecompass",
-      "Archive": "Chinese Compass — Sinan and Mariner's Compass-1.0.9.zip",
+      "Archive": "chinesecompass-1.0.9.zip",
       "Cards": [
         "compass"
       ],
@@ -15596,7 +16744,7 @@
     },
     {
       "ModId": "cbr",
-      "Archive": "Chiseled Block Retention-2.0.1.zip",
+      "Archive": "ChiseledBlockRetention-2.0.1.zip",
       "Cards": [
         "workbench"
       ],
@@ -15606,7 +16754,7 @@
     },
     {
       "ModId": "chiseledwallmounting",
-      "Archive": "Chiseled Wall Mounting-0.3.2.zip",
+      "Archive": "chiseledwallmounting_0.3.2.zip",
       "Cards": [
         "chisel"
       ],
@@ -15616,7 +16764,7 @@
     },
     {
       "ModId": "chiseltools",
-      "Archive": "chiseltools-1.17.9.zip",
+      "Archive": "ChiselTools1.17.9.zip",
       "Cards": [
         "chisel",
         "projector",
@@ -15637,7 +16785,7 @@
     },
     {
       "ModId": "classesremoved",
-      "Archive": "Classes Removed-1.0.0.zip",
+      "Archive": "classesremoved-1.0.zip",
       "Cards": [
         "foothold"
       ],
@@ -15647,7 +16795,7 @@
     },
     {
       "ModId": "clickuptorches",
-      "Archive": "Click Up Torches-1.1.1.zip",
+      "Archive": "ClickUpTorches.zip",
       "Cards": [
         "torch"
       ],
@@ -15677,7 +16825,7 @@
     },
     {
       "ModId": "comfybeds",
-      "Archive": "Comfy Beds-0.4.2.zip",
+      "Archive": "comfy_beds_0.4.2.zip",
       "Cards": [
         "bed"
       ],
@@ -15687,7 +16835,7 @@
     },
     {
       "ModId": "commercially",
-      "Archive": "Commercially-0.1.1.zip",
+      "Archive": "commercially_0.1.1.zip",
       "Cards": [
         "shop"
       ],
@@ -15738,7 +16886,8 @@
         "tub",
         "leverpress",
         "spacer",
-        "produce"
+        "produce",
+        "milltrial"
       ],
       "Role": "content",
       "Note": "按工坊设备区分进料、出料和动力侧，先少量试产。",
@@ -15756,7 +16905,7 @@
     },
     {
       "ModId": "crawlanddive",
-      "Archive": "Crawl&Dive-0.2.5.zip",
+      "Archive": "CrawlAndDive_0.2.5.zip",
       "Cards": [
         "rope"
       ],
@@ -15766,9 +16915,10 @@
     },
     {
       "ModId": "creaturefootsteps",
-      "Archive": "Creature Footsteps-1.3.1.zip",
+      "Archive": "creaturefootsteps1.3.1.zip",
       "Cards": [
-        "hunt"
+        "hunt",
+        "trail"
       ],
       "Role": "system",
       "Note": "听脚步辨方向，再找足迹和血迹。天黑前停下追踪，标记回程。",
@@ -15796,9 +16946,10 @@
     },
     {
       "ModId": "downed",
-      "Archive": "Downed-2.9.4.zip",
+      "Archive": "downed_2.10.1.zip",
       "Cards": [
-        "apothecary"
+        "apothecary",
+        "rescue"
       ],
       "Role": "system",
       "Note": "先报地标和伤情。队友靠近看救援提示，搬运伤员前确认对方同意。",
@@ -15806,7 +16957,7 @@
     },
     {
       "ModId": "duncansgrass",
-      "Archive": "Duncan's Grass'-1.0.1.zip",
+      "Archive": "Duncan's Grass.zip",
       "Cards": [
         "garden"
       ],
@@ -15816,17 +16967,17 @@
     },
     {
       "ModId": "dynamicseasonaltemperature",
-      "Archive": "Dynamic Seasonal Temperature-1.4.0.zip",
+      "Archive": "DynamicSeasonalTemperature1.6.0.zip",
       "Cards": [
         "weather"
       ],
       "Role": "content",
-      "Note": "看时钟估算日照，结合温度预报决定是否在野外过夜。",
+      "Note": "观察天色估算剩余日照，结合气温预报决定是否在野外过夜。",
       "NoteEn": "Compare daylight and the temperature forecast before camping."
     },
     {
       "ModId": "easybuilding",
-      "Archive": "Easy Building-1.2.5.zip",
+      "Archive": "Easy Building 1.2.5.zip",
       "Cards": [
         "scaffold"
       ],
@@ -15868,7 +17019,7 @@
     },
     {
       "ModId": "em",
-      "Archive": "Expanded Matter-3.8.3.zip",
+      "Archive": "expanded_matter-3.8.3.zip",
       "Cards": [
         "pulverizer"
       ],
@@ -15878,7 +17029,7 @@
     },
     {
       "ModId": "extrainfo",
-      "Archive": "Extra Info-2.2.1.zip",
+      "Archive": "ExtraInfo-v2.2.1.zip",
       "Cards": [
         "archive"
       ],
@@ -15888,7 +17039,7 @@
     },
     {
       "ModId": "farmingrevamped",
-      "Archive": "FarmingRevamped-2.1.1.zip",
+      "Archive": "FarmingRevamped_v2.1.1.zip",
       "Cards": [
         "field"
       ],
@@ -15898,7 +17049,7 @@
     },
     {
       "ModId": "fastpackeddirtpaths",
-      "Archive": "Fast Packed Dirt Paths-1.22.3.zip",
+      "Archive": "fastpackeddirtpaths_1.22.3.zip",
       "Cards": [
         "path"
       ],
@@ -15942,8 +17093,18 @@
       "NoteEn": "Leave some wild grass and observe flowering times before placing beds."
     },
     {
+      "ModId": "fontsettings",
+      "Archive": "fontsettings_1.3.1.zip",
+      "Cards": [
+        "archive"
+      ],
+      "Role": "system",
+      "Note": "看不清手册时检查中文语言包版本、字体和换行设置。",
+      "NoteEn": "Check language pack, font and wrapping if text is hard to read."
+    },
+    {
       "ModId": "foodshelves",
-      "Archive": "FoodShelves-3.1.1.zip",
+      "Archive": "foodshelves_3.1.1.zip",
       "Cards": [
         "foodshelf",
         "seedbin",
@@ -15968,9 +17129,10 @@
     },
     {
       "ModId": "footprints",
-      "Archive": "Footprints-1.2.16.zip",
+      "Archive": "Footprints-v1.2.17.zip",
       "Cards": [
-        "path"
+        "path",
+        "trail"
       ],
       "Role": "system",
       "Note": "听脚步辨方向，再找足迹和血迹。天黑前停下追踪，标记回程。",
@@ -15978,7 +17140,7 @@
     },
     {
       "ModId": "foragersgamble",
-      "Archive": "Foragers Gamble-1.3.1.zip",
+      "Archive": "foragersgamble_1.3.2.zip",
       "Cards": [
         "mushroom"
       ],
@@ -16008,7 +17170,7 @@
     },
     {
       "ModId": "glazedpots",
-      "Archive": "Glazed Fancy Pots-1.2.2.zip",
+      "Archive": "glazedpots-1.2.2.zip",
       "Cards": [
         "storage",
         "vessel",
@@ -16020,7 +17182,7 @@
     },
     {
       "ModId": "grasstoropes",
-      "Archive": "Grass to Ropes-1.2.4.zip",
+      "Archive": "grasstoropes-v1.2.4.zip",
       "Cards": [
         "grassbox",
         "storage"
@@ -16103,12 +17265,12 @@
     },
     {
       "ModId": "hudclockpatch",
-      "Archive": "HUD Clock-4.5.3.zip",
+      "Archive": "HudClock_4.5.3_VS1.22.7.zip",
       "Cards": [
         "council"
       ],
       "Role": "system",
-      "Note": "看时钟估算日照，结合温度预报决定是否在野外过夜。",
+      "Note": "观察天色估算剩余日照，结合气温预报决定是否在野外过夜。",
       "NoteEn": "Compare daylight and the temperature forecast before camping."
     },
     {
@@ -16123,19 +17285,18 @@
       "NoteEn": "Check compatible ice types before filling a cooler."
     },
     {
-      "ModId": "spinningwheel",
-      "Archive": "Immersive Fibercraft-1.2.14.zip",
+      "ModId": "invfarming",
+      "Archive": "IFFallow_1.0.7.zip",
       "Cards": [
-        "spinning",
-        "loom"
+        "field"
       ],
       "Role": "content",
-      "Note": "先用手纺锤出一份线，再上纺车和织机。",
-      "NoteEn": "Make yarn with a spindle before scaling up to a wheel and loom."
+      "Note": "收获后检查休耕层，用锄重新翻耕再播，别直接铲掉养分。",
+      "NoteEn": "Check for fallow after harvest. Re-till with a hoe before sowing."
     },
     {
       "ModId": "hideracks",
-      "Archive": "Immersive Hideworking-1.0.1.zip",
+      "Archive": "immersivehideworking_1.0.1.zip",
       "Cards": [
         "hide"
       ],
@@ -16145,7 +17306,7 @@
     },
     {
       "ModId": "immersivemaps",
-      "Archive": "Immersive Maps-1.2.1.zip",
+      "Archive": "immersivemaps_1.2.1.zip",
       "Cards": [
         "waymap",
         "council"
@@ -16187,7 +17348,8 @@
         "chopper",
         "chopblock",
         "tar",
-        "slab"
+        "slab",
+        "milloutlets"
       ],
       "Role": "content",
       "Note": "整段树干占背包槽。落地去枝后截木，劈柴和锯板各用对应工位。",
@@ -16204,16 +17366,6 @@
       "NoteEn": "Transport support components require no crafting. Check your target if interaction fails."
     },
     {
-      "ModId": "invfarming",
-      "Archive": "Involved Farming-1.0.7.zip",
-      "Cards": [
-        "field"
-      ],
-      "Role": "content",
-      "Note": "收获后检查休耕层，用锄重新翻耕再播，别直接铲掉养分。",
-      "NoteEn": "Check for fallow after harvest. Re-till with a hoe before sowing."
-    },
-    {
       "ModId": "jaunt",
       "Archive": "jaunt_3.4.0.zip",
       "Cards": [
@@ -16225,7 +17377,7 @@
     },
     {
       "ModId": "jsonpatcheslib",
-      "Archive": "JSON Patches lib-1.5.9.zip",
+      "Archive": "jsonpatcheslib_1.5.9.zip",
       "Cards": [
         "council"
       ],
@@ -16235,7 +17387,7 @@
     },
     {
       "ModId": "kevinsfurniture",
-      "Archive": "kevinsfurniture-1.9.0.zip",
+      "Archive": "kevinsfurniture_1.9.0.zip",
       "Cards": [
         "comfort",
         "table",
@@ -16256,7 +17408,7 @@
     },
     {
       "ModId": "komet",
-      "Archive": "komet_3.2.0.zip",
+      "Archive": "komet_2.0.0.zip",
       "Cards": [
         "translocator"
       ],
@@ -16266,7 +17418,7 @@
     },
     {
       "ModId": "launchergoauth",
-      "Archive": "launchergoauth.zip",
+      "Archive": "launchergoauth-1.1.3.zip",
       "Cards": [
         "council"
       ],
@@ -16276,15 +17428,19 @@
     },
     {
       "ModId": "loggingmod",
-      "Archive": "Logging Expanded-0.3.6.zip",
+      "Archive": "LoggingExpanded0.3.7.zip",
       "Cards": [
         "fire",
         "split",
         "boundlog",
+        "bucking",
         "logsaw",
         "trunks",
         "sticks",
-        "resin"
+        "resin",
+        "firstlog",
+        "feedrack",
+        "millplan"
       ],
       "Role": "content",
       "Note": "整段树干占背包槽。落地去枝后截木，劈柴和锯板各用对应工位。",
@@ -16292,23 +17448,13 @@
     },
     {
       "ModId": "longtermfood",
-      "Archive": "Long-term food-0.7.3.zip",
+      "Archive": "Long-term_food_v0.7.3.zip",
       "Cards": [
         "crop"
       ],
       "Role": "content",
       "Note": "远行前查肉干饼 Pemmican 配方，把口粮和留种作物分开。",
       "NoteEn": "Look up pemmican for long trips and keep rations apart from seed."
-    },
-    {
-      "ModId": "vsmechanicallocks",
-      "Archive": "Mechanical Locks & Keys-1.0.2.zip",
-      "Cards": [
-        "key"
-      ],
-      "Role": "content",
-      "Note": "用备用门试锁，确认同伴持有匹配钥匙再封仓。",
-      "NoteEn": "Try a spare door and verify partners have matching keys."
     },
     {
       "ModId": "modularbeds",
@@ -16327,18 +17473,8 @@
       "NoteEn": "Use Ctrl + right-click with an empty hand to remove bedding one layer at a time. Remove the blanket before fitting a topper."
     },
     {
-      "ModId": "mountlogoutguard",
-      "Archive": "Mount Logout Guard-1.0.0.zip",
-      "Cards": [
-        "cart"
-      ],
-      "Role": "system",
-      "Note": "空车先试坡道与转弯，停稳后下坐骑再离线。",
-      "NoteEn": "Test slopes and turns unloaded. Stop and dismount before logout."
-    },
-    {
       "ModId": "naturalfertilizer",
-      "Archive": "Natural Fertilizer-1.5.1.zip",
+      "Archive": "naturalfertilizer-v1.22.0-1.5.1.zip",
       "Cards": [
         "compost"
       ],
@@ -16358,7 +17494,7 @@
     },
     {
       "ModId": "oillampsanywhere",
-      "Archive": "Oil Lamps Anywhere!-1.1.0.zip",
+      "Archive": "oillampsanywhere_1.1.0.zip",
       "Cards": [
         "lantern",
         "lamp"
@@ -16369,13 +17505,23 @@
     },
     {
       "ModId": "ovensmoking",
-      "Archive": "Oven Smoking Racks-1.2.0.zip",
+      "Archive": "ovensmoking_1.2.0.zip",
       "Cards": [
         "stoneoven"
       ],
       "Role": "system",
       "Note": "区分烤棍、烤盘和炉内熏架。先查食材适配哪种设备。",
       "NoteEn": "Check which foods suit sticks, roasting dishes or oven smokers."
+    },
+    {
+      "ModId": "pinyinsearch",
+      "Archive": "pinyinsearch_1.0.4.zip",
+      "Cards": [
+        "archive"
+      ],
+      "Role": "system",
+      "Note": "按 H 搜名称或拼音，点配方里的材料继续追溯来源。",
+      "NoteEn": "Search by name or pinyin with H. Follow ingredients back to their sources."
     },
     {
       "ModId": "portcullis",
@@ -16405,8 +17551,18 @@
       "NoteEn": "Wheel-thrown pieces still need firing. Test a small piece."
     },
     {
+      "ModId": "precisepickedup",
+      "Archive": "precisepickedup_1.1.7.zip",
+      "Cards": [
+        "rack"
+      ],
+      "Role": "system",
+      "Note": "准星对准地上物品，空手右键精确拾取。",
+      "NoteEn": "Aim at a dropped item and right-click with an empty hand."
+    },
+    {
       "ModId": "primitivesurvival",
-      "Archive": "Primitive Survival-5.1.4.zip",
+      "Archive": "primitivesurvival_5.1.4.zip",
       "Cards": [
         "trap",
         "irrigate",
@@ -16428,9 +17584,10 @@
     },
     {
       "ModId": "progressivebleeding",
-      "Archive": "Progressive Bleeding-1.7.1.zip",
+      "Archive": "ProgressiveBleeding-1.7.1.zip",
       "Cards": [
-        "apothecary"
+        "apothecary",
+        "firstaid"
       ],
       "Role": "system",
       "Note": "先报地标和伤情。队友靠近看救援提示，搬运伤员前确认对方同意。",
@@ -16438,7 +17595,7 @@
     },
     {
       "ModId": "purposefulstorage",
-      "Archive": "PurposefulStorage-2.3.1.zip",
+      "Archive": "purposefulstorage_2.3.1.zip",
       "Cards": [
         "warehouse",
         "textile",
@@ -16460,7 +17617,7 @@
     },
     {
       "ModId": "pyrogenesiscontinued",
-      "Archive": "Pyrogenesis Continued-1.3.2.zip",
+      "Archive": "pyrogenesiscontinued_1.3.2.zip",
       "Cards": [
         "refractory"
       ],
@@ -16469,18 +17626,28 @@
       "NoteEn": "Trace refractory products back to powders and processes. Keep minerals separate."
     },
     {
-      "ModId": "realsmokeqppatch",
-      "Archive": "Real Smoke QP's Chisel Tools Patch-1.0.1.zip",
+      "ModId": "realisticrapids",
+      "Archive": "realisticrapids_0.1.3.zip",
       "Cards": [
-        "chimney"
+        "milltrial"
       ],
       "Role": "system",
-      "Note": "室内先试烟道，雕刻过的转角要重新检查烟团去向。",
-      "NoteEn": "Test smoke flow again after chiselling flue corners."
+      "Note": "入水前找好下游上岸点，潜水留返程体力。先试短渠再引水。",
+      "NoteEn": "Choose a downstream exit and save stamina for resurfacing. Test a short channel."
+    },
+    {
+      "ModId": "realisticwater",
+      "Archive": "realisticwater_0.4.0.zip",
+      "Cards": [
+        "milltrial"
+      ],
+      "Role": "content",
+      "Note": "入水前找好下游上岸点，潜水留返程体力。先试短渠再引水。",
+      "NoteEn": "Choose a downstream exit and save stamina for resurfacing. Test a short channel."
     },
     {
       "ModId": "realsmoke",
-      "Archive": "Real Smoke-2.0.0.zip",
+      "Archive": "realsmoke_2.0.0.zip",
       "Cards": [
         "fire",
         "chimney"
@@ -16490,30 +17657,21 @@
       "NoteEn": "Test smoke flow again after chiselling flue corners."
     },
     {
-      "ModId": "realisticrapids",
-      "Archive": "Realistic Rapids-0.1.3.zip",
+      "ModId": "realsmokeqppatch",
+      "Archive": "RealSmokeQPPatch1.0.1.zip",
       "Cards": [
-        "well"
+        "chimney"
       ],
       "Role": "system",
-      "Note": "入水前找好下游上岸点，潜水留返程体力。先试短渠再引水。",
-      "NoteEn": "Choose a downstream exit and save stamina for resurfacing. Test a short channel."
-    },
-    {
-      "ModId": "realisticwater",
-      "Archive": "Realistic Water-0.4.0.zip",
-      "Cards": [
-        "well"
-      ],
-      "Role": "content",
-      "Note": "入水前找好下游上岸点，潜水留返程体力。先试短渠再引水。",
-      "NoteEn": "Choose a downstream exit and save stamina for resurfacing. Test a short channel."
+      "Note": "室内先试烟道，雕刻过的转角要重新检查烟团去向。",
+      "NoteEn": "Test smoke flow again after chiselling flue corners."
     },
     {
       "ModId": "rkncrafting",
-      "Archive": "RKN Generic Crafting-1.4.5.zip",
+      "Archive": "rkncrafting_1.4.7.zip",
       "Cards": [
-        "workspace"
+        "workspace",
+        "crosscut"
       ],
       "Role": "content",
       "Note": "控制设置搜索 RKN 制作修饰键。材料放错时空手按冲刺键加右键取回。",
@@ -16521,7 +17679,7 @@
     },
     {
       "ModId": "rusticcookery",
-      "Archive": "Rustic Cookery-1.2.0.zip",
+      "Archive": "rusticcookery_1.2.0.zip",
       "Cards": [
         "roast",
         "smokehook"
@@ -16551,16 +17709,6 @@
       "NoteEn": "Leave some wild grass and observe flowering times before placing beds."
     },
     {
-      "ModId": "seraphleveling",
-      "Archive": "Seraph Leveling-1.22.5.zip",
-      "Cards": [
-        "foothold"
-      ],
-      "Role": "system",
-      "Note": "先试实际劳动再看特质变化。角色特质与领地任务分开记录。",
-      "NoteEn": "Check trait changes after working. Personal traits are separate from territory credit."
-    },
-    {
       "ModId": "seraphguide",
       "Archive": "seraphguide-1.0.7.zip",
       "Cards": [
@@ -16581,28 +17729,28 @@
       "NoteEn": "Use handbook tutorials for personal practice. Territory tasks use this page's conditions."
     },
     {
+      "ModId": "seraphleveling",
+      "Archive": "SeraphLeveling_1.23.0.zip",
+      "Cards": [
+        "practice"
+      ],
+      "Role": "system",
+      "Note": "先试实际劳动再看特质变化。角色特质与领地任务分开记录。",
+      "NoteEn": "Check trait changes after working. Personal traits are separate from territory credit."
+    },
+    {
       "ModId": "seraphstatushud",
       "Archive": "seraphstatushud-1.1.0.zip",
       "Cards": [
-        "council"
+        "stamina"
       ],
       "Role": "system",
       "Note": "按 C 悬停查看水量、胃内容物和伤情。喝水后先等吸收。",
       "NoteEn": "Hover stats in C to check hydration, stomach contents and wounds."
     },
     {
-      "ModId": "serverbridge",
-      "Archive": "serverbridge.zip",
-      "Cards": [
-        "council"
-      ],
-      "Role": "system",
-      "Note": "补丁、登录、联机或显示支持由整合包加载，玩家无需另找配方。",
-      "NoteEn": "Patch, login, multiplayer and display support loads with the pack."
-    },
-    {
       "ModId": "shipwright",
-      "Archive": "Shipwright_ Vessels of Distant Shores-1.5.1.zip",
+      "Archive": "shipwright_1.5.1.zip",
       "Cards": [
         "naval",
         "figurehead"
@@ -16623,7 +17771,7 @@
     },
     {
       "ModId": "slowtox",
-      "Archive": "SlowTox-5.1.0.zip",
+      "Archive": "slowtox_5.1.0.zip",
       "Cards": [
         "tea"
       ],
@@ -16633,7 +17781,7 @@
     },
     {
       "ModId": "smithingplusplus",
-      "Archive": "SmithingPlus-1.10.7.zip",
+      "Archive": "smithingplusplus_1.10.7.zip",
       "Cards": [
         "steel"
       ],
@@ -16643,7 +17791,7 @@
     },
     {
       "ModId": "soapandlyecontinued",
-      "Archive": "Soap and Lye Continued-2.1.2.zip",
+      "Archive": "SoapAndLyeContinued-2.1.2.zip",
       "Cards": [
         "barrel"
       ],
@@ -16652,8 +17800,19 @@
       "NoteEn": "Check lye source, volume and expected output before sealing."
     },
     {
+      "ModId": "spinningwheel",
+      "Archive": "spinningwheel_1.2.14.zip",
+      "Cards": [
+        "spinning",
+        "loom"
+      ],
+      "Role": "content",
+      "Note": "先用手纺锤出一份线，再上纺车和织机。",
+      "NoteEn": "Make yarn with a spindle before scaling up to a wheel and loom."
+    },
+    {
       "ModId": "spyglassfork",
-      "Archive": "Spyglass Fork-0.6.4.zip",
+      "Archive": "spyglassfork_0.6.4.zip",
       "Cards": [
         "workbench"
       ],
@@ -16663,25 +17822,13 @@
     },
     {
       "ModId": "stickroast",
-      "Archive": "Stick Roast-0.1.0.zip",
+      "Archive": "StickRoast_0.1.0.zip",
       "Cards": [
         "oven"
       ],
       "Role": "content",
       "Note": "区分烤棍、烤盘和炉内熏架。先查食材适配哪种设备。",
       "NoteEn": "Check which foods suit sticks, roasting dishes or oven smokers."
-    },
-    {
-      "ModId": "stonequarryrepckfipil",
-      "Archive": "Stone Quarry-3.6.3.zip",
-      "Cards": [
-        "quarry",
-        "rubble",
-        "cutrock"
-      ],
-      "Role": "content",
-      "Note": "看露头先确认矿名和工具等级。要整块石料时改查楔子和采石工序。",
-      "NoteEn": "Check ore name and pick tier. Look up quarry wedges for intact stone."
     },
     {
       "ModId": "stonebakeoven",
@@ -16707,8 +17854,20 @@
       "NoteEn": "Check ore name and pick tier. Look up quarry wedges for intact stone."
     },
     {
+      "ModId": "stonequarryrepckfipil",
+      "Archive": "StoneQuarryRepacked.3.6.3.zip",
+      "Cards": [
+        "quarry",
+        "rubble",
+        "cutrock"
+      ],
+      "Role": "content",
+      "Note": "看露头先确认矿名和工具等级。要整块石料时改查楔子和采石工序。",
+      "NoteEn": "Check ore name and pick tier. Look up quarry wedges for intact stone."
+    },
+    {
       "ModId": "storagetweaks",
-      "Archive": "Storage Tweaks-1.4.2.zip",
+      "Archive": "storagetweaks_1.4.2.zip",
       "Cards": [
         "storage"
       ],
@@ -16718,7 +17877,7 @@
     },
     {
       "ModId": "survivalcomplements",
-      "Archive": "survivalcomplements-1.0.0 (1).zip",
+      "Archive": "survivalcomplements-1.0.0.zip",
       "Cards": [
         "foothold"
       ],
@@ -16728,7 +17887,7 @@
     },
     {
       "ModId": "tandemwaterwheelfix",
-      "Archive": "Tandem Waterwheel Fix-1.0.0.zip",
+      "Archive": "tandemwaterwheelfix_1.0.0.zip",
       "Cards": [
         "waterwheel"
       ],
@@ -16738,7 +17897,7 @@
     },
     {
       "ModId": "tankardsandgoblets",
-      "Archive": "Tankards, Goblets and More!-1.4.4.zip",
+      "Archive": "TankardsandGoblets_v1.4.4.zip",
       "Cards": [
         "tankard",
         "bottles"
@@ -16749,7 +17908,7 @@
     },
     {
       "ModId": "terraprety",
-      "Archive": "Terra Prety-7.11.2-pre.1.zip",
+      "Archive": "TerraPrety_7.11.2-pre.1.zip",
       "Cards": [
         "field"
       ],
@@ -16758,8 +17917,18 @@
       "NoteEn": "Scout high level ground and mark tributaries. Check groundwater separately."
     },
     {
+      "ModId": "thetruearchimedesscrew",
+      "Archive": "thetruearchscrew-0.2.0.zip",
+      "Cards": [
+        "screw"
+      ],
+      "Role": "content",
+      "Note": "低端靠水，高端留出水口。启动后先看旋向。",
+      "NoteEn": "Keep the low end by water and leave the upper outlet clear. Check rotation."
+    },
+    {
       "ModId": "toolsmith",
-      "Archive": "Toolsmith-1.2.19.zip",
+      "Archive": "toolsmith_1.2.20.zip",
       "Cards": [
         "knap",
         "workbench",
@@ -16770,8 +17939,18 @@
       "NoteEn": "Hold the head in your main hand and handle off hand. Clear the off hand to finish."
     },
     {
+      "ModId": "toolsmithweapons",
+      "Archive": "ToolsmithWeapons_1.1.7.zip",
+      "Cards": [
+        "workbench"
+      ],
+      "Role": "system",
+      "Note": "主手拿工具头，副手拿柄材。装好后清空副手再完成组装。",
+      "NoteEn": "Hold the head in your main hand and handle off hand. Clear the off hand to finish."
+    },
+    {
       "ModId": "torchesheat",
-      "Archive": "Torches Contribute Heat-2.0.1.zip",
+      "Archive": "torchesheat_2.0.1.zip",
       "Cards": [
         "torch"
       ],
@@ -16792,7 +17971,7 @@
     },
     {
       "ModId": "unbindhotkeys",
-      "Archive": "Unbind Hot Keys-1.0.1.zip",
+      "Archive": "unbindhotkeys_1.0.1.zip",
       "Cards": [
         "council"
       ],
@@ -16812,7 +17991,7 @@
     },
     {
       "ModId": "vinconomy",
-      "Archive": "Vinconomy-6.0.3.zip",
+      "Archive": "vinconomy_6.0.3.zip",
       "Cards": [
         "shop",
         "mat",
@@ -16847,30 +18026,8 @@
       "NoteEn": "Test a small canvas. Agree on filming, set replay cameras and preview before export."
     },
     {
-      "ModId": "vintagefireworks",
-      "Archive": "vintagefireworks_0.26.3.zip",
-      "Cards": [
-        "flare",
-        "fireworkbench",
-        "skyrocket",
-        "fountain",
-        "firewheel",
-        "firechain",
-        "firefuse",
-        "igniter",
-        "battery",
-        "shelltube",
-        "loadshell",
-        "motif",
-        "showmachine"
-      ],
-      "Role": "content",
-      "Note": "按 H 搜「烟花」查外壳与设备配方。原始生存的烟花也能当作工作台的外壳，或接在引信旁。",
-      "NoteEn": "Search for fireworks with H for casings and equipment. Primitive Survival fireworks can serve as casings at the bench or be lit by a fuse."
-    },
-    {
       "ModId": "visibleoresandminerals",
-      "Archive": "Visible Ores and Minerals-1.4.3.zip",
+      "Archive": "visible-ores-and-minerals-v1_4_3.zip",
       "Cards": [
         "stone"
       ],
@@ -16879,45 +18036,30 @@
       "NoteEn": "Check ore name and pick tier. Look up quarry wedges for intact stone."
     },
     {
-      "ModId": "vsinstrumentsreduxexpansionc",
-      "Archive": "VS Instruments Redux - Expansion B-2.0.0.zip",
-      "Cards": [
-        "music",
-        "piano",
-        "strings",
-        "drums",
-        "mallet",
-        "bells",
-        "theremin"
-      ],
-      "Role": "content",
-      "Note": "先用短曲测试音量与同步，再试 ABC 或 MIDI。",
-      "NoteEn": "Check volume and synchronization before trying ABC or MIDI."
-    },
-    {
-      "ModId": "vsroofing",
-      "Archive": "VS Roofing Mod-2.1.1.zip",
-      "Cards": [
-        "clayroof",
-        "roof"
-      ],
-      "Role": "content",
-      "Note": "先做相邻两个坡面，检查屋脊和转角拼合。",
-      "NoteEn": "Test adjoining slopes, ridge and corners."
-    },
-    {
       "ModId": "vscngroundworks",
-      "Archive": "vscngroundworks_1.0.10.zip",
+      "Archive": "vscngroundworks_1.1.0.zip",
       "Cards": [
-        "council"
+        "path",
+        "stonefloor",
+        "boardwalk",
+        "roadbed",
+        "loosen",
+        "stonepath",
+        "pathslab",
+        "pathstairs",
+        "woodpath",
+        "rockfinish",
+        "laytiles",
+        "polishtiles",
+        "lifttiles"
       ],
       "Role": "system",
-      "Note": "先在营地出口试铺一段路基，核对工具提示与坡度。",
-      "NoteEn": "Test a short road base by the gate and check slope and tool prompts."
+      "Note": "施工时保持准星对准目标，等进度条走完。每做完一格松开右键再按。",
+      "NoteEn": "Keep aiming at the target until the bar fills. Release and press again for the next block."
     },
     {
       "ModId": "vscnlangpack",
-      "Archive": "vscnlangpack-26.12.31.zip",
+      "Archive": "vscnlangpack-27.1.10.zip",
       "Cards": [
         "archive"
       ],
@@ -16927,7 +18069,7 @@
     },
     {
       "ModId": "vscnlangpackupdater",
-      "Archive": "vscnlangpackupdater-26.12.31.zip",
+      "Archive": "vscnlangpackupdater-27.1.10.zip",
       "Cards": [
         "archive"
       ],
@@ -16957,7 +18099,7 @@
     },
     {
       "ModId": "vsinstrumentsredux",
-      "Archive": "VSInstrumentsRedux-2.3.0.zip",
+      "Archive": "vsinstrumentsredux_2.3.0.zip",
       "Cards": [
         "music",
         "bench",
@@ -16972,11 +18114,47 @@
       "NoteEn": "Check volume and synchronization before trying ABC or MIDI."
     },
     {
+      "ModId": "vsinstrumentsreduxexpansionc",
+      "Archive": "vsinstrumentsreduxexpansionc_2.0.0.zip",
+      "Cards": [
+        "music",
+        "piano",
+        "strings",
+        "drums",
+        "mallet",
+        "bells",
+        "theremin"
+      ],
+      "Role": "content",
+      "Note": "先用短曲测试音量与同步，再试 ABC 或 MIDI。",
+      "NoteEn": "Check volume and synchronization before trying ABC or MIDI."
+    },
+    {
+      "ModId": "vsmechanicallocks",
+      "Archive": "vsmechanicallocks_1.0.2.zip",
+      "Cards": [
+        "key"
+      ],
+      "Role": "content",
+      "Note": "用备用门试锁，确认同伴持有匹配钥匙再封仓。",
+      "NoteEn": "Try a spare door and verify partners have matching keys."
+    },
+    {
+      "ModId": "vsroofing",
+      "Archive": "vsroofing_2.1.2.zip",
+      "Cards": [
+        "clayroof",
+        "roof"
+      ],
+      "Role": "content",
+      "Note": "先做相邻两个坡面，检查屋脊和转角拼合。",
+      "NoteEn": "Test adjoining slopes, ridge and corners."
+    },
+    {
       "ModId": "vsscpmod",
-      "Archive": "vsscpmod_1.0.24.zip",
+      "Archive": "vsscpmod_1.0.25.zip",
       "Cards": [
         "horsehaul",
-        "council",
         "cutrock"
       ],
       "Role": "content",
@@ -16995,10 +18173,11 @@
     },
     {
       "ModId": "vsslssmod",
-      "Archive": "vsslssmod-1.0.45.zip",
+      "Archive": "vsslssmod-1.0.46.zip",
       "Cards": [
         "fire",
         "bed",
+        "stamina",
         "well",
         "pump",
         "filter",
@@ -17007,19 +18186,33 @@
         "bath",
         "ashsoap",
         "chimney",
+        "firstaid",
         "comfort",
         "publichealth",
+        "trail",
         "freshwater",
         "wellwall",
-        "drain"
+        "drain",
+        "crosscut",
+        "timberdrive",
+        "firstlog",
+        "delimber",
+        "woodcollector",
+        "feedrack",
+        "logrollers",
+        "logdiverter",
+        "milloutlets",
+        "millplan",
+        "milltrial",
+        "millservice"
       ],
       "Role": "content",
-      "Note": "按 C 悬停查看水量、胃内容物和伤情。喝水后先等吸收。",
-      "NoteEn": "Hover stats in C to check hydration, stomach contents and wounds."
+      "Note": "按 H 搜「炽天使」可查生存指南和木工自动化手册。",
+      "NoteEn": "Search for Seraph with H to find the survival and timber automation guides."
     },
     {
       "ModId": "walkableentities",
-      "Archive": "Walkable Entities-1.0.52.zip",
+      "Archive": "WalkableEntities_1.0.52.zip",
       "Cards": [
         "naval"
       ],
@@ -17028,18 +18221,18 @@
       "NoteEn": "Check depth before launch. Moor before unloading on deck."
     },
     {
-      "ModId": "toolsmithweapons",
-      "Archive": "Weaponsmith a Toolsmith addon-1.1.7.zip",
+      "ModId": "watersheds",
+      "Archive": "watersheds_7.0.6.zip",
       "Cards": [
-        "workbench"
+        "well"
       ],
-      "Role": "system",
-      "Note": "主手拿工具头，副手拿柄材。装好后清空副手再完成组装。",
-      "NoteEn": "Hold the head in your main hand and handle off hand. Clear the off hand to finish."
+      "Role": "content",
+      "Note": "先沿河找平坦高地，标记支流汇入口，井址还要另查地下水。",
+      "NoteEn": "Scout high level ground and mark tributaries. Check groundwater separately."
     },
     {
       "ModId": "wildfarmingfork",
-      "Archive": "Wild Farming Fork-2.1.9.zip",
+      "Archive": "Wild Farming Fork_v_2.1.9.zip",
       "Cards": [
         "mushroom"
       ],
@@ -17121,56 +18314,6 @@
       "Role": "content",
       "Note": "先建两端落脚平台，再对齐锚点，空载试行。",
       "NoteEn": "Build landings at both ends before lining up anchors and testing."
-    },
-    {
-      "ModId": "chineselinebreak",
-      "Archive": "中文换行修复-1.0.4.zip",
-      "Cards": [
-        "archive"
-      ],
-      "Role": "system",
-      "Note": "看不清手册时检查中文语言包版本、字体和换行设置。",
-      "NoteEn": "Check language pack, font and wrapping if text is hard to read."
-    },
-    {
-      "ModId": "fontsettings",
-      "Archive": "字体设置-1.3.1.zip",
-      "Cards": [
-        "archive"
-      ],
-      "Role": "system",
-      "Note": "看不清手册时检查中文语言包版本、字体和换行设置。",
-      "NoteEn": "Check language pack, font and wrapping if text is hard to read."
-    },
-    {
-      "ModId": "pinyinsearch",
-      "Archive": "拼音搜索-1.0.4.zip",
-      "Cards": [
-        "archive"
-      ],
-      "Role": "system",
-      "Note": "按 H 搜名称或拼音，点配方里的材料继续追溯来源。",
-      "NoteEn": "Search by name or pinyin with H. Follow ingredients back to their sources."
-    },
-    {
-      "ModId": "betterentityinteraction",
-      "Archive": "更好的实体交互-1.0.6.zip",
-      "Cards": [
-        "trough"
-      ],
-      "Role": "system",
-      "Note": "对准已驯化的小动物看抱取提示，先在空栏里试放。",
-      "NoteEn": "Aim at a small tame animal for carry prompts. Try releasing it in an empty pen."
-    },
-    {
-      "ModId": "precisepickedup",
-      "Archive": "精确拾取-1.1.6.zip",
-      "Cards": [
-        "rack"
-      ],
-      "Role": "system",
-      "Note": "准星对准地上物品，空手右键精确拾取。",
-      "NoteEn": "Aim at a dropped item and right-click with an empty hand."
     }
   ],
   "VideoSearch": true,

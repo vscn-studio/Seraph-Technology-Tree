@@ -70,6 +70,10 @@ card('trap','fire','设笼捕鱼','愿者上钩','布设渔篓或堰式鱼笼','
 card('hunt','fire','营地防狼','狼来了，真的','在领地内猎杀一头狼','game:wolf-*','bloodtrail creaturefootsteps',event='kill')
 card('stone','knap','岩石开采','石头也有脾气','在领地中开采一块岩石','game:rock-*','stonepickaxe visibleoresandminerals',event='break')
 card('workspace','knap','手工制作台','有个地方下手','放置实体制作台面','rkncrafting:craftingsurface*','rkncrafting')
+card('stamina','bed','劳作与歇脚','留点力气回家','查看耐力恢复，区分坐下休息和躺下入睡',[],'vsslssmod seraphstatushud',event='read',
+     tip='长按工具和持续疾跑都会拖延恢复。按 C 查看耐力、疲劳和睡压。')
+card('practice','stone','熟能生巧','看看今天的收获','比较一次采矿前后的个人特质进度',[],'seraphleveling',event='read',
+     tip='个人特质随角色积累。领地里的「岩石开采」只记录一次符合条件的开采。')
 card('foothold','bed','定居营地','此心安处','备齐篝火、储物容器和床铺',['fire','storage','bed'],event='all')
 chapter('泥与火之歌','陶器、砖瓦与一口热饭','block/ceramicplace',0.35)
 card('clay','fire','陶坯成型','初试陶艺','在领地中开始一件陶坯','game:clayform*',tip='在领地内用黏土开始塑形。摆出陶坯即可，无需等到烧制完成。')
@@ -161,6 +165,10 @@ card('tea','claypot','陶壶煮茶','先喝口茶再说','安置陶茶壶','herb
 card('dryherbs','tea','草药晾晒','留住一缕草木香','建造草药晾架','herbalinfusions:dryingframe-* herbalinfusions:dryingframewall-*','herbalinfusions')
 card('mortar','dryherbs','药臼研磨','草木有方','安置药臼','herbalmedicinals:mortar','herbalmedicinals',ground=True)
 card('apothecary','mortar','药剂调制','药师的小天地','建造药剂工作台','herbalmedicinals:apothecarybench-*','herbalmedicinals progressivebleeding downed carried tranqarrows')
+card('firstaid','apothecary','伤口止血','先稳住伤势','在人体窗确认出血，练习按压和包扎',[],'vsslssmod progressivebleeding',event='read',
+     tip='按住 P 只在持续按压时减轻最大伤口的出血。包扎后再核对所有伤口。')
+card('rescue','firstaid','同伴救援','报出最近的路标','倒地后报告位置，队友按提示拖离险处并救援',[],'downed carried',event='read',
+     tip='本包倒地时会隐藏地图。出发前先约定沿途集合点。')
 card('distill','tea','蒸馏设备','滴滴皆学问','安置蒸馏头或冷凝桶','herbalinfusions:stillhead-* herbalinfusions:wormtub','herbalinfusions')
 card('ferment','distill','发酵酿造','时间是最后一味料','安置发酵桶','herbalinfusions:fermentingvat','herbalinfusions')
 card('incense','dryherbs','熏香','一炉清香','安置香炉或熏香碗','herbalsmokeables:censer herbalsmokeables:incensebowl','herbalsmokeables',ground=True)
@@ -176,14 +184,14 @@ card('garden','path','花坛营造','篱边自有小天地','建造花坛','flow
 card('gate','roof','城门防御','一夫当关','建造闸门、吊桥或城门','portcullis:portcullis-* portcullis:drawbridge-* portcullis:door-*','portcullis')
 card('bridge','path','绳桥架设','天堑变通途','搭建绳桥','ziplines:ropebridge-* primitivesurvival:monkeybridge-*','ziplines')
 card('rope','bridge','绳索攀登','山高自有攀登处','固定攀爬绳或岩钉','ziplines:climbingrope-* ziplines:piton-*','ziplines crawlanddive')
-card('cart','path','车架装配','商队出发之前','放置车架建筑','cartwrightscaravan:cartcarcass*','cartwrightscaravan mountlogoutguard')
+card('cart','path','车架装配','商队出发之前','放置车架建筑','cartwrightscaravan:cartcarcass*','cartwrightscaravan')
 card('horsehaul','cart','马辕挂车','让马儿搭把手','给成年马装马辕，挂接手推车',[],'vsscpmod equusferus cartwrightscaravan',event='read',tip='挂接动作不计入领地进度。先空车试走，再装货。')
 card('waymap','compass','绘制纸图','把回家的路画下来','主手持已绘制的纸莎草或羊皮纸地图','immersivemaps:map-papyrus immersivemaps:map-parchment','immersivemaps immersivemapsapi',event='map',tip='在有建造权的领地内，主手拿起绘制好的普通纸图。空白图不计入。')
 card('naval','waymap','船首装饰','愿乘长风','安置船首像，为船坞作准备','shipwright:agedfigurehead-*','shipwright walkableentities equusferus',ground=True)
 card('weather','waymap','气温预报','观天知冷暖','安放时序温度预报仪','dynamicseasonaltemperature:temporaltempforecaster*','dynamicseasonaltemperature betterandimprovedweather2 icecycle')
 card('routes','bridge','交通网络','四通八达','修路、架设绳桥并绘制纸图',['path','bridge','waymap'],event='all')
 chapter('文明的余音','贸易、艺术与先民留下的问号','player/coin4',1)
-card('council','foothold','绘制部落范围','把家园画下来','在纸图上绘制范围并保存','immersivemaps:map-papyrus immersivemaps:map-parchment','vsscsmod vsscpmod vscngroundworks immersivemapsapi immersivemaps',event='sketch',tip='在有建造权的领地内，主手拿起已保存手绘线条的普通纸图。无需提交领地。')
+card('council','foothold','绘制部落范围','把家园画下来','在纸图上绘制范围并保存','immersivemaps:map-papyrus immersivemaps:map-parchment','vsscsmod immersivemapsapi immersivemaps',event='sketch',tip='在有建造权的领地内，主手拿起已保存手绘线条的普通纸图。无需提交领地。')
 card('shop','council','柜台贸易','开张大吉','建造商店柜台','vinconomy:shopregister-* vinconomy:purchasestall-*','vinconomy commercially')
 card('warehouse','shop','分类仓储','仓库管理员上线','安置资源箱或装备专用架','purposefulstorage:resourcebin-* purposefulstorage:weaponrack-*','purposefulstorage')
 card('art','council','绘画','颜料比语言更长久','安置画架或画布','vintagecanvas:easel-* vintagecanvas:canvas-*','vintagecanvas')
@@ -266,6 +274,8 @@ card('foundry','blastair','铸造车间','风助火势','备齐炭窑、金属�
 chapter('林深石远','伐木、木料堆存与矿石开采','block/chop1',0.44)
 card('chopblock','split','劈柴墩','落斧有处','安置沉浸木工劈柴墩','immersivewoodworking:choppingblock*','immersivewoodworking')
 card('boundlog','split','加固劈木墩','扎牢再劈','放置捆扎或高级劈木墩','loggingmod:boundsplittinglog* loggingmod:advancedsplittinglog*','loggingmod')
+card('bucking','split','架上截木','把长料架稳','搭好普通或大型截木台','loggingmod:buckingstation-*','loggingmod',
+     tip='绑绳完工后再走近核对。散放的树干、未绑的框架和锯架各有别的用途。')
 card('logsaw','boundlog','伐木锯台','顺着纹理锯','放置伐木扩展的标准或高级锯架','loggingmod:sawhorsestandard* loggingmod:sawhorseadvanced*','loggingmod')
 card('trunks','logsaw','原木堆场','圆木别乱滚','建造原木储架或吊架','loggingmod:trunkstorage-* loggingmod:trunksling-*','loggingmod')
 card('sticks','trunks','枝条收纳','积枝成捆','放置树枝储架','loggingmod:stickstorage','loggingmod')
@@ -302,6 +312,8 @@ card('granary','shelter','丰收粮仓','颗粒归仓','备齐筒仓、垫脚、
 
 chapter('渔猎山泽','设陷、渡水、屠宰与野外照明','block/reedtrapshut',0.45)
 card('snare','trap','绳套设捕','静候脚步','布设绳套陷阱','primitivesurvival:snare-*','primitivesurvival')
+card('trail','snare','循迹寻兽','泥地会留下线索','沿脚印和血迹判断猎物去向，认清回营路线',[],'footprints bloodtrail creaturefootsteps vsslssmod',event='read',
+     tip='玩家也会留下脚印。先在营地边缘走一小圈，认清自己的足迹。')
 card('deadfall','snare','落石陷阱','一触即落','布设落石陷阱','primitivesurvival:deadfall-*','primitivesurvival')
 card('baskettrap','snare','编筐诱捕','小门只进不出','放置捕兽筐或捕兽箱','game:baskettrap-* game:trapcrate-*','catchlivestock')
 card('stake','trap','岸边立桩','下水之前','在岸边或水中安放木桩','primitivesurvival:stake-* primitivesurvival:stakeinwater-*','primitivesurvival')
@@ -532,11 +544,8 @@ card('soilwork','bucket','肥土改良','沃土留给下一季','亲手铺设高
 card('packed','soilwork','干土路基','晴天铺路','亲手铺设干燥夯土','game:drypackeddirt',event='place')
 card('metalstock','pan','金属储备','把锭堆成块','放置金属块','game:metalblock-*')
 card('figurehead','packed','船首雕像','航程的守护者','摆放原版船首像','game:figurehead-*','shipwright',ground=True)
-card('flare','figurehead','烟花布设','夜空的标记','布设原始生存烟花或花火之夜中的地面烟花、火箭或已装填礼花筒',
-     'primitivesurvival:firework-* vintagefireworks:rocket-* vintagefireworks:fountain-neu vintagefireworks:spinner '
-     'vintagefireworks:wheel-*-neu vintagefireworks:chain vintagefireworks:salute vintagefireworks:battery-*-neu '
-     'vintagefireworks:romancandle-neu vintagefireworks:mortar-*-geladen vintagefireworks:groundshell-*',
-     'primitivesurvival vintagefireworks',tip='摆好成品即可。空筒、燃尽的烟花、引信和点火器都不计入。')
+card('flare','figurehead','烟花布设','夜空的标记','在领地内布设一枚原始生存烟花',
+     'primitivesurvival:firework-*','primitivesurvival',tip='放好任一款成品后走近确认，点火前就能记入领地进度。')
 card('relic','figurehead','异域烛台','黑夜里的奇物','放置亡者之手烛台','primitivesurvival:handofthedead-*','primitivesurvival')
 card('rickety','metalstock','简易传送器','摇摇晃晃也能走','安放简易传送器','game:tobtlocator-*')
 card('returnbase','rickety','归途装置','总有一条路回家','安放基地返回传送器','game:basereturnteleporter')
@@ -590,27 +599,52 @@ card('meteorite','impactsite','陨石分拣','同一片天，不同的石头','�
 card('waterspout','weather','漏斗云与水龙卷','看云底，也看水面','辨认龙卷风预警，为村民和船只选择避风处',[],'cataclysm',event='read',
      tip='龙卷风与水龙卷默认由管理员触发。服务器可另开自然生成。')
 
-chapter('花火之夜','从烟花工作台到自编一场村镇烟花秀','effect/fuse',0.32)
-card('fireworkbench','workspace','烟花工作台','先看一眼夜空里的颜色','放置烟花工作台','vintagefireworks:fireworkscreator-*','vintagefireworks')
-card('skyrocket','fireworkbench','火箭升空','第一束光','在地面布设任一尺寸的火箭烟花','vintagefireworks:rocket-*','vintagefireworks',
-     tip='在领地内摆好火箭，确认记入后再点火。工作台里的外壳还要加工。')
-card('fountain','fireworkbench','喷泉与地转花','脚边开出一朵花','摆放未燃的喷泉烟花或地转花','vintagefireworks:fountain-neu vintagefireworks:spinner','vintagefireworks')
-card('firewheel','fountain','风火轮','一圈流光','安装一只未燃的风火轮','vintagefireworks:wheel-*-neu','vintagefireworks')
-card('firechain','fireworkbench','爆竹声声','开场一串响','放置成串鞭炮或震天雷','vintagefireworks:chain vintagefireworks:salute','vintagefireworks',
-     tip='选能摆在地上的成品。手掷爆竹和摔炮属于随身物品。')
-card('firefuse','firechain','引信接力','让火光跑过街角','铺设一段快速、普通或慢速引信','vintagefireworks:fuse-*','vintagefireworks')
-card('igniter','firefuse','压杆式点火器','倒数开始','安装压杆式点火器','vintagefireworks:igniter','vintagefireworks')
-card('battery','skyrocket','连发花火','一发接着一发','布设未燃的组合烟花或地面魔术弹','vintagefireworks:battery-*-neu vintagefireworks:romancandle-neu','vintagefireworks',
-     tip='放置地面型成品。手持魔术弹和燃尽的底座不计入。')
-card('shelltube','skyrocket','礼花筒就位','先核对口径','架设任一口径的礼花筒','vintagefireworks:mortar-*-leer vintagefireworks:mortar-*-geladen','vintagefireworks')
-card('loadshell','shelltube','装填礼花弹','严丝合缝','让领地内的礼花筒处于已装填状态','vintagefireworks:mortar-*-geladen','vintagefireworks',
-     tip='装填后靠近筒身，等任务亮起再点火。空筒和平放的礼花弹不计入。')
-card('motif','loadshell','夜空题字','写给全村的信','在烟花工作台预览文字或自绘图案',[],'vintagefireworks',event='read',
-     tip='先用支持的字母或数字试排。要写汉字，可以在点阵画布上手绘。')
-card('showmachine','igniter','烟花编排机','让夜空合着节拍','安装生存模式的烟花编排机','vintagefireworks:showmachine-survival-*','vintagefireworks',
-     tip='生存型从弹仓取用烟花。创造型不计入此项。')
-card('festival','showmachine','村镇烟花秀','灯灭，抬头','备齐烟花工作台、引信、点火器、装填好的礼花筒和烟花编排机',
-     'fireworkbench firefuse igniter loadshell showmachine',event='all')
+chapter('铺路成街','从铲下的泥土到街心的光面地砖','block/gravel',0.45)
+card('roadbed','foothold','压实路基','踩稳第一步','在领地内铺出压实泥土','game:packeddirt','vscngroundworks',
+     tip='第一遍压实后先走近确认。再压一遍会变成夯土，可用于「夯土筑墙」。')
+card('loosen','roadbed','旧路还田','把路让给麦穗','用锄头分层松土，再切回耕地模式',[],'vscngroundworks',event='read',
+     tip='低肥力泥土也会自然生成。复垦可接着做「开垦耕地」。')
+card('stonepath','roadbed','散石铺路','一石一脚印','铺一格完整的石子小径','game:stonepath-*','vscngroundworks')
+card('pathslab','stonepath','半阶缓坡','抬脚半格','修出石子小径台阶','game:stonepathslab-*','vscngroundworks')
+card('pathstairs','stonepath','石径登高','顺坡而上','修出石子小径楼梯','game:stonepathstairs-*','vscngroundworks')
+card('woodpath','roadbed','锯板铺木路','沿岸听脚步','铺一格任意木种的木路','game:woodenpath-*','vscngroundworks')
+card('rockfinish','roadbed','原石磨光','留下石头的纹理','把一整块磨光石用在工地上','game:rockpolished-*','vscngroundworks',
+     tip='整块磨光石计入进度。加工半砖前先走近确认。')
+card('laytiles','rockfinish','满铺石地砖','六片拼一格','铺设整块暗面或光面石地砖',
+     'bricklayers:stonetiles-dull-* bricklayers:stonetiles-polished-*','vscngroundworks bricklayers',
+     tip='只认占满一格的石地砖。薄贴片也能装饰地面，可用于「石砖地坪」。')
+card('polishtiles','laytiles','地砖抛光','石面映天光','在领地内铺出整块光面石地砖','bricklayers:stonetiles-polished-*','vscngroundworks bricklayers',
+     tip='原位抛光和直接铺光面砖都算。走近成品可同时掌握「满铺石地砖」。')
+card('lifttiles','laytiles','拆砖复用','换个地方再铺','用锤子或镐回收整块地砖的六片砖料',[],'vscngroundworks bricklayers',event='read',
+     tip='拆前先看岩性和光泽。下次铺设另备胶结料。')
+card('streets','polishtiles','街巷相通','从河岸走到广场','铺出石子小径、半阶、楼梯、木路和光面石地砖',
+     'stonepath pathslab pathstairs woodpath polishtiles',event='all')
+
+chapter('木工流水线','截木、去枝、分流与水力试车','block/wood-tool',0.55)
+# Frames become oriented timberline blocks on placement. Assembly and stock live in the block entity.
+card('crosscut','axle','动力截木锯','先截出一根原木','安放动力截木锯架','vsslssmod:timberline-crosscut-*','vsslssmod rkncrafting',
+     tip='本章按机架落地记进度。装配、钉牢与试车请对照机架提示和箱中产物检查。')
+card('timberdrive','crosscut','机架下的传动','箭头管木料，轴管动力','从横轴引出竖轴，逐台检查空载转动',[],'vsslssmod',event='read',
+     tip='每格辊道也需要独立的底部竖轴。收料斗靠重力卸料。')
+card('firstlog','timberdrive','第一根原木','听锯弓来回响','给截木锯送一段净枝树干，在前方箱中收取原木',[],'vsslssmod loggingmod',event='read',
+     tip='先用一台锯和一个箱子试车。截木锯要吃存有木料的净枝树干。')
+card('delimber','crosscut','动力去枝机','木棍走侧门','在截木锯上游安放去枝机架','vsslssmod:timberline-delimber-*','vsslssmod')
+card('woodcollector','delimber','木工收料斗','给木棍留个出口','安放木工收料斗架','vsslssmod:timberline-collector-*','vsslssmod')
+card('feedrack','delimber','树干进料架','长木排队进场','安放树干进料架底架','vsslssmod:timberline-feedrack-*','vsslssmod loggingmod')
+card('logrollers','crosscut','原木输送辊道','顺着铁箭头','架设一段原木输送辊道','vsslssmod:timberline-rollers-*','vsslssmod')
+card('logdiverter','logrollers','原木分流器','一根原木走一路','安放原木分流器架','vsslssmod:timberline-diverter-*','vsslssmod')
+card('timberline','logdiverter','木料分拣场','树干进场，原木分道','备齐进料架、去枝机、截木锯、辊道、分流器和收料斗的机架',
+     'feedrack delimber crosscut logrollers logdiverter woodcollector',event='all')
+card('milloutlets','logdiverter','三路接机','锯板、剥皮、劈柴','按各机进料高度接好三条支路和出料斗',[],'vsslssmod immersivewoodworking',event='read',
+     tip='左右以面向出料方向为准。量高度时从各台接收机的底座起算。')
+card('millplan','crosscut','木场放样','先在空地上量一量','量出三台主机的中心位置，标记送料方向与地下轴线',[],'vsslssmod loggingmod',event='read',
+     tip='从截木锯向后量，每隔三格标一处机心。先留出地板下的空间，再铺地面。')
+card('milltrial','millplan','水力联调','一棵树，五只箱','让水轮带动木工线，跟着一段带枝树干检查五处收料箱',[],'vsslssmod cottageindustry realisticwater realisticrapids',event='read',
+     tip='示例按由南向北送料。实际木场可沿铁箭头认进出口。')
+card('millservice','milltrial','停机检修','木料停在哪一格','查找堵料位置，刹车后取料换刀',[],'vsslssmod',event='read',
+     tip='先停进料，等辊道送空。检查跨界处的两台设备是否在同一领地。')
+card('woodyard','timberline','木工联合车间','村里有了木料场','建成木料分拣场，备齐制动器和锯木、剥皮、劈柴三台机架',
+     'timberline brake sawmill debarker chopper',event='all')
 
 dest=ROOT/'books/seraph/questbook.json'
 # Every installed mod has a named connection. Infrastructure stays informational.
@@ -618,7 +652,8 @@ for ch in chapters:
  for c in ch['Cards']:
   c['Mods'].extend({
    'knap':['toolsmith'], 'fire':['loggingmod','vsslssmod','realsmoke'],
-   'jonas':['craftablelocusts'], 'publichealth':['vsslssmod']
+   'jonas':['craftablelocusts'], 'publichealth':['vsslssmod'],
+   'path':['vscngroundworks'], 'boardwalk':['vscngroundworks'], 'stonefloor':['vscngroundworks']
   }.get(c['Id'],[]))
 attached={}
 for ch in chapters:
@@ -627,7 +662,7 @@ for ch in chapters:
 groups={
 '阅读与汉化': 'vscnlangpack vscnlangpackupdater chineselinebreak fontsettings pinyinsearch extrainfo seraphguide seraphguidepackage betterhandbook',
 '界面与状态': 'autosaveindicator hudclockpatch seraphstatushud vsimgui unbindhotkeys',
-'运行与服务': 'algernonsterrainsampler jsonpatcheslib launchergoauth serverbridge vsdirector simplevoicechat',
+'运行与服务': 'algernonsterrainsampler jsonpatcheslib launchergoauth vsdirector simplevoicechat',
 '生存规则': 'classesremoved dead seraphleveling survivalcomplements vsslssmod',
 '地形与水文': 'watersheds realisticwater realisticrapids betterandimprovedweather2',
 '制作与兼容': 'betternails billposting cbr envelopes em soapandlyecontinued spyglassfork'

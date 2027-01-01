@@ -15,15 +15,17 @@ Seraph Technology Tree is an in-game quest book that tracks progress across a sh
 | Book | How to enable it | First chapter |
 | --- | --- | --- |
 | [Starter guide](assets/vssttmod/config/starter.json) with 5 authoring lessons and 4 camp tasks | The server creates this book on startup if no book exists | Write your first book |
-| [Original Seraph book](books/seraph/questbook.json) with 32 chapters, 442 progress objectives and 18 reading guides | Install the separate book using the steps below | First Sparks |
+| [Original Seraph book](books/seraph/questbook.json) with 33 chapters, 448 progress objectives and 30 reading guides | Install the separate book using the steps below | First Sparks |
 
 ### Install the original Seraph book
 
 1. Stop the server. If `ModConfig/vssttmod/questbook.json` exists in the server’s data directory, back it up elsewhere. Replacing it overwrites any custom content you published.
 2. Open [books/seraph/questbook.json](books/seraph/questbook.json) on GitHub and choose **Download raw file**. Copy `questbook.json` into the server’s `ModConfig/vssttmod/` directory, creating the directory if needed.
-3. Start the server, join and press **N**. Open **Flint Knapping** under **First Sparks**. You can also check the server log for `[vssttmod] 460 cards`.
+3. Start the server, join and press **N**. Open **Flint Knapping** under **First Sparks**. You can also check the server log for `[vssttmod] 478 cards`.
 
-All 430 previous card IDs carry over, preserving territory progress in the world save. **Under the Stars** covers astronomy, meteorite hunting and tornado shelter. **A Night of Fireworks** takes you from crafting the bench to programming a village display.
+**From Paths to Streets** covers shaping roads, laying tiles and polishing them in place. **Timber Automation** takes you from a crosscut saw to a water-powered line with three branches. Placing each frame earns territory credit. Use the guides to check assembly and output.
+
+The current pack dropped Vintage Fireworks, so this edition retires the 13 cards in **A Night of Fireworks**. Primitive Survival fireworks still count for **Fireworks**. The 447 returning cards keep their IDs and saved territory progress.
 
 ## Playing together
 

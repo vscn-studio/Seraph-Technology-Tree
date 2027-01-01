@@ -55,7 +55,7 @@ Check(Territory.Outside.LabelFor("en") == "Wilderness · View only" && Territory
 var registry = File.ReadAllLines(Path.Combine(root, "tests/fixtures/registry.txt"))
     .Select(s => s.StartsWith('!') ? (s[1..], "entity") : s.StartsWith('@') ? (s[1..], "item") : (s, "block")).ToArray();
 var targets = new Targets(catalog, registry);
-Check(catalog.Cards.Count == 460 && catalog.Chapters.Length == 32 && targets.Active.Count == 442, "catalog size");
+Check(catalog.Cards.Count == 478 && catalog.Chapters.Length == 33 && targets.Active.Count == 448, "catalog size");
 Check(catalog.Chapters.All(c => !string.IsNullOrWhiteSpace(c.Sound) && c.SoundVolume is > 0 and <= 1)
     && catalog.Chapters.Select(c => c.Sound).Distinct().Count() == catalog.Chapters.Length,
     "each stage has a distinct sound and valid volume");
@@ -99,17 +99,34 @@ Check(targets.Observe(sky, "structure", "astraterra:sky-disc-wall-north") &&
     targets.Observe(sky, "structure", "astraterra:telescopetripod") && !sky.Contains("observatory") &&
     targets.Observe(sky, "structure", "astraterra:deepskytelescope") && sky.Contains("observatory"),
     "the observatory needs all three instruments");
-var display = new HashSet<string>();
-foreach (string code in new[] { "battery-9-abgebrannt", "fountain-abgebrannt", "wheel-north-abgebrannt",
-    "romancandle-abgebrannt", "showmachine-kreativ-north" })
-    Check(!targets.Observe(display, "structure", "vintagefireworks:" + code), "ignore spent or creative display " + code);
-Check(targets.Observe(display, "structure", "vintagefireworks:mortar-100-leer") && display.SetEquals(["shelltube"]) &&
-    targets.Observe(display, "structure", "vintagefireworks:mortar-100-geladen") && display.IsSupersetOf(["loadshell", "flare"]),
-    "only a loaded mortar earns shell and firework credit");
-foreach (string code in new[] { "fireworkscreator-north", "fuse-normal", "igniter" })
-    targets.Observe(display, "structure", "vintagefireworks:" + code);
-Check(!display.Contains("festival") && targets.Observe(display, "structure", "vintagefireworks:showmachine-survival-north") &&
-    display.Contains("festival"), "survival show machine completes the village display");
+var fieldwork = new HashSet<string>();
+Check(targets.Observe(fieldwork, "structure", "primitivesurvival:firework-bamboobarrage") && fieldwork.SetEquals(["flare"]),
+    "the pack's Primitive Survival fireworks earn display credit");
+Check(!targets.Observe(fieldwork, "structure", "loggingmod:buckingframe-normal-north") &&
+    targets.Observe(fieldwork, "structure", "loggingmod:buckingstation-normal-north") && fieldwork.IsSupersetOf(["split", "bucking"]),
+    "a finished bucking station counts for both timber objectives");
+var street = new HashSet<string>();
+Check(targets.Observe(street, "structure", "bricklayers:stonetile-normal-andesite") && street.SetEquals(["stonefloor"]) &&
+    targets.Observe(street, "structure", "bricklayers:stonetiles-dull-granite") && street.Contains("laytiles") &&
+    !street.Contains("polishtiles"), "thin facings, full tiles and polished finishes have distinct goals");
+foreach (string code in new[] { "stonepath-free", "stonepathslab-free", "stonepathstairs-up-north-free", "woodenpath-acacia-ns" })
+    Check(targets.Observe(street, "structure", "game:" + code), "road surface " + code);
+Check(!street.Contains("streets") && targets.Observe(street, "structure", "bricklayers:stonetiles-polished-granite") &&
+    street.Contains("streets"), "polishing the full tile completes the street");
+var yard = new HashSet<string>();
+Check(!targets.Observe(yard, "structure", "vsslssmod:timberframe-crosscut") &&
+    catalog.Cards["crosscut"].Recipes?.Contains("vsslssmod:timberframe-crosscut") == true,
+    "craft a frame but track its oriented world block");
+foreach (string code in new[] { "game:brake-north", "immersivewoodworking:sawmill-frame-north",
+    "immersivewoodworking:debarker-frame-north", "immersivewoodworking:chopper-frame-north",
+    "vsslssmod:timberline-rollers-west", "vsslssmod:timberline-collector-east", "vsslssmod:timberline-crosscut-north",
+    "vsslssmod:timberline-feedrack-north", "vsslssmod:timberline-delimber-north" })
+    Check(targets.Observe(yard, "structure", code), "timber yard equipment " + code);
+Check(!yard.Contains("timberline") && !yard.Contains("woodyard") &&
+    targets.Observe(yard, "structure", "vsslssmod:timberline-diverter-north") && yard.IsSupersetOf(["timberline", "woodyard"]),
+    "the final diverter completes both timber milestones without a reading requirement");
+var noTimber = new Targets(catalog, registry.Where(r => !r.Item1.StartsWith("vsslssmod:timberline-")));
+Check(noTimber.Active.Contains("industryage") && !noTimber.Active.Contains("woodyard"), "legacy mills work without timber automation");
 Check(catalog.Cards.Values.All(c => c.Event != "get"), "no inventory conditions");
 var maps = new HashSet<string>();
 Check(!targets.Observe(maps, "structure", "immersivemapsapi:mountedmap-papyrus") &&
@@ -207,7 +224,7 @@ Check(catalog.Cards.Values.Select(c => c.Title).Distinct().Count() == catalog.Ca
 var coverage = JsonSerializer.SerializeToDocument(pack.Coverage);
 Check(coverage.RootElement.EnumerateArray().All(m => m.GetProperty("Note").GetString()!.Length > 8 &&
     m.GetProperty("NoteEn").GetString()!.Length > 8) && book.Notes(catalog.Cards["knap"]).Any(), "bilingual pack notes");
-Check(coverage.RootElement.GetArrayLength() == 158, "158 integration entries");
+Check(coverage.RootElement.GetArrayLength() == 155, "155 integration entries");
 Check(coverage.RootElement.EnumerateArray().All(m => m.GetProperty("Cards").EnumerateArray().All(c => catalog.Cards.ContainsKey(c.GetString()!))), "coverage references exist");
 var indexedMods = coverage.RootElement.EnumerateArray().ToDictionary(
     m => m.GetProperty("ModId").GetString()!,

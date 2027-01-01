@@ -4,17 +4,18 @@ thetruearchimedesscrew|低端靠水，高端留出水口。启动后先看旋向
 autosaveindicator|等自动存档提示结束再退出。|Let autosave finish before leaving.
 attributerenderinglibrary|床架的木纹和金属颜色随材料变化，显示组件由整合包自动加载。|Wood grain and metal colours follow the frame materials. The pack loads the rendering library automatically.
 betterbonfires|对准引火草或炉床按 Shift + H 可查「更好的篝火」。搭建中途不能换燃料种类。|Press Shift + H over tinder or a hearth for Better Bonfires. Use one fuel type throughout construction.
-betterandimprovedweather2 dynamicseasonaltemperature hudclockpatch|看时钟估算日照，结合温度预报决定是否在野外过夜。|Compare daylight and the temperature forecast before camping.
+betterandimprovedweather2 dynamicseasonaltemperature hudclockpatch|观察天色估算剩余日照，结合气温预报决定是否在野外过夜。|Compare daylight and the temperature forecast before camping.
 betterhandbook pinyinsearch extrainfo|按 H 搜名称或拼音，点配方里的材料继续追溯来源。|Search by name or pinyin with H. Follow ingredients back to their sources.
 betternails|对比同一配方中不同等级金属能打出的钉子数量。|Compare nail yield across metal tiers.
 billposting envelopes|选允许张贴的墙面贴公告。寄包裹前核对收件人再封蜡。|Post notices on permitted walls. Check recipients before sealing mail.
 bloodtrail creaturefootsteps footprints|听脚步辨方向，再找足迹和血迹。天黑前停下追踪，标记回程。|Listen for footsteps and look for tracks or blood. Mark the return before dark.
-bricklayers brickyard glazedpots|先烧一件样品，核对泥料、釉色和烧制阶段，再批量制砖或制陶。|Fire a sample and check clay, glaze and firing stage before a batch.
+brickyard glazedpots|先烧一件样品，核对泥料、釉色和烧制阶段，再批量制砖或制陶。|Fire a sample and check clay, glaze and firing stage before a batch.
+bricklayers|在手册中核对材质、表面光泽和成品厚度，再按同一配方备料。|Check material, finish and thickness in the handbook before preparing a batch.
 butchering butcheringseraphlevelingcompatibility|猎物先挂起，再移到台面处理。屠宰技能与领地记录分别计算。|Hang the carcass before table work. Skill and territory credit are separate.
 candela oillampsanywhere|空灯拿在主手，快捷栏备适配燃料，对空潜行右键试补充。|Keep suitable fuel on the hotbar and try sneak right-click in air with the empty lamp.
 carried downed progressivebleeding|先报地标和伤情。队友靠近看救援提示，搬运伤员前确认对方同意。|Call out a landmark and injury. Approach for rescue prompts and agree before carrying someone.
 carryon carryonlib cartcarryonpatch storagetweaks|在控制设置中搜 CarryOn，核对拿起、换到背上和快速放下的按键。先拿空箱试装车。|Search controls for CarryOn. Check Pick Up, Swap to Back and Quick Drop. Test loading an empty chest first.
-cartwrightscaravan mountlogoutguard|空车先试坡道与转弯，停稳后下坐骑再离线。|Test slopes and turns unloaded. Stop and dismount before logout.
+cartwrightscaravan|空车先试坡道与转弯，停稳后下坐骑再离线。|Test slopes and turns unloaded. Stop and dismount before logout.
 cataclysm|按 H 搜 Cataclysm 查看「陨石撞击与流星雨」和龙卷风手册。自然事件受服务器设置影响。|Search for Cataclysm with H for meteor and tornado field guides. Natural events depend on server settings.
 catchlivestock betterentityinteraction|对准已驯化的小动物看抱取提示，先在空栏里试放。|Aim at a small tame animal for carry prompts. Try releasing it in an empty pen.
 chinesecompass|用罗盘核对朝向，记住营地相对地标的方向。|Take a compass bearing from a landmark back to camp.
@@ -50,7 +51,7 @@ spinningwheel|先用手纺锤出一份线，再上纺车和织机。|Make yarn w
 hideracks|一张皮上架后先用绳固定，再按工序刮皮。|Secure one hide with rope before scraping.
 immersivequicklimefork|检查石灰窑底座和炉箅，再按手册选择石料。|Check the kiln base and grate before selecting stone.
 immersivewoodworking loggingmod|整段树干占背包槽。落地去枝后截木，劈柴和锯板各用对应工位。|Save a bag slot for a trunk. Strip, cut and take logs to the right station.
-jsonpatcheslib launchergoauth serverbridge vsimgui komet|补丁、登录、联机或显示支持由整合包加载，玩家无需另找配方。|Patch, login, multiplayer and display support loads with the pack.
+jsonpatcheslib launchergoauth vsimgui komet|补丁、登录、联机或显示支持由整合包加载，玩家无需另找配方。|Patch, login, multiplayer and display support loads with the pack.
 vsscpmod|装运石板前腾出相邻货位。随身石料过重会限制步行和骑乘。|Free up adjoining cargo slots before loading slabs. Heavy slabs restrict walking and mounting.
 kevinsfurniture|摆家具前看门扇和抽屉朝向，墙边留取用空间。|Check drawer and door direction before placing furniture by walls.
 longtermfood|远行前查肉干饼 Pemmican 配方，把口粮和留种作物分开。|Look up pemmican for long trips and keep rations apart from seed.
@@ -65,7 +66,8 @@ purposefulstorage|专用架先放一件样品，确认能取回再搬整箱。|T
 realsmokeqppatch realsmoke|室内先试烟道，雕刻过的转角要重新检查烟团去向。|Test smoke flow again after chiselling flue corners.
 rkncrafting|控制设置搜索 RKN 制作修饰键。材料放错时空手按冲刺键加右键取回。|Find the RKN modifier in controls. Sprint and right-click empty-handed to retrieve a misplaced ingredient.
 seraphguide seraphguidepackage|手册里找新手教程，可单独练习采集与制作。领地任务仍按本页条件记账。|Use handbook tutorials for personal practice. Territory tasks use this page's conditions.
-seraphstatushud vsslssmod|按 C 悬停查看水量、胃内容物和伤情。喝水后先等吸收。|Hover stats in C to check hydration, stomach contents and wounds.
+seraphstatushud|按 C 悬停查看水量、胃内容物和伤情。喝水后先等吸收。|Hover stats in C to check hydration, stomach contents and wounds.
+vsslssmod|按 H 搜「炽天使」可查生存指南和木工自动化手册。|Search for Seraph with H to find the survival and timber automation guides.
 shipwright walkableentities|试航前确认水深，船靠稳后再在甲板上卸货。|Check depth before launch. Moor before unloading on deck.
 simplevoicechat|在语音设置里测试输入设备、静音和邻近通话距离。|Test the microphone, mute control and proximity range.
 slowtox yangcoifix|饮品交互由整合包兼容处理。饮酒后留意持续醉意，出行另备淡水。|Check drink effects. Intoxication may persist, so pack fresh water.
@@ -81,10 +83,9 @@ toolsmith toolsmithweapons|主手拿工具头，副手拿柄材。装好后清�
 tranqarrows|麻醉箭对玩家、首领和锈蚀生物无效。先清出围栏内的落脚处。|Tranquilliser arrows have no effect on players, bosses or rust creatures. Clear a landing spot inside the pen first.
 unbindhotkeys|在控制设置检查冲突，解绑后给常用动作补上新键。|Check conflicts in controls and rebind essential actions.
 vintagecanvas vsdirector|先试小画布。经参与者同意后用导演回放设置机位，预览短片再导出。|Test a small canvas. Agree on filming, set replay cameras and preview before export.
-vintagefireworks|按 H 搜「烟花」查外壳与设备配方。原始生存的烟花也能当作工作台的外壳，或接在引信旁。|Search for fireworks with H for casings and equipment. Primitive Survival fireworks can serve as casings at the bench or be lit by a fuse.
 vsinstrumentsreduxexpansionc vsinstrumentsredux|先用短曲测试音量与同步，再试 ABC 或 MIDI。|Check volume and synchronization before trying ABC or MIDI.
 vsroofing|先做相邻两个坡面，检查屋脊和转角拼合。|Test adjoining slopes, ridge and corners.
-vscngroundworks|先在营地出口试铺一段路基，核对工具提示与坡度。|Test a short road base by the gate and check slope and tool prompts.
+vscngroundworks|施工时保持准星对准目标，等进度条走完。每做完一格松开右键再按。|Keep aiming at the target until the bar fills. Release and press again for the next block.
 vscnlangpack vscnlangpackupdater chineselinebreak fontsettings|看不清手册时检查中文语言包版本、字体和换行设置。|Check language pack, font and wrapping if text is hard to read.
 vsscsmod|短按 Tab，在部落详情中选择「查看领地」核对边界和建造权。|Tap Tab and use Show territory in tribe details to check boundaries and build rights.
 yangtransport yttextendedrails|先核对轨距和站点方向。扩展岔路逐出口空车试跑。|Match gauge and station direction. Test each exit with an empty vehicle.

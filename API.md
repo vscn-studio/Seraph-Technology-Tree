@@ -110,7 +110,7 @@ System.Func<IServerPlayer, BlockPos,
 
 `scripts/make-catalog.py` 维护科技定义和模组关联。先把 `VS_PACK` 设为整合包模组 ZIP 所在目录，运行 `python -X utf8 scripts/make-catalog.py --check`，可直接比对当前整合包与独立任务包。去掉 `--check` 会更新 `books/seraph/questbook.json` 的 Chapters 和 Coverage，保留翻译、图标、配方、结构与教程。脚本排除科技树自身和独立的成就模组。
 
-常规测试使用 [tests/fixtures/registry.txt](tests/fixtures/registry.txt) 中从 1.22.8 整合包注册表提取的 670 个真实代码样本。无前缀的行代表方块，感叹号开头的行代表实体，@ 开头的行代表地图物品。新增条件时，应从实际加载后的注册表中补充对应样本。生成脚本会逐条检查目标模式是否有样本。样本覆盖检查不能证明其他整合包也加载了这些内容。
+常规测试使用 [tests/fixtures/registry.txt](tests/fixtures/registry.txt) 中的 655 个 1.22.8 整合包代码样本。石地砖取自客户端加载日志，六种木工设备取自「木工自动化联调线」蓝图的方块表。无前缀的行代表方块，感叹号开头的行代表实体，@ 开头的行代表地图物品。新增条件时，应从实际加载后的注册表中补充对应样本。生成脚本会逐条检查目标模式是否有样本。样本覆盖检查不能证明其他整合包也加载了这些内容。
 
 ### 任务书与物品渲染
 

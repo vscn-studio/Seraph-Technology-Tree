@@ -31,7 +31,9 @@ public class TestLanguages : DispatchProxy
         })).ToList();
         var origin = Proxy<IAssetOrigin>(method => method == "GetAssets" ? assets : null);
         var manager = Proxy<IAssetManager>(method => method == "get_Origins" ? new List<IAssetOrigin> { origin } : null);
-        foreach (string code in locales) Lang.LoadLanguage(null, manager, code);
+        // The game logs format errors when the asset picker looks up names with placeholders.
+        var logger = Proxy<ILogger>(_ => null);
+        foreach (string code in locales) Lang.LoadLanguage(logger, manager, code);
         Lang.ChangeLanguage("zh-cn");
     }
 }
