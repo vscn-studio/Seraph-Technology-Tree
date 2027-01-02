@@ -360,4 +360,10 @@ internal sealed partial class QuestPageDialog(ICoreClientAPI api, TechnologyTree
         base.OnGuiClosed();
         if (tree.IsOpened()) capi.Gui.RequestFocus(tree);
     }
+
+    public override void Dispose()
+    {
+        recipeIndex.Clear();
+        base.Dispose();
+    }
 }
