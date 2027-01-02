@@ -307,6 +307,7 @@ internal sealed partial class TechnologyTreeDialog : QuestWindow
         editor.Dispose();
         page.Dispose();
         directory.Dispose();
+        Items.Clear();
         base.Dispose();
     }
 }

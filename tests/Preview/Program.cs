@@ -24,6 +24,7 @@ class Program
         SetDllDirectory(Path.Combine(Game, "Lib"));
         TestLanguages.Load(".", Game);
         VerifyModels();
+        VerifyLookupIndex();
         VerifyCommands();
         VerifyBookServer();
         GuiStyle.StandardFontName = "Microsoft YaHei";
@@ -34,6 +35,171 @@ class Program
             foreach (float scale in new[] { 1f, 1.5f, 2f }) Windows(catalog, language, scale);
             Chat(catalog, language);
         }
+    }
+
+    private static void VerifyLookupIndex()
+    {
+        ItemStack Stack(string code, int id, bool missing = false) =>
+            new(new PreviewItem { Code = new AssetLocation(code), ItemId = id, IsMissing = missing });
+        Block MakeBlock(string code, int id, bool missing = false) =>
+            new() { Code = new AssetLocation(code), BlockId = id, IsMissing = missing };
+        GridRecipe Recipe(string output, bool enabled = true, bool show = true) => new()
+        {
+            Enabled = enabled, ShowInCreatedBy = show, Width = 1, Height = 1,
+            ResolvedIngredients = [new CraftingRecipeIngredient { Code = new AssetLocation("game:stick"), Quantity = 1 }],
+            Output = new CraftingRecipeIngredient { Code = new AssetLocation(output), Quantity = 1,
+                ResolvedItemStack = new ItemStack(new PreviewItem { Code = new AssetLocation(output) }) }
+        };
+
+        var rawStacks = new ItemStack[]
+        {
+            Stack("other:alpha", 1),
+            Stack("game:missing", 2, missing: true),
+            Stack("game:chest-west", 3),
+            Stack("game:chest-east", 4),
+            Stack("game:CHEST-east", 5),
+            Stack("game:claypot-blue-fired", 6),
+            Stack("game:claypot-blue-raw", 7),
+            Stack("game:claypot-red-fired", 8),
+            Stack("game:toolmold-pickaxe-fired-north", 9),
+            Stack("game:ore-graded-nativecopper-rich", 10),
+            Stack("game:knappingsurface", 11),
+            Stack("game:knappingsurface-flint", 12),
+            Stack("game:chest", 13),
+            Stack("modularbeds:woodbed-hay-head", 14),
+            Stack("modularbeds:woodbed-feather-cover", 15),
+            Stack("solo:only", 16),
+            Stack("game:shared-item", 17),
+            Stack("other:shared-item", 18),
+        };
+        var rawBlocks = new List<Block>
+        {
+            MakeBlock("game:blockonly-one", 101),
+            MakeBlock("game:blockonly-two", 102),
+            MakeBlock("game:shared-block", 103),
+            MakeBlock("game:missing-block", 104, missing: true),
+            MakeBlock("game:chest-block", 105),
+        };
+        var patterns = new[]
+        {
+            "game:chest-east", "Game:CHEST-EAST", "game:missing", "game:chest-*", "game:chest*",
+            "game:claypot-*-fired", "game:toolmold-*-fired-*", "game:ore-*-nativecopper-*",
+            "game:knappingsurface*", "modularbeds:*bed-hay*", "modularbeds:*bed-*cover*",
+            "game:*", "*:*", "*:shared-item", "*:chest-*", "*:claypot-*-fired", "*:nonexistent-*",
+            "game*:*", "solo:*", "solo:only", "solo:nope", "game:**", "game:z*", "game:a*"
+        };
+
+        var validStacks = rawStacks.Where(s => s?.Collectible?.Code != null && !s.Collectible.IsMissing).ToArray();
+        var stackIndex = new AssetIndex<ItemStack>(validStacks, s => s.Collectible.Code, buildRangeMin: true);
+        foreach (string p in patterns)
+        {
+            var key = new AssetLocation(p);
+            var expected = validStacks.FirstOrDefault(s => Vintagestory.API.Util.WildcardUtil.Match(key, s.Collectible.Code));
+            var actual = stackIndex.FindFirst(key);
+            Check(ReferenceEquals(expected, actual), $"AssetIndex.FindFirst mismatch for {p}: expected {expected?.Collectible.Code}, got {actual?.Collectible.Code}");
+        }
+        Check(stackIndex.FindFirst(new AssetLocation("game:chest"))?.Collectible.Id == 13, "exact vs prefix distinction");
+        Check(stackIndex.FindFirst(new AssetLocation("game:chest-east"))?.Collectible.Id == 4, "lowest index on case collision");
+        Check(stackIndex.FindFirst(new AssetLocation("game:chest-*"))?.Collectible.Id == 3, "lowest original index for prefix wildcard");
+        Check(stackIndex.FindFirst(new AssetLocation("solo:*"))?.Collectible.Id == 16, "single-item domain wildcard");
+
+        var rawRecipes = new List<GridRecipe>
+        {
+            Recipe("other:alpha"),
+            Recipe("game:chest-west"),
+            Recipe("game:chest-east"),
+            Recipe("game:chest-east"),
+            Recipe("game:CHEST-east"),
+            Recipe("game:claypot-blue-fired"),
+            Recipe("game:claypot-blue-raw"),
+            Recipe("game:claypot-red-fired"),
+            Recipe("game:disabled-item", enabled: false),
+            Recipe("game:hidden-item", show: false),
+            Recipe("game:basket-a"),
+            Recipe("game:basket-b"),
+            Recipe("game:basket-c"),
+            Recipe("game:basket-d"),
+            Recipe("game:basket-e"),
+            Recipe("game:basket-f"),
+            Recipe("game:basket-g"),
+            Recipe("game:basket-h"),
+            Recipe("game:basket-i"),
+            Recipe("game:basket-j"),
+            Recipe("game:basket-k"),
+            Recipe("modularbeds:woodbed-hay-head"),
+            Recipe("solo:only"),
+        };
+        var visibleRecipes = rawRecipes.Where(QuestRecipes.Visible).ToList();
+        var recipeIdx = new AssetIndex<GridRecipe>(visibleRecipes, r => r.Output!.ResolvedItemStack!.Collectible.Code, buildRangeMin: false);
+        foreach (string p in patterns.Concat(["game:basket-*", "game:b*"]))
+        {
+            var key = new AssetLocation(p);
+            var expected = visibleRecipes.Where(r => Vintagestory.API.Util.WildcardUtil.Match(key, r.Output!.ResolvedItemStack!.Collectible.Code)).ToList();
+            var actual = new List<GridRecipe>();
+            recipeIdx.CollectMatches(key, actual);
+            Check(expected.SequenceEqual(actual), $"AssetIndex.CollectMatches mismatch for {p}: expected {expected.Count}, got {actual.Count}");
+        }
+
+        // Verify QuestItems two-phase precedence, Clear(), and reload on handbookallstacks / Blocks swap.
+        var cards = new[]
+        {
+            new TechnologyNode("block_first", "", "B", "g", "t", "place", ["game:blockonly-*", "game:chest-east"], []),
+            new TechnologyNode("handbook_hit", "", "H", "g", "t", "place", ["game:chest-*"], []),
+            new TechnologyNode("all_card", "", "A", "g", "t", "all", ["block_first", "handbook_hit"], []),
+            new TechnologyNode("any_card", "", "Y", "g", "t", "place", ["*:*"], []),
+            new TechnologyNode("miss_card", "", "M", "g", "t", "place", ["game*:*"], []),
+        };
+        var testCatalog = new Catalog([new Chapter("Ch", "Th", cards)]);
+        var cache = new Dictionary<string, object>();
+        var worldBlocks = new List<Block>(rawBlocks);
+        var worldRecipes = new List<GridRecipe>(rawRecipes);
+        var world = Proxy<IClientWorldAccessor>((name, args) => name switch
+        {
+            "get_Blocks" => worldBlocks,
+            "get_GridRecipes" => worldRecipes,
+            "GetItem" => null,
+            "GetBlock" => null,
+            _ => null
+        });
+        var capi = Proxy<ICoreClientAPI>((name, args) => name switch
+        {
+            "get_ObjectCache" => cache,
+            "get_World" => world,
+            _ => null
+        });
+        var questItems = new QuestItems(capi, testCatalog);
+        // Initially handbookallstacks is missing -> block_first falls back to blocks.
+        Check(questItems.Get("block_first")?.Itemstack?.Block?.BlockId == 101, "blocks fallback when handbook missing");
+        Check(questItems.Get("handbook_hit")?.Itemstack?.Block?.BlockId == 105, "blocks fallback for chest-*");
+        Check(questItems.Get("any_card")?.Itemstack?.Block?.BlockId == 101, "blocks fallback for *:*");
+        Check(questItems.Get("miss_card") == null, "wildcard domain game*:* does not match game");
+        // Populating handbookallstacks invalidates stale slots and resolves handbook first (precedence).
+        cache["handbookallstacks"] = rawStacks;
+        Check(questItems.Get("block_first")?.Itemstack?.Item?.Id == 4, "handbook wins over earlier blocks-only pattern");
+        Check(questItems.Get("handbook_hit")?.Itemstack?.Item?.Id == 3, "handbook chest-* lowest index");
+        Check(questItems.Get("any_card")?.Itemstack?.Item?.Id == 1, "handbook *:* returns first valid stack");
+        Check(questItems.Get("all_card")?.Itemstack?.Item?.Id == 4, "all card resolves first dependency");
+        questItems.Clear();
+        cache["handbookallstacks"] = new[] { Stack("game:chest-east", 99) };
+        Check(questItems.Get("handbook_hit")?.Itemstack?.Item?.Id == 99, "Clear() and reload pick up new handbook stacks");
+
+        // Verify QuestRecipes deduplication, reload on list replacement / count change, and Clear().
+        var qr = new QuestRecipes(world);
+        var multiPatternCard = new TechnologyNode("multi", "", "M", "g", "t", "place", ["game:chest-east", "game:chest-*"], []);
+        var found = qr.For(multiPatternCard);
+        Check(found.Length == 4 && found[0] == rawRecipes[2] && found[1] == rawRecipes[3] && found[2] == rawRecipes[4] && found[3] == rawRecipes[1],
+            "QuestRecipes preserves per-pattern order and deduplicates");
+        worldRecipes.Add(Recipe("game:chest-north"));
+        var foundAfterAppend = qr.For(multiPatternCard);
+        Check(foundAfterAppend.Length == 5 && foundAfterAppend[^1] == worldRecipes[^1], "QuestRecipes detects in-place recipe append");
+        worldRecipes.Clear();
+        Check(qr.For(multiPatternCard).Length == 0, "QuestRecipes returns empty after recipes cleared");
+        worldRecipes.Add(Recipe("game:chest-south"));
+        Check(qr.For(multiPatternCard).Length == 1, "QuestRecipes rebuilds after repopulate");
+        qr.Clear();
+        Check(qr.For(multiPatternCard).Length == 1, "QuestRecipes works cleanly after Clear()");
+
+        Console.WriteLine("PASS lookup index equivalence, wildcard semantics, and lifecycle reload/cleanup");
     }
 
     private static void VerifyCommands()

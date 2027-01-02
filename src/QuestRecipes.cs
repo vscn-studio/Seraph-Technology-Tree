@@ -10,30 +10,47 @@ namespace VssttMod;
 // installed form of an item rather than the output of its crafting recipe.
 internal sealed class QuestRecipes(IWorldAccessor world)
 {
-    private ILookup<string, GridRecipe>? byDomain;
+    private List<GridRecipe>? recipesSource;
+    private int recipesCount;
+    private AssetIndex<GridRecipe>? index;
     private readonly Dictionary<string, GridRecipe[]> cache = [];
 
     internal static bool Visible(GridRecipe r) => r.Enabled && r.ShowInCreatedBy && r.Width is >=1 and <=3 &&
         r.Height is >=1 and <=3 && r.ResolvedIngredients is { Length: >0 } &&
         r.Output?.ResolvedItemStack?.Collectible is { IsMissing: false, Code: not null };
 
+    public void Clear()
+    {
+        recipesSource = null;
+        recipesCount = 0;
+        index = null;
+        cache.Clear();
+    }
+
     public GridRecipe[] For(TechnologyNode? card)
     {
         if (card == null || (card.Recipes == null && card.Event is "all" or "read")) return [];
+        if (world.GridRecipes is not { Count: > 0 } recipes)
+        {
+            if (recipesSource != null) Clear();
+            return [];
+        }
+        if (!ReferenceEquals(recipes, recipesSource) || recipes.Count != recipesCount)
+        {
+            Clear();
+            recipesSource = recipes;
+            recipesCount = recipes.Count;
+        }
         if (cache.TryGetValue(card.Id, out var found)) return found;
-        if (world.GridRecipes is not { Count: > 0 } recipes) return [];
-        byDomain ??= recipes.Where(Visible)
-            .ToLookup(r => r.Output!.ResolvedItemStack!.Collectible.Code.Domain);
+        index ??= new AssetIndex<GridRecipe>(
+            recipes.Where(Visible),
+            r => r.Output!.ResolvedItemStack!.Collectible.Code,
+            buildRangeMin: false);
         string[] targets = card.Recipes ?? card.Codes;
         var matches = new List<GridRecipe>();
         foreach (string pattern in targets)
-        {
-            var code = new AssetLocation(pattern);
-            var candidates = code.Domain.Contains('*') ? byDomain.SelectMany(g=>g) : byDomain[code.Domain];
-            matches.AddRange(candidates.Where(r =>
-                WildcardUtil.Match(code, r.Output!.ResolvedItemStack!.Collectible.Code)));
-        }
-        return cache[card.Id] = matches.Distinct().ToArray();
+            index.CollectMatches(new AssetLocation(pattern), matches);
+        return cache[card.Id] = matches.Count <= 1 ? matches.ToArray() : matches.Distinct().ToArray();
     }
 
     // The same code can have several handbook pages (attributes), and different recipes
